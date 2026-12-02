@@ -1,0 +1,3 @@
+RUN S2
+SW PROMO still active: none
+SW PROMO promotions created this run: 0 (paused, kept)

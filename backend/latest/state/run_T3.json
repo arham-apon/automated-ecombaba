@@ -1,0 +1,198 @@
+[
+  {
+    "section": "02_inventory",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-11-30T05:51:28.611Z"
+  },
+  {
+    "section": "02_inventory",
+    "kind": "product",
+    "id": 208,
+    "name": "SW INV Tee T3",
+    "project": "D1",
+    "meta": {
+      "role": "INV-TEE",
+      "sku": "SWINV-T3"
+    },
+    "at": "2026-11-30T05:53:25.348Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-11-30T05:58:26.469Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 10,
+    "name": "SW PROMO <b>x</b> অফার T3",
+    "project": "D1",
+    "at": "2026-11-30T05:59:04.993Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 11,
+    "name": "SW PROMO Code emoji T3",
+    "project": "D1",
+    "at": "2026-11-30T05:59:34.069Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 12,
+    "name": "SW PROMO Code inner space T3",
+    "project": "D1",
+    "at": "2026-11-30T05:59:37.211Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 13,
+    "name": "SW PROMO Code 1 char T3",
+    "project": "D1",
+    "at": "2026-11-30T05:59:40.348Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 14,
+    "name": "SW PROMO Code lowercase new T3",
+    "project": "D1",
+    "at": "2026-11-30T05:59:43.479Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 15,
+    "name": "SW PROMO Pct 0.5 T3",
+    "project": "D1",
+    "at": "2026-11-30T06:00:02.541Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 16,
+    "name": "SW PROMO Pct 100 T3",
+    "project": "D1",
+    "at": "2026-11-30T06:00:21.674Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 17,
+    "name": "SW PROMO Fix 0.01 T3",
+    "project": "D1",
+    "at": "2026-11-30T06:01:27.074Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 18,
+    "name": "SW PROMO Tomorrow T3",
+    "project": "D1",
+    "at": "2026-11-30T06:01:52.781Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 19,
+    "name": "SW PROMO Double T3",
+    "project": "D1",
+    "at": "2026-11-30T06:02:34.393Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 20,
+    "name": "SW PROMO Toggle T3",
+    "project": "D1",
+    "at": "2026-11-30T06:03:09.209Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 21,
+    "name": "SW PROMO Delete T3",
+    "project": "D1",
+    "at": "2026-11-30T06:03:24.230Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "product",
+    "id": 209,
+    "name": "SW PROMO A T3",
+    "project": "D1",
+    "meta": {
+      "role": "PROMO-A",
+      "sku": "SWPRA-T3"
+    },
+    "at": "2026-11-30T06:03:35.555Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 22,
+    "name": "SW PROMO Sale 10 T3",
+    "project": "D1",
+    "at": "2026-11-30T06:03:42.961Z"
+  },
+  {
+    "section": "04_delivery_charge",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-11-30T06:03:55.767Z"
+  },
+  {
+    "section": "05_action_center",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-11-30T06:05:29.950Z"
+  },
+  {
+    "section": "05_action_center",
+    "kind": "product",
+    "id": 210,
+    "name": "SW AC Tee T3",
+    "project": "D1",
+    "meta": {
+      "role": "AC-TEE",
+      "sku": "SWAC-T3"
+    },
+    "at": "2026-11-30T06:05:36.453Z"
+  },
+  {
+    "section": "06_offline_operations",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-11-30T06:07:56.367Z"
+  },
+  {
+    "section": "07_reports",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-11-30T06:12:46.662Z"
+  },
+  {
+    "section": "08_activity_log",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-11-30T06:16:16.102Z"
+  },
+  {
+    "section": "09_customer_insights",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-11-30T06:18:48.482Z"
+  }
+]

@@ -1,0 +1,5 @@
+RUN T3
+SW PROMO still active: none
+SW PROMO promotions created this run: 13 (paused, kept)
+product #209 "SW PROMO A T3": archived
+product #208 "SW INV Tee T3": archived

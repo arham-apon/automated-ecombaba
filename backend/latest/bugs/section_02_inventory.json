@@ -1,0 +1,1072 @@
+{
+ "section": "02_inventory",
+ "runId": "UERVE5",
+ "finishedAt": "2026-11-30T15:20:59.602Z",
+ "bugs": [
+  {
+   "id": "S02-01",
+   "key": "A09-expand-crash",
+   "title": "Inventory \"Expand branch stock\" crashes the page (client-side exception)",
+   "severity": "High",
+   "steps": [
+    "Open /admin/inventory",
+    "Search QA100",
+    "Click the expand arrow \"Expand branch stock\" on the row"
+   ],
+   "expected": "Branch rows (Main Branch …) with numbers equal to the row",
+   "actual": "Whole page replaced by \"Application error: a client-side exception has occurred\"",
+   "apiProof": {
+    "consoleErrors": [
+     "uncaught: Cannot read properties of undefined (reading 'sku')"
+    ]
+   },
+   "screenshots": [
+    "latest/screenshots/02_inventory/IN-A09_expand_crash_D1.png",
+    "latest/screenshots/02_inventory/IN-A09_expand_crash_M1.png"
+   ],
+   "tests": [
+    "IN-A09"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S02-02",
+   "key": "A07-export-page-only",
+   "title": "Inventory Export CSV contains only the current page (30 rows), not all records",
+   "severity": "Medium",
+   "steps": [
+    "Inventory (All chip, 31 records, 30 per page)",
+    "Export CSV"
+   ],
+   "expected": "35 rows",
+   "actual": "30 rows",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "IN-A07"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S02-03",
+   "key": "B04-dead-end",
+   "title": "Store Transfers with one active store: empty destination list and no explanation",
+   "severity": "Medium",
+   "steps": [
+    "Inventory Flow → Move Stock"
+   ],
+   "expected": "Message that a second active store is needed",
+   "actual": "Destination store has only \"Choose\"; Create stays disabled; no message",
+   "apiProof": null,
+   "screenshots": [
+    "latest/screenshots/02_inventory/IN-B04_move_stock_D1.png",
+    "latest/screenshots/02_inventory/IN-B04_move_stock_M1.png"
+   ],
+   "tests": [
+    "IN-B04",
+    "IN-F01"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S02-04",
+   "key": "D08-purge-missing",
+   "title": "\"Batch Purge & Write-off\" opens the Stock Entry page with no purge controls",
+   "severity": "Medium",
+   "steps": [
+    "Adjust Stock",
+    "Click \"Batch Purge & Write-off\""
+   ],
+   "expected": "A batch write-off workflow",
+   "actual": "Lands on https://app.ecombaba.xyz/admin/inventory/product-batches?purge=1 \"Stock Entry\" (add stock / batch history only)",
+   "apiProof": null,
+   "screenshots": [
+    "latest/screenshots/02_inventory/IN-D08_purge_D1.png",
+    "latest/screenshots/02_inventory/IN-D08_purge_M1.png"
+   ],
+   "tests": [
+    "IN-D08"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S02-05",
+   "key": "E01-404",
+   "title": "Defective & Usage page (/admin/inventory/dispositions) returns 404",
+   "severity": "Medium",
+   "steps": [
+    "Open /admin/inventory/dispositions (listed in the 22 Nov plan)"
+   ],
+   "expected": "Dispositions register with Defective / Employee usage / Factory return",
+   "actual": "\"Page not found\"; no link to it in Inventory, Flow or the row actions",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "IN-E01"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S02-06",
+   "key": "A05-wildcard",
+   "title": "Inventory search treats \"%\" as a wildcard and lists every stock record",
+   "severity": "Low",
+   "steps": [
+    "Inventory",
+    "Search \"%\""
+   ],
+   "expected": "Only records containing \"%\"",
+   "actual": "30 rows (all records)",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "IN-A05"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S02-07",
+   "key": "B05-flow-stale",
+   "title": "Inventory Flow does not update after a stock change until the page is reloaded",
+   "severity": "Low",
+   "steps": [
+    "Open Inventory Flow, search an SW product",
+    "Adjust +1 for it in another tab",
+    "Wait 8 s on Flow"
+   ],
+   "expected": "Row shows the new quantity",
+   "actual": "Row unchanged: \" · SW INV Tee UERVE5 PRD-238 · category 1 SWINV-UERVE5 10 0 10 10 — — Healthy Move\"",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "IN-B05"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S02-08",
+   "key": "F01-store-id",
+   "title": "Transfer history shows a store number instead of its name",
+   "severity": "Low",
+   "steps": [
+    "Inventory → Store Transfers",
+    "Look at Transfer history"
+   ],
+   "expected": "\"Main Branch → SW Branch 2\"",
+   "actual": "e.g. \"TR-01M8MC7FDK650H98SWVZZVNDJT · received · 5 → Main\"",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "IN-F01"
+   ],
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "retests": [
+  {
+   "id": "BUG-003",
+   "status": "Blocked",
+   "note": "POS stock label needs a POS sale: checked in POS section",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "B4-11",
+   "status": "Still Failing",
+   "note": "Inventory Low 15 / Out 7 vs Flow Low 10 / Out 5",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "TJB-05",
+   "status": "Fixed",
+   "note": "Recent Stock Activity: \"+1 Adjustment +10 Adjustment -13 Adjustment\"",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "B1-03",
+   "status": "Fixed",
+   "note": "Change product → picker visible: true",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "T3-12",
+   "status": "Still Failing",
+   "note": "button enabled false; HTTP —; message: SW INV Tee UERVE5\nSKU: SWINV-UERVE5\nChange product\nStore Branch / Location *\nMain Branch (MAINBRANCH)\nAdjustment Quantity (+ to increase, − to write o",
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "IN-A01",
+   "title": "A. Stock list › IN-A01 Available = Physical − Reserved; list = API = product docket @primary",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 6609
+  },
+  {
+   "id": "IN-A02",
+   "title": "A. Stock list › IN-A02 chips follow their rule; counts vs Flow, Dashboard, Action Center",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 6684
+  },
+  {
+   "id": "IN-A03",
+   "title": "A. Stock list › IN-A03 over-reserved product shown as Out, never negative",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 4472
+  },
+  {
+   "id": "IN-A04",
+   "title": "A. Stock list › IN-A04 Grouped vs Sheet same numbers; numeric sort on Available",
+   "device": "D1",
+   "status": "failed",
+   "error": "TimeoutError: locator.innerText: Timeout 15000ms exceeded. Call log:   - waiting for getByRole('row', { name: /^Select QA100 / }).first().locator('td').nth(3) ",
+   "explained": false,
+   "ms": 18435
+  },
+  {
+   "id": "IN-A05",
+   "title": "A. Stock list › IN-A05 search by name, SKU, barcode (scan + Enter), unknown, %",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: % is literal  expect(received).toBeLessThan(expected)  Expected: < 30 Received:   30",
+   "explained": true,
+   "ms": 12767
+  },
+  {
+   "id": "IN-A06",
+   "title": "A. Stock list › IN-A06 row actions open the right form for the right product",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 11361
+  },
+  {
+   "id": "IN-A07",
+   "title": "A. Stock list › IN-A07 Export CSV: rows = screen, numbers match, leading zeros @primary",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: rows = All chip  expect(received).toBe(expected) // Object.is equality  Expected: 35 Received: 30",
+   "explained": true,
+   "ms": 5931
+  },
+  {
+   "id": "IN-A08",
+   "title": "A. Stock list › IN-A08 archived product: shown? rule recorded",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 9217
+  },
+  {
+   "id": "IN-A09",
+   "title": "A. Stock list › IN-A09 Expand branch stock shows branch numbers equal to the row",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: page does not crash  expect(received).toBe(expected) // Object.is equality  Expected: false Received: true",
+   "explained": true,
+   "ms": 7698
+  },
+  {
+   "id": "IN-B01",
+   "title": "B. Inventory Flow › IN-B01 KPI tiles vs API rows",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 3144
+  },
+  {
+   "id": "IN-B02",
+   "title": "B. Inventory Flow › IN-B02 alert filters and saved workspaces: list agrees with count",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 16375
+  },
+  {
+   "id": "IN-B03",
+   "title": "B. Inventory Flow › IN-B03 location / category / search combine (AND)",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 6628
+  },
+  {
+   "id": "IN-B04",
+   "title": "B. Inventory Flow › IN-B04 Move Stock with one active store says what is missing",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: true Received: false",
+   "explained": true,
+   "ms": 8604
+  },
+  {
+   "id": "IN-B05",
+   "title": "B. Inventory Flow › IN-B05 receive from a Flow row → Flow updates without reload",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 22804
+  },
+  {
+   "id": "IN-B06",
+   "title": "B. Inventory Flow › IN-B06 Recent Stock Activity has no \"+0 / 0\" lines",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: each line names the product  expect(received).toBe(expected) // Object.is equality  Expected: true Received: false",
+   "explained": false,
+   "ms": 3610
+  },
+  {
+   "id": "IN-B07",
+   "title": "B. Inventory Flow › IN-B07 density options and Export keep the same data",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5039
+  },
+  {
+   "id": "IN-C01",
+   "title": "C. Receive Stock › IN-C01 receive via the row \"Receive stock\" link",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 8778
+  },
+  {
+   "id": "IN-C02",
+   "title": "C. Receive Stock › IN-C02 quantity 0, −5, 2.5, abc, empty, 1e3, 999999999 refused (Adjust +)",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 51617
+  },
+  {
+   "id": "IN-C03",
+   "title": "C. Receive Stock › IN-C03 double-click Confirm makes one movement",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 7877
+  },
+  {
+   "id": "IN-C04",
+   "title": "C. Receive Stock › IN-C04 receive per variant",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-C05",
+   "title": "C. Receive Stock › IN-C05 receive at a different cost (weighted average vs last price, M1-02)",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-C06",
+   "title": "C. Receive Stock › IN-C06 receive into an archived product",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-C07",
+   "title": "C. Receive Stock › IN-C07 Finance: payable / Money Out created by a receipt",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-D01",
+   "title": "D. Adjust Stock and Batch Purge › IN-D01 Change product opens the product picker",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 4110
+  },
+  {
+   "id": "IN-D02",
+   "title": "D. Adjust Stock and Batch Purge › IN-D02 pre-filled −1 is never submitted silently",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 8518
+  },
+  {
+   "id": "IN-D03",
+   "title": "D. Adjust Stock and Batch Purge › IN-D03 −2 Damaged and +1 count: preview = result, movements, activity log",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 17011
+  },
+  {
+   "id": "IN-D04",
+   "title": "D. Adjust Stock and Batch Purge › IN-D04 over-write-off refused with a clear message",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 3749
+  },
+  {
+   "id": "IN-D05",
+   "title": "D. Adjust Stock and Batch Purge › IN-D05 quantity 0, 2.5, abc, 1e3, huge refused",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 38808
+  },
+  {
+   "id": "IN-D06",
+   "title": "D. Adjust Stock and Batch Purge › IN-D06 reason \"Other\" needs a note",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 30679
+  },
+  {
+   "id": "IN-D07",
+   "title": "D. Adjust Stock and Batch Purge › IN-D07 double-click Submit: one adjustment",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 16197
+  },
+  {
+   "id": "IN-D08",
+   "title": "D. Adjust Stock and Batch Purge › IN-D08 Batch Purge & Write-off link opens a purge workflow",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: true Received: false",
+   "explained": true,
+   "ms": 7351
+  },
+  {
+   "id": "IN-D09",
+   "title": "D. Adjust Stock and Batch Purge › IN-D09 adjustment on a variant",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-D10",
+   "title": "D. Adjust Stock and Batch Purge › IN-D10 two tabs adjust the same product at once: both applied",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 6043
+  },
+  {
+   "id": "IN-E01",
+   "title": "E. Defective & Usage › IN-E01 Defective & Usage page exists",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: false Received: true",
+   "explained": true,
+   "ms": 3750
+  },
+  {
+   "id": "IN-E02",
+   "title": "E. Defective & Usage › IN-E02 supplier refunded / claim status",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-E03",
+   "title": "E. Defective & Usage › IN-E03 employee usage and factory return",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-E04",
+   "title": "E. Defective & Usage › IN-E04 invalid quantities refused",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-E05",
+   "title": "E. Defective & Usage › IN-E05 register filters, totals, export",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-E06",
+   "title": "E. Defective & Usage › IN-E06 dispositions in Reports as a loss",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-F01",
+   "title": "F. Store Transfers › IN-F01 with one active store the page says what is missing",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 1628
+  },
+  {
+   "id": "IN-F02",
+   "title": "F. Store Transfers › IN-F02 request → accept → out for delivery → receive",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-F03",
+   "title": "F. Store Transfers › IN-F03 receive directly from Accepted",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-F04",
+   "title": "F. Store Transfers › IN-F04 over-transfer, double accept, cancel at each stage",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-F05",
+   "title": "F. Store Transfers › IN-F05 transfer one variant",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-F06",
+   "title": "F. Store Transfers › IN-F06 sell transferred units before receive",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-F07",
+   "title": "F. Store Transfers › IN-F07 Activity Log names the transfer at both ends",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-G01",
+   "title": "G. Movements and reservations › IN-G01 Σ movements = physical for SW INV Tee",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 2607
+  },
+  {
+   "id": "IN-G02",
+   "title": "G. Movements and reservations › IN-G02 Social order reserve → ship → deliver",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-G03",
+   "title": "G. Movements and reservations › IN-G03 cancel releases reservation once",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-G04",
+   "title": "G. Movements and reservations › IN-G04 return / exchange labels (B4-18)",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-G05",
+   "title": "G. Movements and reservations › IN-G05 POS sale movement names the order",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-G07",
+   "title": "G. Movements and reservations › IN-G07 refused delivery restocks once",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-G08",
+   "title": "G. Movements and reservations › IN-G08 over-reserved after write-off of reserved units",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-G06",
+   "title": "G. Movements and reservations › IN-G06 two tabs sell the last unit at the same time",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-G09",
+   "title": "G. Movements and reservations › IN-G09 low-stock threshold per product",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 870
+  },
+  {
+   "id": "IN-H01",
+   "title": "H. Reconciliation and I. Permissions › IN-H01 5 products: Inventory list = Flow = product docket = API",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 10017
+  },
+  {
+   "id": "IN-I01",
+   "title": "H. Reconciliation and I. Permissions › IN-I01 staff can adjust / write off?",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 254
+  },
+  {
+   "id": "IN-I02",
+   "title": "H. Reconciliation and I. Permissions › IN-I02 inventory API leaks no secrets",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 2811
+  },
+  {
+   "id": "IN-M01",
+   "title": "M. Mobile › IN-M01 inventory list on a phone @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 269
+  },
+  {
+   "id": "IN-M02",
+   "title": "M. Mobile › IN-M02 Flow on a phone @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 279
+  },
+  {
+   "id": "IN-M03",
+   "title": "M. Mobile › IN-M03 Adjust form on a phone: picker visible, keypad, submit reachable, preview @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 237
+  },
+  {
+   "id": "IN-M04",
+   "title": "M. Mobile › IN-M04 camera / Bluetooth scan into search @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-M05",
+   "title": "M. Mobile › IN-M05 Android Back with the Movements panel open @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 337
+  },
+  {
+   "id": "IN-M06",
+   "title": "M. Mobile › IN-M06 Batch Purge table on a phone @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "IN-M07",
+   "title": "M. Mobile › IN-M07 Transfers on a phone (2 stores) @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  }
+ ],
+ "facts": [
+  {
+   "title": "IN-A02",
+   "device": "D1",
+   "text": "{\"inventoryChips\":{\"All\":35,\"Low\":15,\"Out\":7,\"Reserved\":9},\"apiLowByRule\":15,\"apiOutByRule\":7,\"flow\":{\"tracked\":25,\"available\":409,\"reserved\":32,\"low\":10,\"out\":5}}"
+  },
+  {
+   "title": "IN-A06",
+   "device": "D1",
+   "text": "actions: Receive stock, Adjust stock, Transfer stock, View details, View movements"
+  },
+  {
+   "title": "IN-A06",
+   "device": "D1",
+   "text": "Receive stock link: /admin/inventory/purchase-orders?product_id=173&shop_id=4"
+  },
+  {
+   "title": "IN-A07",
+   "device": "D1",
+   "text": "CSV 30 rows, header Product | Product code | SKU | Variant | Location | Physical | Reserved | Available | Incoming | Sold 30d | Days cover | Stock status | Last movement"
+  },
+  {
+   "title": "IN-A08",
+   "device": "D1",
+   "text": "ZZ Inactive Tee: API rows 35, list rows 1"
+  },
+  {
+   "title": "IN-B01",
+   "device": "D1",
+   "text": "{\"kpis\":{\"tracked\":25,\"available\":409,\"reserved\":32,\"low\":10,\"out\":5},\"apiAvailable\":409,\"apiReserved\":32,\"inventoryRecords\":35,\"summary\":{\"tracked\":35,\"physical\":441,\"available\":409,\"reserved\":32,\"healthy\":13,\"low\":15,\"out\":7,\"reserved_rows\":9,\"products_tracked\":25,\"products_healthy\":10,\"products_low\":10,\"products_out\":5,\"products_reserved\":8}}"
+  },
+  {
+   "title": "IN-B02",
+   "device": "D1",
+   "text": "{\"Needs Attention\":\"badge 15, rows 15\",\"Out of Stock\":\"badge 5, rows 5\",\"Low Stock\":\"badge 10, rows 10\",\"Reserved Stock\":\"badge 8, rows 8\",\"All Inventory\":\"25 rows\",\"Rush Hour View\":\"15 rows\",\"Branch Shortages\":\"7 rows\"}"
+  },
+  {
+   "title": "IN-B05",
+   "device": "D1",
+   "text": "Flow row before \" · SW INV Tee UERVE5 PRD-238 · category 1 SWINV-UERVE5 10 0 10 10 — — Healthy Move\" / after 8 s \" · SW INV Tee UERVE5 PRD-238 · category 1 SWINV-UERVE5 10 0 10 10 — — Healthy Move\" (no reload)"
+  },
+  {
+   "title": "IN-C01",
+   "device": "D1",
+   "text": "Receive stock → https://app.ecombaba.xyz/admin/inventory/purchase-orders?product_id=238&shop_id=4; quantity field: true"
+  },
+  {
+   "title": "IN-C02",
+   "device": "D1",
+   "text": "{\"\\\"0\\\"\":\"button disabled\",\"\\\"2.5\\\"\":\"not sent\",\"\\\"abc\\\"\":\"not sent\",\"\\\"\\\"\":\"button disabled\",\"\\\"999999999\\\"\":\"not sent\"}"
+  },
+  {
+   "title": "IN-D02",
+   "device": "D1",
+   "text": "prefilled \"-1\", review step false"
+  },
+  {
+   "title": "IN-D03",
+   "device": "D1",
+   "text": "activity lines for SW INV Tee: 12; movements via API: 5"
+  },
+  {
+   "title": "IN-D05",
+   "device": "D1",
+   "text": "{\"0\":\"disabled\",\"-2.5\":\"HTTP not sent\",\"abc\":\"HTTP not sent\",\"-1e3\":\"disabled\",\"-99999999999\":\"disabled\"}"
+  },
+  {
+   "title": "IN-D08",
+   "device": "D1",
+   "text": "link → https://app.ecombaba.xyz/admin/inventory/product-batches?purge=1 H1 \"Stock Entry\"; purge controls false"
+  },
+  {
+   "title": "IN-F01",
+   "device": "D1",
+   "text": "destinations: none; explanation shown: false"
+  },
+  {
+   "title": "IN-G01",
+   "device": "D1",
+   "text": "8 movements, Σ 13, physical 13; sample keys id,inventory_id,type,quantity_change,reference_type,reference_id,note,created_by,created_at,shop_id,balance_after,reason_code,tenant_id,inventory,shop,actor"
+  },
+  {
+   "title": "IN-G09",
+   "device": "D1",
+   "text": "thresholds in use: 5"
+  },
+  {
+   "title": "IN-H01",
+   "device": "D1",
+   "text": "SW SMK M Simple: API phys 0 res 0 avail 0 | Flow \" · SW SMK M Simple PRD-184 · SW SMK CatA SW-SMK-M1 13 3 10 10 — — Low Stock Move\" ;; category 1 T version 4: API phys 4 res 4 avail 0 | Flow \" · category 1 T version 4 PRD-162 · category 1 — 4 4 0 0 STOCKOUT — — Out of Stock Receive\" ;; Test Product-1: API phys 1 res 0 avail 1 | Flow \" · Test Product-1 PRD-156 · Category Test 1 — 1 0 1 1 1 pcs 30d Low Stock Move\" ;; ZZ One Left Tee: API phys 1 res 0 avail 1 | Flow \" · ZZ One Left Tee PRD-172 · category 5 — 1 0 1 1 1 pcs 30d Low Stock Move\" ;; category 1 T version 2: API phys 1 res 0 avail 1 | Flow \" · category 1 T version 2 PRD-158 · category 1 — 1 0 1 1 — — Low Stock Move\""
+  }
+ ],
+ "skipped": [
+  {
+   "title": "C. Receive Stock › IN-C01 receive via the row \"Receive stock\" link",
+   "device": "D1",
+   "reason": "Receive Stock now goes to https://app.ecombaba.xyz/admin/inventory/purchase-orders?product_id=238&shop_id=4 (Purchase Orders); receiving through a PO is covered by the PO plan."
+  },
+  {
+   "title": "C. Receive Stock › IN-C04 receive per variant",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "C. Receive Stock › IN-C05 receive at a different cost (weighted average vs last price, M1-02)",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "C. Receive Stock › IN-C06 receive into an archived product",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "C. Receive Stock › IN-C07 Finance: payable / Money Out created by a receipt",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "D. Adjust Stock and Batch Purge › IN-D09 adjustment on a variant",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "E. Defective & Usage › IN-E02 supplier refunded / claim status",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "E. Defective & Usage › IN-E03 employee usage and factory return",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "E. Defective & Usage › IN-E04 invalid quantities refused",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "E. Defective & Usage › IN-E05 register filters, totals, export",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "E. Defective & Usage › IN-E06 dispositions in Reports as a loss",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "F. Store Transfers › IN-F02 request → accept → out for delivery → receive",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "F. Store Transfers › IN-F03 receive directly from Accepted",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "F. Store Transfers › IN-F04 over-transfer, double accept, cancel at each stage",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "F. Store Transfers › IN-F05 transfer one variant",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "F. Store Transfers › IN-F06 sell transferred units before receive",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "F. Store Transfers › IN-F07 Activity Log names the transfer at both ends",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "G. Movements and reservations › IN-G02 Social order reserve → ship → deliver",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "G. Movements and reservations › IN-G03 cancel releases reservation once",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "G. Movements and reservations › IN-G04 return / exchange labels (B4-18)",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "G. Movements and reservations › IN-G05 POS sale movement names the order",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "G. Movements and reservations › IN-G07 refused delivery restocks once",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "G. Movements and reservations › IN-G08 over-reserved after write-off of reserved units",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "G. Movements and reservations › IN-G06 two tabs sell the last unit at the same time",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "H. Reconciliation and I. Permissions › IN-I01 staff can adjust / write off?",
+   "device": "D1",
+   "reason": "auth/staff.json missing or expired: run `npm run auth:staff`"
+  },
+  {
+   "title": "M. Mobile › IN-M01 inventory list on a phone @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › IN-M02 Flow on a phone @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › IN-M03 Adjust form on a phone: picker visible, keypad, submit reachable, preview @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › IN-M04 camera / Bluetooth scan into search @mobile",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "M. Mobile › IN-M05 Android Back with the Movements panel open @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › IN-M06 Batch Purge table on a phone @mobile",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "M. Mobile › IN-M07 Transfers on a phone (2 stores) @mobile",
+   "device": "D1",
+   "reason": ""
+  }
+ ],
+ "serverErrors": [],
+ "data": [
+  {
+   "name": "SW INV Tee UERVE5",
+   "cleanedUp": false,
+   "note": "id 238, seeded 10 units via Adjust (+), written off and archived in teardown"
+  }
+ ]
+}

@@ -1,0 +1,497 @@
+{
+ "section": "13_returns_exchanges",
+ "runId": "S2",
+ "finishedAt": "2026-12-02T00:09:26.698Z",
+ "bugs": [
+  {
+   "id": "S13-01",
+   "key": "POS-date-today",
+   "title": "Classic POS refuses every sale: \"The order date field must be a date before or equal to today\"",
+   "severity": "High",
+   "steps": [
+    "Open POS (in the morning, Dhaka time)",
+    "Add a product, pay the exact amount in Cash",
+    "Complete Sale"
+   ],
+   "expected": "Sale saved with today's date",
+   "actual": "HTTP 422. The Date box shows 2026-12-02 (today in Dhaka) but its own limit is max=\"2026-12-01\", one day behind; POS 2 sells normally at the same time",
+   "apiProof": {
+    "success": false,
+    "message": "The order date field must be a date before or equal to today.",
+    "errors": {
+     "order_date": [
+      "The order date field must be a date before or equal to today."
+     ]
+    }
+   },
+   "screenshots": [],
+   "tests": [
+    "RE-C03",
+    "RE-C04"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S13-02",
+   "key": "A03-wild",
+   "title": "Returns Ledger search treats \"%\" as a wildcard",
+   "severity": "Low",
+   "steps": [
+    "Returns Ledger",
+    "Search \"%\""
+   ],
+   "expected": "Only requests containing \"%\"",
+   "actual": "20 rows",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "RE-A03"
+   ],
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "retests": [
+  {
+   "id": "B2-16",
+   "status": "Fixed",
+   "note": "Exchanges chip 8 vs server 8 (all pages)",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-037",
+   "status": "Fixed",
+   "note": "Exchanges chip rows: 8 (Exchange)",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "M1-15",
+   "status": "Still Failing",
+   "note": "refund amount visible before Complete Return: false; first line + disabled at max: true",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-038",
+   "status": "Still Failing",
+   "note": "Complete Return enabled with a reason of spaces: true (not pressed)",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "B2-20",
+   "status": "Fixed",
+   "note": "payout options: Cash, bKash, Nagad, Bank",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-039",
+   "status": "Fixed",
+   "note": "ORD-P-1796190813435540 after returning 1 of 3: status \"delivered\"",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "B4-02",
+   "status": "Fixed",
+   "note": "payout bKash → saved \"bkash\"",
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "RE-A01/A02",
+   "title": "A. Ledger › RE-A01/A02 subtitle = All = server; chips add up and filter @primary",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 6472
+  },
+  {
+   "id": "RE-A03",
+   "title": "A. Ledger › RE-A03 search by request, order, phone, name, %",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 13543
+  },
+  {
+   "id": "RE-A04",
+   "title": "A. Ledger › RE-A04 Refund / Diff per row = the API amount",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5823
+  },
+  {
+   "id": "RE-A05",
+   "title": "A. Ledger › RE-A05 View details shows items, reason, payout method, amount, who / when",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5283
+  },
+  {
+   "id": "RE-A06",
+   "title": "A. Ledger › RE-A06 date filter and Export",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "RE-B01",
+   "title": "B. Return form › RE-B01 order picker lists only returnable orders",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 17050
+  },
+  {
+   "id": "RE-B02/B03",
+   "title": "B. Return form › RE-B02/B03 limits per line; refund shown before saving",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 6528
+  },
+  {
+   "id": "RE-B04",
+   "title": "B. Return form › RE-B04 reason required; spaces refused; nothing selected refused",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 6552
+  },
+  {
+   "id": "RE-B05",
+   "title": "B. Return form › RE-B05 payout methods include Nagad",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 6648
+  },
+  {
+   "id": "RE-B06",
+   "title": "B. Return form › RE-B06 closing the form saves nothing",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 8208
+  },
+  {
+   "id": "RE-C01/C02",
+   "title": "C. Returns › RE-C01/C02 partial return, then over-return refused @primary",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 31745
+  },
+  {
+   "id": "RE-C03",
+   "title": "C. Returns › RE-C03 order discount shared on a partial return",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: POS sale: {\"success\":false,\"message\":\"The order date field must be a date before or equal to today.\",\"errors\":{\"order_date\":[\"The order date field must be a date before or equal to today.\"]}}  expect(received).toBeLessThan(expected)  Expected: < 300 Received:   422",
+   "explained": true,
+   "ms": 9501
+  },
+  {
+   "id": "RE-C04",
+   "title": "C. Returns › RE-C04 partial return of an order with transport: delivery not refunded silently",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: POS sale: {\"success\":false,\"message\":\"The order date field must be a date before or equal to today.\",\"errors\":{\"order_date\":[\"The order date field must be a date before or equal to today.\"]}}  expect(received).toBeLessThan(expected)  Expected: < 300 Received:   422",
+   "explained": true,
+   "ms": 8780
+  },
+  {
+   "id": "RE-C06",
+   "title": "C. Returns › RE-C06 bKash payout is kept",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 15160
+  },
+  {
+   "id": "RE-C07",
+   "title": "C. Returns › RE-C07 double-click Complete Return: one request",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 1 Received: 0",
+   "explained": false,
+   "ms": 21400
+  },
+  {
+   "id": "RE-C05",
+   "title": "C. Returns › RE-C05 return on a part-paid order (BUG-031 / TJB-14)",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "RE-C08",
+   "title": "C. Returns › RE-C08 two tabs return the last unit",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "RE-C09",
+   "title": "C. Returns › RE-C09 customer, Dashboard, Reports and Activity Log after a return",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "RE-D01",
+   "title": "D. Exchanges › RE-D01 same-price exchange moves stock both ways",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: {\"success\":false,\"message\":\"The items.0.exchange_product_id field is required.\",\"errors\":{\"items.0.exchange_product_id\":[\"The items.0.exchange_product_id field is required.\"]}}  expect(received).toBeLessThan(expected)  Expected: < 300 Received:   422",
+   "explained": false,
+   "ms": 26909
+  },
+  {
+   "id": "RE-D04",
+   "title": "D. Exchanges › RE-D04 replacement with 0 stock is refused",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 19646
+  },
+  {
+   "id": "RE-D02",
+   "title": "D. Exchanges › RE-D02 cheaper exchange refunds the difference (BUG-034)",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "RE-D03",
+   "title": "D. Exchanges › RE-D03 dearer exchange collects the difference",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "RE-D05",
+   "title": "D. Exchanges › RE-D05 variant replacement offers a size / colour choice",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "RE-D06",
+   "title": "D. Exchanges › RE-D06 order lines and stock labels after an exchange (BUG-035, B4-18)",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "RE-M01",
+   "title": "M. Mobile › RE-M01 ledger on a phone @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 375
+  },
+  {
+   "id": "RE-M02/M04",
+   "title": "M. Mobile › RE-M02/M04 return form on a phone: buttons ≥ 32 px; Back closes it @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 480
+  },
+  {
+   "id": "RE-M03",
+   "title": "M. Mobile › RE-M03 exchange replacement search on a phone @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  }
+ ],
+ "facts": [
+  {
+   "title": "RE-A01/A02",
+   "device": "D1",
+   "text": "{\"sub\":32,\"chips\":{\"All\":32,\"Returns\":24,\"Exchanges\":8},\"server\":32,\"serverExchanges\":8}"
+  },
+  {
+   "title": "RE-A03",
+   "device": "D1",
+   "text": "{\"RR-2026120211373524\":1,\"ORD-P-1795811132705794\":1,\"01700000096\":1,\"SW SMK\":2,\"%\":20}"
+  },
+  {
+   "title": "RE-A05",
+   "device": "D1",
+   "text": "details: {\"reason\":true,\"payout\":false,\"amount\":true,\"who\":false}"
+  },
+  {
+   "title": "RE-A05",
+   "device": "D1",
+   "text": "return details window shows no payout method (the API stores refund_method)"
+  },
+  {
+   "title": "RE-B01",
+   "device": "D1",
+   "text": "picker shows 10: all returnable"
+  },
+  {
+   "title": "RE-D04",
+   "device": "D1",
+   "text": "0-stock replacement offered in the picker: true"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "A. Ledger › RE-A06 date filter and Export",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "C. Returns › RE-C05 return on a part-paid order (BUG-031 / TJB-14)",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "C. Returns › RE-C08 two tabs return the last unit",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "C. Returns › RE-C09 customer, Dashboard, Reports and Activity Log after a return",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "D. Exchanges › RE-D02 cheaper exchange refunds the difference (BUG-034)",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "D. Exchanges › RE-D03 dearer exchange collects the difference",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "D. Exchanges › RE-D05 variant replacement offers a size / colour choice",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "D. Exchanges › RE-D06 order lines and stock labels after an exchange (BUG-035, B4-18)",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "M. Mobile › RE-M01 ledger on a phone @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › RE-M02/M04 return form on a phone: buttons ≥ 32 px; Back closes it @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › RE-M03 exchange replacement search on a phone @mobile",
+   "device": "D1",
+   "reason": ""
+  }
+ ],
+ "serverErrors": [],
+ "data": [
+  {
+   "name": "SW RET S2",
+   "cleanedUp": false,
+   "note": "id 248, 20 units; written off and archived in clean-up"
+  },
+  {
+   "name": "ORD-P-1796190813435540",
+   "cleanedUp": false,
+   "note": "pos2 order; cancelled or fully returned in clean-up"
+  },
+  {
+   "name": "return on ORD-P-1796190813435540",
+   "cleanedUp": false,
+   "note": "returns cannot be undone"
+  },
+  {
+   "name": "ORD-P-1796190859030526",
+   "cleanedUp": false,
+   "note": "pos2 order; cancelled or fully returned in clean-up"
+  },
+  {
+   "name": "ORD-P-1796190874855960",
+   "cleanedUp": false,
+   "note": "pos2 order; cancelled or fully returned in clean-up"
+  },
+  {
+   "name": "SW RET B S2",
+   "cleanedUp": false,
+   "note": "id 249, 5 units; written off and archived in clean-up"
+  },
+  {
+   "name": "ORD-P-1796190906174643",
+   "cleanedUp": false,
+   "note": "pos2 order; cancelled or fully returned in clean-up"
+  },
+  {
+   "name": "SW RET Zero S2",
+   "cleanedUp": false,
+   "note": "id 250, 0 units; written off and archived in clean-up"
+  },
+  {
+   "name": "ORD-P-1796190933006105",
+   "cleanedUp": false,
+   "note": "pos2 order; cancelled or fully returned in clean-up"
+  }
+ ]
+}

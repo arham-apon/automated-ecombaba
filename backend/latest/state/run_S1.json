@@ -1,0 +1,204 @@
+[
+  {
+    "section": "11_orders",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-01T23:27:32.139Z"
+  },
+  {
+    "section": "11_orders",
+    "kind": "product",
+    "id": 240,
+    "name": "SW ORD S1",
+    "project": "D1",
+    "meta": {
+      "role": "SALE-PRODUCT",
+      "sku": "SWORD-S1",
+      "price": 300
+    },
+    "at": "2026-12-01T23:27:35.886Z"
+  },
+  {
+    "section": "11_orders",
+    "kind": "other",
+    "name": "ORD-S-1796189344255122",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "manual"
+    },
+    "at": "2026-12-01T23:29:04.011Z"
+  },
+  {
+    "section": "11_orders",
+    "kind": "other",
+    "name": "ORD-S-1796189353168933",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "manual"
+    },
+    "at": "2026-12-01T23:29:12.871Z"
+  },
+  {
+    "section": "12_customers",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-01T23:29:22.925Z"
+  },
+  {
+    "section": "13_returns_exchanges",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-01T23:30:41.558Z"
+  },
+  {
+    "section": "13_returns_exchanges",
+    "kind": "product",
+    "id": 241,
+    "name": "SW RET S1",
+    "project": "D1",
+    "meta": {
+      "role": "SALE-PRODUCT",
+      "sku": "SWRET-S1",
+      "price": 300
+    },
+    "at": "2026-12-01T23:30:45.626Z"
+  },
+  {
+    "section": "13_returns_exchanges",
+    "kind": "product",
+    "id": 242,
+    "name": "SW RET B S1",
+    "project": "D1",
+    "meta": {
+      "role": "SALE-PRODUCT-B",
+      "sku": "SWRETB-S1",
+      "price": 300
+    },
+    "at": "2026-12-01T23:31:35.539Z"
+  },
+  {
+    "section": "13_returns_exchanges",
+    "kind": "product",
+    "id": 243,
+    "name": "SW RET Zero S1",
+    "project": "D1",
+    "meta": {
+      "role": "SALE-PRODUCT-ZERO",
+      "sku": "SWRETZERO-S1",
+      "price": 300
+    },
+    "at": "2026-12-01T23:31:50.266Z"
+  },
+  {
+    "section": "14_pos",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-01T23:31:57.974Z"
+  },
+  {
+    "section": "14_pos",
+    "kind": "product",
+    "id": 244,
+    "name": "SW POS S1",
+    "project": "D1",
+    "meta": {
+      "role": "SALE-PRODUCT",
+      "sku": "SWPOS-S1",
+      "price": 350
+    },
+    "at": "2026-12-01T23:32:02.490Z"
+  },
+  {
+    "section": "15_pos2",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-01T23:33:12.756Z"
+  },
+  {
+    "section": "15_pos2",
+    "kind": "product",
+    "id": 245,
+    "name": "SW PS2 S1",
+    "project": "D1",
+    "meta": {
+      "role": "SALE-PRODUCT",
+      "sku": "SWPS2-S1",
+      "price": 350
+    },
+    "at": "2026-12-01T23:33:16.707Z"
+  },
+  {
+    "section": "15_pos2",
+    "kind": "other",
+    "name": "ORD-P-1796189605494773",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "pos2"
+    },
+    "at": "2026-12-01T23:33:26.759Z"
+  },
+  {
+    "section": "15_pos2",
+    "kind": "other",
+    "name": "ORD-P-1796189616619838",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "pos2"
+    },
+    "at": "2026-12-01T23:33:37.885Z"
+  },
+  {
+    "section": "15_pos2",
+    "kind": "other",
+    "name": "ORD-P-1796189624290892",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "pos2"
+    },
+    "at": "2026-12-01T23:33:47.768Z"
+  },
+  {
+    "section": "16_social_orders",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-01T23:33:47.844Z"
+  },
+  {
+    "section": "16_social_orders",
+    "kind": "product",
+    "id": 246,
+    "name": "SW SOC S1",
+    "project": "D1",
+    "meta": {
+      "role": "SALE-PRODUCT",
+      "sku": "SWSOC-S1",
+      "price": 350
+    },
+    "at": "2026-12-01T23:33:51.506Z"
+  },
+  {
+    "section": "17_reports_reconciliation",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-01T23:35:26.185Z"
+  },
+  {
+    "section": "18_action_center_followups",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-01T23:35:30.355Z"
+  }
+]

@@ -1,0 +1,574 @@
+{
+ "section": "11_orders",
+ "runId": "S2",
+ "finishedAt": "2026-12-02T00:09:26.691Z",
+ "bugs": [
+  {
+   "id": "S11-01",
+   "key": "C05-no-store",
+   "title": "Orders made with \"Create Order\" get no store, so they cannot be shipped",
+   "severity": "Medium",
+   "steps": [
+    "Orders → Create Order",
+    "Save"
+   ],
+   "expected": "Assigned to the current store (Main Branch)",
+   "actual": "shop_id empty; no control to assign one",
+   "apiProof": {
+    "order": "ORD-S-1796190404956849",
+    "shop_id": null
+   },
+   "screenshots": [],
+   "tests": [
+    "OR-C01/C05"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S11-02",
+   "key": "C06-districts",
+   "title": "Different district lists: Create Order has all districts, New Social Order only 6",
+   "severity": "Low",
+   "steps": [
+    "Orders → Create Order: District list",
+    "New Social Order: District list"
+   ],
+   "expected": "The same district list everywhere (also used by delivery charges and reports)",
+   "actual": "Create Order 64 options, Social 7 options",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "OR-C06"
+   ],
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "retests": [
+  {
+   "id": "P1-10",
+   "status": "Fixed",
+   "note": "Fee column hidden then reload → still hidden",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-002",
+   "status": "Still Failing",
+   "note": "4 POS rows on page 1 show \"12:00 AM\" (checked 8 POS orders via API)",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "TJB-07",
+   "status": "Still Failing",
+   "note": "ORD-S-1796189353168933: payment words seen paid, due",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "P1-02",
+   "status": "Fixed",
+   "note": "Cancelled order actions: Issue Refund, Print Invoice, Issue Refund, Issue Refund; cancelled ORD-S-1796190500762556: Collect Payment offered false",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "B1-08",
+   "status": "Fixed",
+   "note": "Escape closes the order window: true",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "P1-09",
+   "status": "Fixed",
+   "note": "paid stored 100.55 for ৳100.55",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "B4-06",
+   "status": "Fixed",
+   "note": "cancelled with ৳100 paid → payment_status \"refund_due\"",
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "OR-A01",
+   "title": "A. List, tabs, search › OR-A01 tab counts = orders/summary; All = sum of statuses @primary",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 3402
+  },
+  {
+   "id": "OR-A02",
+   "title": "A. List, tabs, search › OR-A02 each status tab lists only that status",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 10329
+  },
+  {
+   "id": "OR-A03",
+   "title": "A. List, tabs, search › OR-A03 search: number, numeric part, phone, +880, name, wildcards, <b>",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 19502
+  },
+  {
+   "id": "OR-A04",
+   "title": "A. List, tabs, search › OR-A04 \"Today\" uses today in Dhaka; the 25 Dec order is not counted",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5615
+  },
+  {
+   "id": "OR-A05",
+   "title": "A. List, tabs, search › OR-A05 \"Needs attention\" rows show a reason",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5381
+  },
+  {
+   "id": "OR-A06",
+   "title": "A. List, tabs, search › OR-A06 rows per page, pager, \"of N\" = server",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 6660
+  },
+  {
+   "id": "OR-A07",
+   "title": "A. List, tabs, search › OR-A07 Columns choice survives reload",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 6774
+  },
+  {
+   "id": "OR-A09",
+   "title": "A. List, tabs, search › OR-A09 order APIs leak no staff records or secrets",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 6145
+  },
+  {
+   "id": "OR-A08",
+   "title": "A. List, tabs, search › OR-A08 \"Same phone (this page)\" groups orders by phone",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OR-B01",
+   "title": "B. Order window › OR-B01 Paid + Due = Total; items = subtotal, for 5 orders",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 16576
+  },
+  {
+   "id": "OR-B02",
+   "title": "B. Order window › OR-B02 POS order time is the real time, not 12:00 AM",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 4425
+  },
+  {
+   "id": "OR-B03",
+   "title": "B. Order window › OR-B03 a cancelled order shows one payment state everywhere",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 8371
+  },
+  {
+   "id": "OR-B04",
+   "title": "B. Order window › OR-B04 actions match the status; no payment on a cancelled order",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 10593
+  },
+  {
+   "id": "OR-B05",
+   "title": "B. Order window › OR-B05 ?order=<id> deep link; unknown id is friendly",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 10031
+  },
+  {
+   "id": "OR-B06",
+   "title": "B. Order window › OR-B06 Escape and Close close the order window",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 6594
+  },
+  {
+   "id": "OR-C01/C05",
+   "title": "C. Create Order › OR-C01/C05 create: total, status, reservation, store @primary",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 15069
+  },
+  {
+   "id": "OR-C02",
+   "title": "C. Create Order › OR-C02 required fields and phone validation",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 54689
+  },
+  {
+   "id": "OR-C04",
+   "title": "C. Create Order › OR-C04 double-click Create Order makes one order",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 10841
+  },
+  {
+   "id": "OR-C03",
+   "title": "C. Create Order › OR-C03 delivery fee: negative, decimal, text",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 3811
+  },
+  {
+   "id": "OR-C06",
+   "title": "C. Create Order › OR-C06 district list: Create Order vs Social Order vs New Customer",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 7838
+  },
+  {
+   "id": "OR-D03",
+   "title": "D. Lifecycle › OR-D03 collect a part payment incl. decimals",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 10961
+  },
+  {
+   "id": "OR-D06/D07",
+   "title": "D. Lifecycle › OR-D06/D07 cancel a part-paid order; no payment afterwards",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 17789
+  },
+  {
+   "id": "OR-D01",
+   "title": "D. Lifecycle › OR-D01 edit quantity / add line / change address",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OR-D02",
+   "title": "D. Lifecycle › OR-D02 edit phone to invalid / another customer (P1-03)",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OR-D04/D05",
+   "title": "D. Lifecycle › OR-D04/D05 Mark shipped and delivered on an SW order",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OR-D08",
+   "title": "D. Lifecycle › OR-D08 illegal status moves",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OR-D09",
+   "title": "D. Lifecycle › OR-D09 two tabs: cancel vs collect payment",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OR-E01",
+   "title": "E. Bulk and export › OR-E01 bulk bar offers no send to unconnected couriers",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 4691
+  },
+  {
+   "id": "OR-E02",
+   "title": "E. Bulk and export › OR-E02 export with a status filter",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 3288
+  },
+  {
+   "id": "OR-E03",
+   "title": "E. Bulk and export › OR-E03 Print Selected Invoices opens a printable view",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OR-M01",
+   "title": "M. Mobile › OR-M01 list on a phone @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 468
+  },
+  {
+   "id": "OR-M02",
+   "title": "M. Mobile › OR-M02 all 9 status tabs reachable @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 612
+  },
+  {
+   "id": "OR-M03",
+   "title": "M. Mobile › OR-M03 order window actions reachable; Mark shipped on a phone @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 458
+  },
+  {
+   "id": "OR-M05",
+   "title": "M. Mobile › OR-M05 Back closes the order window @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 436
+  },
+  {
+   "id": "OR-M04",
+   "title": "M. Mobile › OR-M04 Create Order dialog on a phone @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  }
+ ],
+ "facts": [
+  {
+   "title": "OR-A01",
+   "device": "D1",
+   "text": "{\"tabs\":{\"All orders\":89,\"Needs attention\":21,\"Today\":5,\"Pending\":0,\"Confirmed\":17,\"Shipped\":0,\"Delivered\":38,\"Returned\":22,\"Cancelled\":12},\"summary\":{\"needs_attention\":21,\"today\":5,\"pending\":0,\"confirmed\":17,\"shipped\":0,\"delivered\":38,\"returned\":22,\"cancelled\":12,\"fraud_review\":0,\"provisional\":0,\"delivered_with_due\":4,\"couriers\":{\"steadfast\":0,\"pathao\":0,\"redx\":1,\"carrybee\":0,\"unassigned\":16},\"generated_at\":\"2026-12-02T11:44:34+06:00\"}}"
+  },
+  {
+   "title": "OR-A03",
+   "device": "D1",
+   "text": "{\"ORD-P-1795284727313730\":1,\"1795284727313730\":1,\"01700000115\":1,\"+8801700000115\":1,\"zzzz-no-such\":0,\"%\":0,\"_\":0}"
+  },
+  {
+   "title": "OR-A04",
+   "device": "D1",
+   "text": "Today tab 5; API orders dated 2026-12-02: 5 (first 100)"
+  },
+  {
+   "title": "OR-A05",
+   "device": "D1",
+   "text": "rows with no visible reason:  ORD-S-1795284867976331 Social Confirmed but not shipped for more than 4 hours N"
+  },
+  {
+   "title": "OR-B01",
+   "device": "D1",
+   "text": "ORD-S-1793035585034294 (delivered): paid 300 + due 250 ≠ total 1000; the order has a return, but the window does not show the refunded amount next to the total"
+  },
+  {
+   "title": "OR-B04",
+   "device": "D1",
+   "text": "{\"Confirmed\":[\"Print Invoice\",\"Edit Order\",\"Collect Payment\",\"Cancel Order\",\"Mark shipped\"],\"Delivered\":[\"Print Invoice\",\"Return or Exchange\"],\"Cancelled\":[\"Issue Refund\",\"Print Invoice\",\"Issue Refund\",\"Issue Refund\"]}"
+  },
+  {
+   "title": "OR-C02",
+   "device": "D1",
+   "text": "{\"no phone\":\"HTTP not sent\",\"phone 0171234\":\"HTTP 422\",\"phone letters\":\"HTTP 422\",\"no address\":\"HTTP not sent\",\"no product\":\"button disabled\"}"
+  },
+  {
+   "title": "OR-C03",
+   "device": "D1",
+   "text": "{\"-10\":\"0 → Delivery: ৳0.00\",\"80.5\":\"80.5 → Delivery: ৳80.50\",\"abc\":\"80.5 → Delivery: ৳80.50\"}"
+  },
+  {
+   "title": "OR-D03",
+   "device": "D1",
+   "text": "collect ৳100.55 → HTTP 200"
+  },
+  {
+   "title": "OR-E01",
+   "device": "D1",
+   "text": "bulk bar mentions couriers: none (none are connected)"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "A. List, tabs, search › OR-A08 \"Same phone (this page)\" groups orders by phone",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "D. Lifecycle › OR-D01 edit quantity / add line / change address",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "D. Lifecycle › OR-D02 edit phone to invalid / another customer (P1-03)",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "D. Lifecycle › OR-D04/D05 Mark shipped and delivered on an SW order",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "D. Lifecycle › OR-D08 illegal status moves",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "D. Lifecycle › OR-D09 two tabs: cancel vs collect payment",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "E. Bulk and export › OR-E02 export with a status filter",
+   "device": "D1",
+   "reason": "No Export button on Orders"
+  },
+  {
+   "title": "E. Bulk and export › OR-E03 Print Selected Invoices opens a printable view",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "M. Mobile › OR-M01 list on a phone @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › OR-M02 all 9 status tabs reachable @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › OR-M03 order window actions reachable; Mark shipped on a phone @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › OR-M05 Back closes the order window @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › OR-M04 Create Order dialog on a phone @mobile",
+   "device": "D1",
+   "reason": ""
+  }
+ ],
+ "serverErrors": [
+  "GET 500 https://app.ecombaba.xyz/api/v1/admin/external-accounts"
+ ],
+ "data": [
+  {
+   "name": "SW ORD S2",
+   "cleanedUp": false,
+   "note": "id 247, 20 units; written off and archived in clean-up"
+  },
+  {
+   "name": "ORD-S-1796190404956849",
+   "cleanedUp": false,
+   "note": "manual order; cancelled or fully returned in clean-up"
+  },
+  {
+   "name": "ORD-S-1796190468207437",
+   "cleanedUp": false,
+   "note": "manual order; cancelled or fully returned in clean-up"
+  },
+  {
+   "name": "ORD-S-1796190489401590",
+   "cleanedUp": false,
+   "note": "manual order; cancelled or fully returned in clean-up"
+  },
+  {
+   "name": "ORD-S-1796190500762556",
+   "cleanedUp": false,
+   "note": "manual order; cancelled or fully returned in clean-up"
+  }
+ ]
+}

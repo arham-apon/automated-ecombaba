@@ -1,0 +1,7 @@
+RUN S2
+order ORD-S-1796191464389337: already cancelled
+order ORD-S-1796191492230528: already cancelled
+order ORD-S-1796191504137900: already cancelled
+order ORD-S-1796191516312467: already cancelled
+stock "SW SOC S2": −20 → written off
+product #253 "SW SOC S2": archived

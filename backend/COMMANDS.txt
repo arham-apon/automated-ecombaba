@@ -1,0 +1,99 @@
+eComBaba Playwright test suite: commands
+==========================================
+Run everything in PowerShell from the backend folder.
+Do not run two test runs at the same time: they share one live business.
+
+
+0. GO TO THE FOLDER
+-------------------
+cd "C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend"
+
+
+1. SIGN IN (only when the session has expired)
+----------------------------------------------
+A browser opens. Sign in yourself; the session is saved to auth\ (never shared).
+
+npm run auth:admin
+npm run auth:staff
+
+
+2. RUN EVERYTHING
+-----------------
+Every section, every device size:
+npm run test:all
+
+Every section, desktop only (D1):
+npm test
+
+Phone and tablet checks only:
+npm run test:mobile
+
+
+3. RUN ONE SECTION (desktop)
+----------------------------
+npx playwright test tests/01_products.spec.ts --project=D1
+npx playwright test tests/02_inventory.spec.ts --project=D1
+npx playwright test tests/03_promotions.spec.ts --project=D1
+npx playwright test tests/04_delivery_charge.spec.ts --project=D1
+npx playwright test tests/05_action_center.spec.ts --project=D1
+npx playwright test tests/06_offline_operations.spec.ts --project=D1
+npx playwright test tests/07_reports.spec.ts --project=D1
+npx playwright test tests/08_activity_log.spec.ts --project=D1
+npx playwright test tests/09_customer_insights.spec.ts --project=D1
+
+Desktop and phone comparison for one section (add M1):
+npx playwright test tests/01_products.spec.ts --project=D1 --project=M1
+
+
+4. RUN ONE TEST (by plan ID)
+----------------------------
+npx playwright test -g "PR-B02" --project=D1
+
+
+5. DEVICE SIZES
+---------------
+D1 = desktop 1440x900          D2 = laptop 1366x768
+D3-portrait = tablet 768x1024  D3-landscape = tablet 1024x768
+M1 = phone 375x812             M2 = small phone 320x640
+M3 = large phone 430x932
+
+Example, small phone:
+npx playwright test tests/01_products.spec.ts --project=M2
+
+
+6. OPTIONS
+----------
+Watch in a real browser window:
+npx playwright test tests/01_products.spec.ts --project=D1 --headed
+
+Name the run (SW records end with T5):
+$env:RUN_ID='T5'; npx playwright test tests/03_promotions.spec.ts --project=D1
+
+Include the offline sale tests (owner's OK needed):
+$env:RUN_OFFLINE_TESTS='true'; npx playwright test tests/06_offline_operations.spec.ts --project=D1
+
+Run on every device, ignoring the device rules:
+$env:ALL_DEVICES='true'; npm run test:all
+
+Turn a setting off again (it stays on for the rest of that PowerShell window):
+Remove-Item Env:RUN_OFFLINE_TESTS
+
+
+7. RESULTS
+----------
+HTML report:
+npm run report
+
+Bug report for one section:
+notepad latest\bugs\section_01_products.md
+
+Check the code compiles:
+npm run typecheck
+
+What is in latest\:
+  bugs\         bug reports per section, plus <section>.cleanup.txt clean-up logs
+  exports\      downloaded CSV / PDF files
+  screenshots\  bug screenshots at D1 and M1
+
+Clean-up (archive SW data, pause SW PROMO promotions, delivery charge back
+to 80 / 80) runs automatically at the end of every run.

@@ -1,0 +1,345 @@
+[
+  {
+    "section": "11_orders",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-01T23:44:30.236Z"
+  },
+  {
+    "section": "11_orders",
+    "kind": "product",
+    "id": 247,
+    "name": "SW ORD S2",
+    "project": "D1",
+    "meta": {
+      "role": "SALE-PRODUCT",
+      "sku": "SWORD-S2",
+      "price": 300
+    },
+    "at": "2026-12-01T23:46:35.442Z"
+  },
+  {
+    "section": "11_orders",
+    "kind": "other",
+    "name": "ORD-S-1796190404956849",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "manual",
+      "product": "SW ORD S2"
+    },
+    "at": "2026-12-01T23:46:44.721Z"
+  },
+  {
+    "section": "11_orders",
+    "kind": "other",
+    "name": "ORD-S-1796190468207437",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "manual"
+    },
+    "at": "2026-12-01T23:47:51.718Z"
+  },
+  {
+    "section": "11_orders",
+    "kind": "other",
+    "name": "ORD-S-1796190489401590",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "manual"
+    },
+    "at": "2026-12-01T23:48:09.369Z"
+  },
+  {
+    "section": "11_orders",
+    "kind": "other",
+    "name": "ORD-S-1796190500762556",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "manual"
+    },
+    "at": "2026-12-01T23:48:20.594Z"
+  },
+  {
+    "section": "12_customers",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-01T23:48:42.508Z"
+  },
+  {
+    "section": "12_customers",
+    "kind": "customer",
+    "name": "SW CUS One S2",
+    "project": "D1",
+    "at": "2026-12-01T23:50:06.717Z"
+  },
+  {
+    "section": "12_customers",
+    "kind": "customer",
+    "name": "SW CUS Double S2",
+    "project": "D1",
+    "at": "2026-12-01T23:51:42.403Z"
+  },
+  {
+    "section": "13_returns_exchanges",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-01T23:52:00.472Z"
+  },
+  {
+    "section": "13_returns_exchanges",
+    "kind": "product",
+    "id": 248,
+    "name": "SW RET S2",
+    "project": "D1",
+    "meta": {
+      "role": "SALE-PRODUCT",
+      "sku": "SWRET-S2",
+      "price": 300
+    },
+    "at": "2026-12-01T23:53:22.310Z"
+  },
+  {
+    "section": "13_returns_exchanges",
+    "kind": "other",
+    "name": "ORD-P-1796190813435540",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "pos2",
+      "product": "SW RET S2"
+    },
+    "at": "2026-12-01T23:53:34.989Z"
+  },
+  {
+    "section": "13_returns_exchanges",
+    "kind": "other",
+    "name": "ORD-P-1796190859030526",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "pos2",
+      "product": "SW RET S2"
+    },
+    "at": "2026-12-01T23:54:20.487Z"
+  },
+  {
+    "section": "13_returns_exchanges",
+    "kind": "other",
+    "name": "ORD-P-1796190874855960",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "pos2",
+      "product": "SW RET S2"
+    },
+    "at": "2026-12-01T23:54:36.410Z"
+  },
+  {
+    "section": "13_returns_exchanges",
+    "kind": "product",
+    "id": 249,
+    "name": "SW RET B S2",
+    "project": "D1",
+    "meta": {
+      "role": "SALE-PRODUCT-B",
+      "sku": "SWRETB-S2",
+      "price": 300
+    },
+    "at": "2026-12-01T23:54:56.625Z"
+  },
+  {
+    "section": "13_returns_exchanges",
+    "kind": "other",
+    "name": "ORD-P-1796190906174643",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "pos2",
+      "product": "SW RET S2"
+    },
+    "at": "2026-12-01T23:55:07.472Z"
+  },
+  {
+    "section": "13_returns_exchanges",
+    "kind": "product",
+    "id": 250,
+    "name": "SW RET Zero S2",
+    "project": "D1",
+    "meta": {
+      "role": "SALE-PRODUCT-ZERO",
+      "sku": "SWRETZERO-S2",
+      "price": 300
+    },
+    "at": "2026-12-01T23:55:26.790Z"
+  },
+  {
+    "section": "13_returns_exchanges",
+    "kind": "other",
+    "name": "ORD-P-1796190933006105",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "pos2",
+      "product": "SW RET S2"
+    },
+    "at": "2026-12-01T23:55:34.279Z"
+  },
+  {
+    "section": "14_pos",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-01T23:55:43.175Z"
+  },
+  {
+    "section": "14_pos",
+    "kind": "product",
+    "id": 251,
+    "name": "SW POS S2",
+    "project": "D1",
+    "meta": {
+      "role": "SALE-PRODUCT",
+      "sku": "SWPOS-S2",
+      "price": 350
+    },
+    "at": "2026-12-01T23:58:18.021Z"
+  },
+  {
+    "section": "15_pos2",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-01T23:59:55.960Z"
+  },
+  {
+    "section": "15_pos2",
+    "kind": "product",
+    "id": 252,
+    "name": "SW PS2 S2",
+    "project": "D1",
+    "meta": {
+      "role": "SALE-PRODUCT",
+      "sku": "SWPS2-S2",
+      "price": 350
+    },
+    "at": "2026-12-02T00:01:25.060Z"
+  },
+  {
+    "section": "15_pos2",
+    "kind": "other",
+    "name": "ORD-P-1796191295215957",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "pos2"
+    },
+    "at": "2026-12-02T00:01:36.723Z"
+  },
+  {
+    "section": "15_pos2",
+    "kind": "other",
+    "name": "ORD-P-1796191309598886",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "pos2"
+    },
+    "at": "2026-12-02T00:01:50.909Z"
+  },
+  {
+    "section": "15_pos2",
+    "kind": "other",
+    "name": "ORD-P-1796191320431600",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "pos2"
+    },
+    "at": "2026-12-02T00:02:03.890Z"
+  },
+  {
+    "section": "16_social_orders",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-02T00:02:06.270Z"
+  },
+  {
+    "section": "16_social_orders",
+    "kind": "product",
+    "id": 253,
+    "name": "SW SOC S2",
+    "project": "D1",
+    "meta": {
+      "role": "SALE-PRODUCT",
+      "sku": "SWSOC-S2",
+      "price": 350
+    },
+    "at": "2026-12-02T00:04:12.216Z"
+  },
+  {
+    "section": "16_social_orders",
+    "kind": "other",
+    "name": "ORD-S-1796191464389337",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "social"
+    },
+    "at": "2026-12-02T00:04:26.132Z"
+  },
+  {
+    "section": "16_social_orders",
+    "kind": "other",
+    "name": "ORD-S-1796191492230528",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "social"
+    },
+    "at": "2026-12-02T00:04:54.126Z"
+  },
+  {
+    "section": "16_social_orders",
+    "kind": "other",
+    "name": "ORD-S-1796191504137900",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "social"
+    },
+    "at": "2026-12-02T00:05:07.621Z"
+  },
+  {
+    "section": "16_social_orders",
+    "kind": "other",
+    "name": "ORD-S-1796191516312467",
+    "project": "D1",
+    "meta": {
+      "order": true,
+      "channel": "social"
+    },
+    "at": "2026-12-02T00:05:18.050Z"
+  },
+  {
+    "section": "17_reports_reconciliation",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-02T00:05:20.910Z"
+  },
+  {
+    "section": "18_action_center_followups",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-02T00:06:11.478Z"
+  }
+]

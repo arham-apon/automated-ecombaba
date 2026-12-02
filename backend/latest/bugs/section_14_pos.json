@@ -1,0 +1,481 @@
+{
+ "section": "14_pos",
+ "runId": "S2",
+ "finishedAt": "2026-12-02T00:09:26.701Z",
+ "bugs": [
+  {
+   "id": "S14-01",
+   "key": "B02-oversell",
+   "title": "POS cart lets the quantity go above the stock",
+   "severity": "High",
+   "steps": [
+    "POS",
+    "Add \"QA Simple Img\" (2 in stock) three times"
+   ],
+   "expected": "Quantity stops at 2 with a message",
+   "actual": "Quantity 3",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "PS-B01/B02"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S14-02",
+   "key": "POS-date-today",
+   "title": "Classic POS refuses every sale: \"The order date field must be a date before or equal to today\"",
+   "severity": "High",
+   "steps": [
+    "Open POS (in the morning, Dhaka time)",
+    "Add a product, pay the exact amount in Cash",
+    "Complete Sale"
+   ],
+   "expected": "Sale saved with today's date",
+   "actual": "HTTP 422. The Date box shows 2026-12-02 (today in Dhaka) but its own limit is max=\"2026-12-01\", one day behind; POS 2 sells normally at the same time",
+   "apiProof": {
+    "success": false,
+    "message": "The order date field must be a date before or equal to today.",
+    "errors": {
+     "order_date": [
+      "The order date field must be a date before or equal to today."
+     ]
+    }
+   },
+   "screenshots": [],
+   "tests": [
+    "PS-C01",
+    "PS-C03",
+    "PS-C04",
+    "PS-C05",
+    "PS-C07",
+    "PS-C08"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S14-03",
+   "key": "B05-max-yesterday",
+   "title": "POS date picker's latest allowed date is yesterday (UTC), not today in Dhaka",
+   "severity": "Medium",
+   "steps": [
+    "Open POS in the morning (Dhaka time)",
+    "Look at the Date field limit"
+   ],
+   "expected": "Latest date = today in Dhaka (2026-12-02)",
+   "actual": "max=\"2026-12-01\" while the box defaults to 2026-12-02",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "PS-B05"
+   ],
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "retests": [
+  {
+   "id": "T3-05",
+   "status": "Still Failing",
+   "note": "POS tiles: variant products at ৳0: Category 3 T, cat 4 T, category 4 T v2",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-010",
+   "status": "Fixed",
+   "note": "searching the SKU shown on a tile → 1 result(s)",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-017",
+   "status": "Still Failing",
+   "note": "after unknown code the box holds \"0000000000000\"; next real scan added \"SW RET B S2\": true",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "B4-22",
+   "status": "Still Failing",
+   "note": "5 pings / 60 s, 4 aborted",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-011",
+   "status": "Still Failing",
+   "note": "3 taps on a 2-stock item → qty 3",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-022",
+   "status": "Still Failing",
+   "note": "discount 33.33 on ৳500 → total 500, complete enabled true",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-030",
+   "status": "Still Failing",
+   "note": "discount 99999 on ৳500 → total 500, complete enabled true",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-012",
+   "status": "Fixed",
+   "note": "date box accepts 2026-12-03; max attribute 2026-12-01",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-026",
+   "status": "Still Failing",
+   "note": "help \"Opens full customer form (name + phone required)\" vs dialog \"Add Customer Optional. A walk-in sale can be charged without customer details. Phone numbe\"",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-013",
+   "status": "Still Failing",
+   "note": "no validation message for 0171234 before Complete Sale (not pressed)",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-024",
+   "status": "Still Failing",
+   "note": "adding the ৳0 product \"category 1 T version 2\" shows no warning",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-025",
+   "status": "Fixed",
+   "note": "cash 1000 on ৳350 → change shown 650",
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "PS-A01",
+   "title": "A. First look and search › PS-A01 outlet = Main Branch, only active stores, date = today @primary",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 3502
+  },
+  {
+   "id": "PS-A02",
+   "title": "A. First look and search › PS-A02 tile price / stock = products API; variants never ৳0",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 3226
+  },
+  {
+   "id": "PS-A03",
+   "title": "A. First look and search › PS-A03 search by name, SKU, category, zzzz, %",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 11214
+  },
+  {
+   "id": "PS-A04",
+   "title": "A. First look and search › PS-A04 out-of-stock and archived products are not sellable",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 7477
+  },
+  {
+   "id": "PS-A05",
+   "title": "A. First look and search › PS-A05 unknown barcode clears; a real code then adds the item",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 6862
+  },
+  {
+   "id": "PS-A06",
+   "title": "A. First look and search › PS-A06 pos/ping: none aborted in 60 s",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 62792
+  },
+  {
+   "id": "PS-B01/B02",
+   "title": "B. Cart and guards › PS-B01/B02 one line per product; quantity stops at stock",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 7304
+  },
+  {
+   "id": "PS-B03",
+   "title": "B. Cart and guards › PS-B03 order discount: decimals, negative, above the cart",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 6856
+  },
+  {
+   "id": "PS-B04",
+   "title": "B. Cart and guards › PS-B04 transport cost negative / text",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5724
+  },
+  {
+   "id": "PS-B05",
+   "title": "B. Cart and guards › PS-B05 future sale date refused",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 3549
+  },
+  {
+   "id": "PS-B06",
+   "title": "B. Cart and guards › PS-B06 Complete Sale with an empty cart is refused",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5283
+  },
+  {
+   "id": "PS-B07",
+   "title": "B. Cart and guards › PS-B07 Register Customer help text vs dialog",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 3160
+  },
+  {
+   "id": "PS-B08",
+   "title": "B. Cart and guards › PS-B08 invalid customer mobile refused before the sale",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 5803
+  },
+  {
+   "id": "PS-B09",
+   "title": "B. Cart and guards › PS-B09 Hold Sale → Held → resume",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 11014
+  },
+  {
+   "id": "PS-B10",
+   "title": "B. Cart and guards › PS-B10 ৳0 product gives a warning",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 6012
+  },
+  {
+   "id": "PS-C01",
+   "title": "C. Sales › PS-C01 exact cash sale: order, paid, stock, time @primary",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: POS sale: {\"success\":false,\"message\":\"The order date field must be a date before or equal to today.\",\"errors\":{\"order_date\":[\"The order date field must be a date before or equal to today.\"]}}  expect(received).toBeLessThan(expected)  Expected: < 300 Received:   422",
+   "explained": true,
+   "ms": 16316
+  },
+  {
+   "id": "PS-C02",
+   "title": "C. Sales › PS-C02 overpay shows change; paid = total",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: expect(received).toBeTruthy()  Received: undefined",
+   "explained": false,
+   "ms": 8440
+  },
+  {
+   "id": "PS-C03",
+   "title": "C. Sales › PS-C03 split Cash 300 + bKash 400 kept by method",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: POS sale: {\"success\":false,\"message\":\"The order date field must be a date before or equal to today.\",\"errors\":{\"order_date\":[\"The order date field must be a date before or equal to today.\"]}}  expect(received).toBeLessThan(expected)  Expected: < 300 Received:   422",
+   "explained": true,
+   "ms": 8885
+  },
+  {
+   "id": "PS-C04",
+   "title": "C. Sales › PS-C04 part payment leaves a due on order and customer",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: POS sale: {\"success\":false,\"message\":\"The order date field must be a date before or equal to today.\",\"errors\":{\"order_date\":[\"The order date field must be a date before or equal to today.\"]}}  expect(received).toBeLessThan(expected)  Expected: < 300 Received:   422",
+   "explained": true,
+   "ms": 8570
+  },
+  {
+   "id": "PS-C05",
+   "title": "C. Sales › PS-C05 discount 50 + transport 30 → total everywhere",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: POS sale: {\"success\":false,\"message\":\"The order date field must be a date before or equal to today.\",\"errors\":{\"order_date\":[\"The order date field must be a date before or equal to today.\"]}}  expect(received).toBeLessThan(expected)  Expected: < 300 Received:   422",
+   "explained": true,
+   "ms": 9837
+  },
+  {
+   "id": "PS-C06",
+   "title": "C. Sales › PS-C06 double-click Complete Sale: one order, one deduction",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 1 Received: 0",
+   "explained": false,
+   "ms": 10894
+  },
+  {
+   "id": "PS-C07",
+   "title": "C. Sales › PS-C07 after a sale, search shows the new stock",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: POS sale: {\"success\":false,\"message\":\"The order date field must be a date before or equal to today.\",\"errors\":{\"order_date\":[\"The order date field must be a date before or equal to today.\"]}}  expect(received).toBeLessThan(expected)  Expected: < 300 Received:   422",
+   "explained": true,
+   "ms": 8851
+  },
+  {
+   "id": "PS-C08",
+   "title": "C. Sales › PS-C08 note and customer address shown on the order page",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: POS sale: {\"success\":false,\"message\":\"The order date field must be a date before or equal to today.\",\"errors\":{\"order_date\":[\"The order date field must be a date before or equal to today.\"]}}  expect(received).toBeLessThan(expected)  Expected: < 300 Received:   422",
+   "explained": true,
+   "ms": 8745
+  },
+  {
+   "id": "PS-C09",
+   "title": "C. Sales › PS-C09 two tabs sell the last unit",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "PS-M01/M03",
+   "title": "M. Mobile › PS-M01/M03 POS on a phone: M-common; payment boxes open the keypad @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 674
+  },
+  {
+   "id": "PS-M02",
+   "title": "M. Mobile › PS-M02 customer section usable on a phone @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 394
+  },
+  {
+   "id": "PS-M04",
+   "title": "M. Mobile › PS-M04 tablet landscape layout @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  }
+ ],
+ "facts": [
+  {
+   "title": "PS-A01",
+   "device": "D1",
+   "text": "\"22 available\"; 12 tiles drawn (quick-add shows a first page)"
+  },
+  {
+   "title": "PS-A03",
+   "device": "D1",
+   "text": "{\"QA100\":1,\"SW-SMK-S1\":1,\"category 1\":10,\"zzzz-none\":0,\"%\":0}"
+  },
+  {
+   "title": "PS-A04",
+   "device": "D1",
+   "text": "out-of-stock \"SW RET Zero S2\": tile shown false"
+  },
+  {
+   "title": "PS-B03",
+   "device": "D1",
+   "text": "{\"99999\":\"total 500, complete enabled true\",\"33.33\":\"total 500, complete enabled true\",\"-10\":\"total 500, complete enabled true\"}"
+  },
+  {
+   "title": "PS-B08",
+   "device": "D1",
+   "text": "mobile 0171234: message \"none\"; Complete enabled true"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "C. Sales › PS-C09 two tabs sell the last unit",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "M. Mobile › PS-M01/M03 POS on a phone: M-common; payment boxes open the keypad @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › PS-M02 customer section usable on a phone @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › PS-M04 tablet landscape layout @mobile",
+   "device": "D1",
+   "reason": ""
+  }
+ ],
+ "serverErrors": [],
+ "data": [
+  {
+   "name": "SW POS S2",
+   "cleanedUp": false,
+   "note": "id 251, 20 units; written off and archived in clean-up"
+  }
+ ]
+}

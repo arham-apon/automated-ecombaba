@@ -1,0 +1,347 @@
+{
+ "section": "12_customers",
+ "runId": "S2",
+ "finishedAt": "2026-12-02T00:09:26.696Z",
+ "bugs": [
+  {
+   "id": "S12-01",
+   "key": "A06-rows",
+   "title": "Customers export does not contain every customer",
+   "severity": "Medium",
+   "steps": [
+    "Customers → Export"
+   ],
+   "expected": "40 rows",
+   "actual": "20 rows",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "CU-A06"
+   ],
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "retests": [
+  {
+   "id": "B4-16",
+   "status": "Fixed",
+   "note": "\"%\" → 0 rows",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "P1-05",
+   "status": "Fixed",
+   "note": "\"SKU-180\" (a product SKU) → 0 customers",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "P1-04",
+   "status": "Fixed",
+   "note": "New Customer save → HTTP 201",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-029",
+   "status": "Fixed",
+   "note": "email \"abc\" → HTTP undefined; message \"\"",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "P5-09",
+   "status": "Still Failing",
+   "note": "SKU search panel: \"ORDERS ORD-P-1795284727313730 Walk-in Customer ORD-S-1796190500762556 SW ORD Cancel S2 ORD-S-1796190489401590 SW ORD Pay\"",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "B4-03",
+   "status": "Fixed",
+   "note": "global search by phone finds \"SW ORD Cancel S2\": true",
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "CU-A01",
+   "title": "A. List, chips, search › CU-A01 subtitle = All = server; channel chips add up @primary",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 3855
+  },
+  {
+   "id": "CU-A02",
+   "title": "A. List, chips, search › CU-A02 \"Has due\" lists only customers with due",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5384
+  },
+  {
+   "id": "CU-A03",
+   "title": "A. List, chips, search › CU-A03 search: phone, last 4, +880, name, email, %, SKU, <b>",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 15908
+  },
+  {
+   "id": "CU-A04",
+   "title": "A. List, chips, search › CU-A04 row figures = server (orders, spent, due)",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 14070
+  },
+  {
+   "id": "CU-A06",
+   "title": "A. List, chips, search › CU-A06 Export: rows, leading-zero phones, Bangla, formula escaping @primary",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 4205
+  },
+  {
+   "id": "CU-A05",
+   "title": "A. List, chips, search › CU-A05 density toggle and pager",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "CU-B01/B02",
+   "title": "B. Customer window › CU-B01/B02 overview figures and Orders tab = the API",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: SW ORD Pay S2 overview = Orders tab  expect(received).toBe(expected) // Object.is equality  Expected: 2 Received: 1",
+   "explained": false,
+   "ms": 17961
+  },
+  {
+   "id": "CU-B03",
+   "title": "B. Customer window › CU-B03 Call / WhatsApp links use the customer number (not opened)",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5636
+  },
+  {
+   "id": "CU-B05",
+   "title": "B. Customer window › CU-B05 \"Create Order for Customer\" pre-fills the order (not saved)",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 9568
+  },
+  {
+   "id": "CU-B04",
+   "title": "B. Customer window › CU-B04 Intelligence tab empty state",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "CU-C01",
+   "title": "C. New Customer › CU-C01 create SW CUS One; listed and searchable",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 8987
+  },
+  {
+   "id": "CU-C02/C03/C04",
+   "title": "C. New Customer › CU-C02/C03/C04 required fields, invalid phones, duplicate phone",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 67593
+  },
+  {
+   "id": "CU-C05",
+   "title": "C. New Customer › CU-C05 email and hostile names",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 16019
+  },
+  {
+   "id": "CU-C06",
+   "title": "C. New Customer › CU-C06 double-click Save makes one customer",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 7886
+  },
+  {
+   "id": "CU-D01",
+   "title": "D. Consistency › CU-D01 total customer due = Dashboard \"Customer due\"",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 15088 Received: 16468",
+   "explained": false,
+   "ms": 7309
+  },
+  {
+   "id": "CU-D03",
+   "title": "D. Consistency › CU-D03 global search by phone finds the customer; a SKU does not",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 6472
+  },
+  {
+   "id": "CU-D02",
+   "title": "D. Consistency › CU-D02 Customer Intelligence count = this list",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "CU-M01",
+   "title": "M. Mobile › CU-M01 list on a phone @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 464
+  },
+  {
+   "id": "CU-M02",
+   "title": "M. Mobile › CU-M02 customer window: Back closes it @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 392
+  },
+  {
+   "id": "CU-M03",
+   "title": "M. Mobile › CU-M03 New Customer: phone opens the number keypad @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 496
+  }
+ ],
+ "facts": [
+  {
+   "title": "CU-A01",
+   "device": "D1",
+   "text": "{\"subtitle\":40,\"chips\":{\"All\":40,\"POS\":13,\"Website\":0,\"Social\":27,\"Has due\":16},\"server\":40}"
+  },
+  {
+   "title": "CU-A03",
+   "device": "D1",
+   "text": "{\"01700000115\":1,\"0115\":1,\"+8801700000115\":1,\"SW\":9,\"%\":0,\"SKU-180\":0,\"<b>x</b>\":1}"
+  },
+  {
+   "title": "CU-A04",
+   "device": "D1",
+   "text": "rows match the API (6 checked)"
+  },
+  {
+   "title": "CU-A06",
+   "device": "D1",
+   "text": "CSV 20 rows (screen 40), BOM false, header Name | Phone | Email | Orders | Lifetime Sales | Outstanding Due | Last Order | Channels"
+  },
+  {
+   "title": "CU-B01/B02",
+   "device": "D1",
+   "text": "SW ORD Pay S2: overview orders 1, tab 2, API 1; method \"Cash,\" vs API cash, cod ;; SW ORD Double S2: overview orders 1, tab 1, API 1; method \"Cash\" vs API cod ;; SW ORD Customer S2: overview orders 1, tab 1, API 1; method \"Cash\" vs API cod"
+  },
+  {
+   "title": "CU-B03",
+   "device": "D1",
+   "text": "Call tel:01700000115; WhatsApp https://wa.me/8801700000115"
+  },
+  {
+   "title": "CU-B05",
+   "device": "D1",
+   "text": "opened https://app.ecombaba.xyz/admin/social-commerce?customer=phone%3A01700000115; phone pre-filled true"
+  },
+  {
+   "title": "CU-C02/C03/C04",
+   "device": "D1",
+   "text": "{\"no name\":\"refused (in form)\",\"no phone\":\"refused (in form)\",\"phone 0171234\":\"refused (in form)\",\"phone letters\":\"refused (in form)\",\"duplicate phone\":\"refused (422)\",\"duplicate +880\":\"refused (422)\"}"
+  },
+  {
+   "title": "CU-D01",
+   "device": "D1",
+   "text": "Σ customer due (API, 42 customers) ৳15087.849999999999; Dashboard \"Customer due\" ৳16467.85"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "A. List, chips, search › CU-A05 density toggle and pager",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "B. Customer window › CU-B04 Intelligence tab empty state",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "D. Consistency › CU-D02 Customer Intelligence count = this list",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "M. Mobile › CU-M01 list on a phone @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › CU-M02 customer window: Back closes it @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › CU-M03 New Customer: phone opens the number keypad @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  }
+ ],
+ "serverErrors": [
+  "GET 500 https://app.ecombaba.xyz/api/v1/admin/external-accounts"
+ ],
+ "data": [
+  {
+   "name": "SW CUS One S2",
+   "cleanedUp": false,
+   "note": "customers cannot be deleted: stays as an SW record"
+  }
+ ]
+}

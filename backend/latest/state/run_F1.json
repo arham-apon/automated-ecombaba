@@ -1,0 +1,217 @@
+[
+  {
+    "section": "01_products",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-11-30T06:24:32.071Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 211,
+    "name": "SW PROD Bulk F1",
+    "project": "D1",
+    "at": "2026-11-30T06:25:28.883Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 212,
+    "name": "SW PROD Simple F1 v2 B",
+    "project": "D1",
+    "meta": {
+      "role": "P1-D1"
+    },
+    "at": "2026-11-30T06:26:17.629Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 213,
+    "name": "SW PROD Price 0 F1",
+    "project": "D1",
+    "at": "2026-11-30T06:27:46.155Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 214,
+    "name": "SW PROD Price 1e3 F1",
+    "project": "D1",
+    "at": "2026-11-30T06:28:03.160Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 215,
+    "name": "SW PROD টি-শার্ট \"Pro\" & <b>x</b> 👕 F1",
+    "project": "D1",
+    "at": "2026-11-30T06:28:41.422Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 216,
+    "name": "SW PROD LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL F1",
+    "project": "D1",
+    "at": "2026-11-30T06:28:48.235Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 217,
+    "name": "SW PROD DoubleClick F1",
+    "project": "D1",
+    "at": "2026-11-30T06:29:00.258Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 218,
+    "name": "SW PROD Inactive F1",
+    "project": "D1",
+    "at": "2026-11-30T06:29:43.781Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 219,
+    "name": "SW PROD Brand F1",
+    "project": "D1",
+    "at": "2026-11-30T06:29:52.072Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 220,
+    "name": "SW PROD Variant F1",
+    "project": "D1",
+    "meta": {
+      "role": "P2"
+    },
+    "at": "2026-11-30T06:31:08.244Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 221,
+    "name": "SW PROD DeleteMe F1",
+    "project": "D1",
+    "at": "2026-11-30T06:33:13.482Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "category",
+    "id": 43,
+    "name": "SW CAT A F1",
+    "project": "D1",
+    "at": "2026-11-30T06:33:27.725Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "category",
+    "id": 44,
+    "name": "SW CAT A1 F1 R",
+    "project": "D1",
+    "at": "2026-11-30T06:33:29.241Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "category",
+    "id": 45,
+    "name": "SW CAT <b>x</b> বাংলা F1",
+    "project": "D1",
+    "at": "2026-11-30T06:34:04.185Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 222,
+    "name": "SW PROD InCat F1",
+    "project": "D1",
+    "at": "2026-11-30T06:34:13.565Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 223,
+    "name": "SW PROD Usage F1",
+    "project": "D1",
+    "at": "2026-11-30T06:35:43.917Z"
+  },
+  {
+    "section": "02_inventory",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-11-30T06:36:09.059Z"
+  },
+  {
+    "section": "02_inventory",
+    "kind": "product",
+    "id": 224,
+    "name": "SW INV Tee F1",
+    "project": "D1",
+    "meta": {
+      "role": "INV-TEE",
+      "sku": "SWINV-F1"
+    },
+    "at": "2026-11-30T06:38:04.916Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-11-30T06:42:33.478Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 23,
+    "name": "SW PROMO <b>x</b> অফার F1",
+    "project": "D1",
+    "at": "2026-11-30T06:43:10.303Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 24,
+    "name": "SW PROMO Code lowercase new F1",
+    "project": "D1",
+    "at": "2026-11-30T06:43:47.929Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 25,
+    "name": "SW PROMO Pct 0.5 F1",
+    "project": "D1",
+    "at": "2026-11-30T06:44:06.805Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 26,
+    "name": "SW PROMO Pct 100 F1",
+    "project": "D1",
+    "at": "2026-11-30T06:44:25.229Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 27,
+    "name": "SW PROMO Fix 0.01 F1",
+    "project": "D1",
+    "at": "2026-11-30T06:45:30.342Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 28,
+    "name": "SW PROMO Tomorrow F1",
+    "project": "D1",
+    "at": "2026-11-30T06:45:56.515Z"
+  }
+]

@@ -1,0 +1,1008 @@
+  RUN_ID S1: SW records are named "SW … S1"
+  ! auth/staff.json missing: permission tests will be skipped (npm run auth:staff).
+
+Running 50 tests using 1 worker
+
+  x   1 [D1] › tests\11_orders.spec.ts:263:3 › C. Create Order › OR-C01/C05 create: total, status, reservation, store @primary (13.1s)
+  ok  2 [D1] › tests\11_orders.spec.ts:282:3 › C. Create Order › OR-C02 required fields and phone validation (51.6s)
+  x   3 [D1] › tests\11_orders.spec.ts:308:3 › C. Create Order › OR-C04 double-click Create Order makes one order (9.7s)
+  ok  4 [D1] › tests\11_orders.spec.ts:320:3 › C. Create Order › OR-C03 delivery fee: negative, decimal, text (3.3s)
+  ok  5 [D1] › tests\11_orders.spec.ts:332:3 › C. Create Order › OR-C06 district list: Create Order vs Social Order vs New Customer (7.1s)
+  ok  6 [D1] › tests\11_orders.spec.ts:366:3 › D. Lifecycle › OR-D03 collect a part payment incl. decimals (8.9s)
+  ok  7 [D1] › tests\11_orders.spec.ts:379:3 › D. Lifecycle › OR-D06/D07 cancel a part-paid order; no payment afterwards (14.4s)
+  -   8 [D1] › tests\11_orders.spec.ts:400:8 › D. Lifecycle › OR-D01 edit quantity / add line / change address
+  -   9 [D1] › tests\11_orders.spec.ts:403:8 › D. Lifecycle › OR-D02 edit phone to invalid / another customer (P1-03)
+  -  10 [D1] › tests\11_orders.spec.ts:406:8 › D. Lifecycle › OR-D04/D05 Mark shipped and delivered on an SW order
+  -  11 [D1] › tests\11_orders.spec.ts:409:8 › D. Lifecycle › OR-D08 illegal status moves
+  -  12 [D1] › tests\11_orders.spec.ts:412:8 › D. Lifecycle › OR-D09 two tabs: cancel vs collect payment
+  x  13 [D1] › tests\12_customers.spec.ts:167:3 › C. New Customer › CU-C01 create SW CUS One; listed and searchable (18.7s)
+  x  14 [D1] › tests\12_customers.spec.ts:184:3 › C. New Customer › CU-C02/C03/C04 required fields, invalid phones, duplicate phone (18.6s)
+  x  15 [D1] › tests\12_customers.spec.ts:210:3 › C. New Customer › CU-C05 email and hostile names (18.5s)
+  x  16 [D1] › tests\12_customers.spec.ts:222:3 › C. New Customer › CU-C06 double-click Save makes one customer (18.8s)
+  x  17 [D1] › tests\13_returns_exchanges.spec.ts:158:3 › C. Returns › RE-C01/C02 partial return, then over-return refused @primary (15.1s)
+  x  18 [D1] › tests\13_returns_exchanges.spec.ts:188:3 › C. Returns › RE-C03 order discount shared on a partial return (7.1s)
+  x  19 [D1] › tests\13_returns_exchanges.spec.ts:201:3 › C. Returns › RE-C04 partial return of an order with transport: delivery not refunded silently (7.3s)
+  x  20 [D1] › tests\13_returns_exchanges.spec.ts:214:3 › C. Returns › RE-C06 bKash payout is kept (6.5s)
+  x  21 [D1] › tests\13_returns_exchanges.spec.ts:229:3 › C. Returns › RE-C07 double-click Complete Return: one request (7.1s)
+  -  22 [D1] › tests\13_returns_exchanges.spec.ts:244:8 › C. Returns › RE-C05 return on a part-paid order (BUG-031 / TJB-14)
+  -  23 [D1] › tests\13_returns_exchanges.spec.ts:247:8 › C. Returns › RE-C08 two tabs return the last unit
+  -  24 [D1] › tests\13_returns_exchanges.spec.ts:250:8 › C. Returns › RE-C09 customer, Dashboard, Reports and Activity Log after a return
+  x  25 [D1] › tests\13_returns_exchanges.spec.ts:259:3 › D. Exchanges › RE-D01 same-price exchange moves stock both ways (13.2s)
+  x  26 [D1] › tests\13_returns_exchanges.spec.ts:281:3 › D. Exchanges › RE-D04 replacement with 0 stock is refused (10.3s)
+  -  27 [D1] › tests\13_returns_exchanges.spec.ts:303:10 › D. Exchanges › RE-D02 cheaper exchange refunds the difference (BUG-034)
+  -  28 [D1] › tests\13_returns_exchanges.spec.ts:303:10 › D. Exchanges › RE-D03 dearer exchange collects the difference
+  -  29 [D1] › tests\13_returns_exchanges.spec.ts:303:10 › D. Exchanges › RE-D05 variant replacement offers a size / colour choice
+  -  30 [D1] › tests\13_returns_exchanges.spec.ts:303:10 › D. Exchanges › RE-D06 order lines and stock labels after an exchange (BUG-035, B4-18)
+  x  31 [D1] › tests\14_pos.spec.ts:237:3 › C. Sales › PS-C01 exact cash sale: order, paid, stock, time @primary (14.1s)
+  x  32 [D1] › tests\14_pos.spec.ts:252:3 › C. Sales › PS-C02 overpay shows change; paid = total (7.3s)
+  x  33 [D1] › tests\14_pos.spec.ts:269:3 › C. Sales › PS-C03 split Cash 300 + bKash 400 kept by method (7.0s)
+  x  34 [D1] › tests\14_pos.spec.ts:278:3 › C. Sales › PS-C04 part payment leaves a due on order and customer (6.6s)
+  x  35 [D1] › tests\14_pos.spec.ts:286:3 › C. Sales › PS-C05 discount 50 + transport 30 → total everywhere (7.0s)
+  x  36 [D1] › tests\14_pos.spec.ts:294:3 › C. Sales › PS-C06 double-click Complete Sale: one order, one deduction (9.5s)
+  x  37 [D1] › tests\14_pos.spec.ts:310:3 › C. Sales › PS-C07 after a sale, search shows the new stock (6.3s)
+  x  38 [D1] › tests\14_pos.spec.ts:320:3 › C. Sales › PS-C08 note and customer address shown on the order page (7.0s)
+  -  39 [D1] › tests\14_pos.spec.ts:336:8 › C. Sales › PS-C09 two tabs sell the last unit
+  ok 40 [D1] › tests\15_pos2.spec.ts:199:3 › C. Sales › P2-C01 cash sale: success, order, stock −1, card updated @primary (18.1s)
+  ok 41 [D1] › tests\15_pos2.spec.ts:213:3 › C. Sales › P2-C02 typed customer is kept on the order (7.7s)
+  ok 42 [D1] › tests\15_pos2.spec.ts:221:3 › C. Sales › P2-C03 double-click pay: one order (9.1s)
+  -  43 [D1] › tests\15_pos2.spec.ts:235:8 › C. Sales › P2-C04 last unit in two tabs
+  x  44 [D1] › tests\16_social_orders.spec.ts:167:3 › B. Save › SO-B01 full COD: one order, real number, Confirmed, 2 reserved @primary (28.6s)
+  x  45 [D1] › tests\16_social_orders.spec.ts:185:3 › B. Save › SO-B02 part advance bKash 200 is saved as bKash (21.6s)
+  x  46 [D1] › tests\16_social_orders.spec.ts:204:3 › B. Save › SO-B03 double-click Confirm & Save: one order (22.1s)
+  x  47 [D1] › tests\16_social_orders.spec.ts:217:3 › B. Save › SO-B04/B05 order page shows note, source, store; one customer per phone (21.5s)
+  -  48 [D1] › tests\16_social_orders.spec.ts:234:8 › B. Save › SO-B06 last unit race in two tabs
+  ok 49 [D1] › tests\17_reports_reconciliation.spec.ts:105:1 › RP2-H08 today's Sales Summary includes this run's SW sales (4.0s)
+  ok 50 [D1] › tests\18_action_center_followups.spec.ts:55:1 › AC-E02 SW product sold low by this run raised a Low alert (3.5s)
+  clean-up 11_orders: 4 item(s) → latest/bugs/section_11_orders.cleanup.txt
+  clean-up 12_customers: 0 item(s) → latest/bugs/section_12_customers.cleanup.txt
+  clean-up 13_returns_exchanges: 5 item(s) → latest/bugs/section_13_returns_exchanges.cleanup.txt
+  clean-up 14_pos: 2 item(s) → latest/bugs/section_14_pos.cleanup.txt
+  clean-up 15_pos2: 5 item(s) → latest/bugs/section_15_pos2.cleanup.txt
+  clean-up 16_social_orders: 2 item(s) → latest/bugs/section_16_social_orders.cleanup.txt
+
+
+  1) [D1] › tests\11_orders.spec.ts:263:3 › C. Create Order › OR-C01/C05 create: total, status, reservation, store @primary 
+
+    Error: {"success":false,"message":"Insufficient global stock for product 240.","code":"ecommerce_global_stock_insufficient"}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   409
+
+      267 |     await fill(page, { name: `SW ORD Customer ${RUN_ID}`, phone: PHONE(1), address: 'SW test address, Dhaka', product: prod.name, qty: 2, fee: '80' });
+      268 |     const w = await submit(page);
+    > 269 |     expect(w?.status, JSON.stringify(w?.json)?.slice(0, 300)).toBeLessThan(300);
+          |                                                               ^
+      270 |     const orderNo = JSON.stringify(w?.json).match(ORDER_NO)?.[0];
+      271 |     expect(orderNo, 'order number returned').toBeTruthy();
+      272 |     recordOrder(SECTION, orderNo!, 'manual', { product: prod.name });
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\11_orders.spec.ts:269:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\11_orders-C-Create-Order-O-5f4c9-s-reservation-store-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\11_orders-C-Create-Order-O-5f4c9-s-reservation-store-primary-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\11_orders-C-Create-Order-O-5f4c9-s-reservation-store-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\11_orders-C-Create-Order-O-5f4c9-s-reservation-store-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [D1] › tests\11_orders.spec.ts:308:3 › C. Create Order › OR-C04 double-click Create Order makes one order 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      314 |     const prod = await ensureSaleProduct(page, SECTION, 'ORD', { price: 300, stock: 20 });
+      315 |     await openCreate(page);
+    > 316 |     await fill(page, { name: `SW ORD Double ${RUN_ID}`, phone: PHONE(3), address: 'SW addr', product: prod.name, fee: '80' });
+          |                        ^
+      317 |     const writes = await mutationsDuring(page, /\/api\/v1\/admin\/orders(\/|$)/, () => dialog(page).getByRole('button', { name: 'Create Order' }).dblclick());
+      318 |     const nos = [...new Set(writes.map((w) => JSON.stringify(w.json).match(ORDER_NO)?.[0]).filter(Boolean) as string[])];
+      319 |     nos.forEach((n) => recordOrder(SECTION, n, 'manual'));
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\11_orders.spec.ts:316:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\11_orders-C-Create-Order-O-de53b-reate-Order-makes-one-order-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\11_orders-C-Create-Order-O-de53b-reate-Order-makes-one-order-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\11_orders-C-Create-Order-O-de53b-reate-Order-makes-one-order-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\11_orders-C-Create-Order-O-de53b-reate-Order-makes-one-order-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [D1] › tests\12_customers.spec.ts:167:3 › C. New Customer › CU-C01 create SW CUS One; listed and searchable 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog', { name: 'New Customer' }).getByRole('button', { name: /^(save|create|add)/i }).last()
+
+
+       at ..\pages\SalesPages.ts:151
+
+      149 |   }
+      150 |   async saveNew(): Promise<Mutation | null> {
+    > 151 |     return mutation(this.page, CUSTOMER_WRITE, () => this.newDialog.getByRole('button', { name: /^(save|create|add)/i }).last().click());
+          |                                                                                                                                 ^
+      152 |   }
+      153 |   async closeNew() {
+      154 |     if (await this.newDialog.isVisible().catch(() => false)) await this.newDialog.getByRole('button', { name: 'Close' }).first().click();
+        at action (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\SalesPages.ts:151:129)
+        at mutation (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\common.ts:30:9)
+        at CustomersPage.saveNew (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\SalesPages.ts:151:12)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\12_customers.spec.ts:173:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\12_customers-C-New-Custome-ecf58-S-One-listed-and-searchable-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\12_customers-C-New-Custome-ecf58-S-One-listed-and-searchable-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\12_customers-C-New-Custome-ecf58-S-One-listed-and-searchable-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\12_customers-C-New-Custome-ecf58-S-One-listed-and-searchable-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [D1] › tests\12_customers.spec.ts:184:3 › C. New Customer › CU-C02/C03/C04 required fields, invalid phones, duplicate phone 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog', { name: 'New Customer' }).getByRole('button', { name: /^(save|create|add)/i }).last()
+
+
+       at ..\pages\SalesPages.ts:151
+
+      149 |   }
+      150 |   async saveNew(): Promise<Mutation | null> {
+    > 151 |     return mutation(this.page, CUSTOMER_WRITE, () => this.newDialog.getByRole('button', { name: /^(save|create|add)/i }).last().click());
+          |                                                                                                                                 ^
+      152 |   }
+      153 |   async closeNew() {
+      154 |     if (await this.newDialog.isVisible().catch(() => false)) await this.newDialog.getByRole('button', { name: 'Close' }).first().click();
+        at action (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\SalesPages.ts:151:129)
+        at mutation (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\common.ts:30:9)
+        at CustomersPage.saveNew (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\SalesPages.ts:151:12)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\12_customers.spec.ts:198:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\12_customers-C-New-Custome-09c0a-alid-phones-duplicate-phone-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\12_customers-C-New-Custome-09c0a-alid-phones-duplicate-phone-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\12_customers-C-New-Custome-09c0a-alid-phones-duplicate-phone-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\12_customers-C-New-Custome-09c0a-alid-phones-duplicate-phone-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [D1] › tests\12_customers.spec.ts:210:3 › C. New Customer › CU-C05 email and hostile names ────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog', { name: 'New Customer' }).getByRole('button', { name: /^(save|create|add)/i }).last()
+
+
+       at ..\pages\SalesPages.ts:151
+
+      149 |   }
+      150 |   async saveNew(): Promise<Mutation | null> {
+    > 151 |     return mutation(this.page, CUSTOMER_WRITE, () => this.newDialog.getByRole('button', { name: /^(save|create|add)/i }).last().click());
+          |                                                                                                                                 ^
+      152 |   }
+      153 |   async closeNew() {
+      154 |     if (await this.newDialog.isVisible().catch(() => false)) await this.newDialog.getByRole('button', { name: 'Close' }).first().click();
+        at action (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\SalesPages.ts:151:129)
+        at mutation (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\common.ts:30:9)
+        at CustomersPage.saveNew (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\SalesPages.ts:151:12)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\12_customers.spec.ts:215:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\12_customers-C-New-Customer-CU-C05-email-and-hostile-names-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\12_customers-C-New-Customer-CU-C05-email-and-hostile-names-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\12_customers-C-New-Customer-CU-C05-email-and-hostile-names-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\12_customers-C-New-Customer-CU-C05-email-and-hostile-names-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [D1] › tests\12_customers.spec.ts:222:3 › C. New Customer › CU-C06 double-click Save makes one customer 
+
+    TimeoutError: locator.dblclick: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog', { name: 'New Customer' }).getByRole('button', { name: /^(save|create|add)/i }).last()
+
+
+      226 |     await cp.openNew();
+      227 |     const name = `SW CUS Double ${RUN_ID}`;
+    > 228 |     await cp.fillNew({ name, phone: PHONE(4) });
+          |                                                 ^
+      229 |     const writes = await mutationsDuring(page, /\/api\/v1\/admin\/customers(\/|$)/, () => cp.newDialog.getByRole('button', { name: /^(save|create|add)/i }).last().dblclick());
+      230 |     const ok = writes.filter((w) => w.status < 300);
+      231 |     ok.forEach((w) => record({ section: SECTION, kind: 'customer', id: w.json?.data?.id, name, project: test.info().project.name }));
+        at action (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\12_customers.spec.ts:228:164)
+        at mutationsDuring (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\common.ts:44:9)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\12_customers.spec.ts:228:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\12_customers-C-New-Custome-4915d-ick-Save-makes-one-customer-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\12_customers-C-New-Custome-4915d-ick-Save-makes-one-customer-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\12_customers-C-New-Custome-4915d-ick-Save-makes-one-customer-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\12_customers-C-New-Custome-4915d-ick-Save-makes-one-customer-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [D1] › tests\13_returns_exchanges.spec.ts:158:3 › C. Returns › RE-C01/C02 partial return, then over-return refused @primary 
+
+    Error: POS sale: {"success":false,"message":"The order date field must be a date before or equal to today.","errors":{"order_date":["The order date field must be a date before or equal to today."]}}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   422
+
+       at ..\helpers\posSale.ts:30
+
+      28 |   if (o.bkash !== undefined) await pos.money('bkash').fill(String(o.bkash));
+      29 |   const r = await pos.complete();
+    > 30 |   expect(r.write?.status ?? 0, `POS sale: ${JSON.stringify(r.write?.json)?.slice(0, 200)}`).toBeLessThan(300);
+         |                                                                                             ^
+      31 |   expect(r.orderNo, 'order number shown').toBeTruthy();
+      32 |   recordOrder(section, r.orderNo!, 'pos', { product: prod.name });
+      33 |   await pos.closeSuccess();
+        at posSale (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\helpers\posSale.ts:30:93)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\13_returns_exchanges.spec.ts:160:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\13_returns_exchanges-C-Ret-a7c7d-over-return-refused-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\13_returns_exchanges-C-Ret-a7c7d-over-return-refused-primary-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\13_returns_exchanges-C-Ret-a7c7d-over-return-refused-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\13_returns_exchanges-C-Ret-a7c7d-over-return-refused-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [D1] › tests\13_returns_exchanges.spec.ts:188:3 › C. Returns › RE-C03 order discount shared on a partial return 
+
+    Error: POS sale: {"success":false,"message":"The order date field must be a date before or equal to today.","errors":{"order_date":["The order date field must be a date before or equal to today."]}}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   422
+
+       at ..\helpers\posSale.ts:30
+
+      28 |   if (o.bkash !== undefined) await pos.money('bkash').fill(String(o.bkash));
+      29 |   const r = await pos.complete();
+    > 30 |   expect(r.write?.status ?? 0, `POS sale: ${JSON.stringify(r.write?.json)?.slice(0, 200)}`).toBeLessThan(300);
+         |                                                                                             ^
+      31 |   expect(r.orderNo, 'order number shown').toBeTruthy();
+      32 |   recordOrder(section, r.orderNo!, 'pos', { product: prod.name });
+      33 |   await pos.closeSuccess();
+        at posSale (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\helpers\posSale.ts:30:93)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\13_returns_exchanges.spec.ts:190:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\13_returns_exchanges-C-Ret-13e51--shared-on-a-partial-return-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\13_returns_exchanges-C-Ret-13e51--shared-on-a-partial-return-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\13_returns_exchanges-C-Ret-13e51--shared-on-a-partial-return-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\13_returns_exchanges-C-Ret-13e51--shared-on-a-partial-return-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [D1] › tests\13_returns_exchanges.spec.ts:201:3 › C. Returns › RE-C04 partial return of an order with transport: delivery not refunded silently 
+
+    Error: POS sale: {"success":false,"message":"The order date field must be a date before or equal to today.","errors":{"order_date":["The order date field must be a date before or equal to today."]}}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   422
+
+       at ..\helpers\posSale.ts:30
+
+      28 |   if (o.bkash !== undefined) await pos.money('bkash').fill(String(o.bkash));
+      29 |   const r = await pos.complete();
+    > 30 |   expect(r.write?.status ?? 0, `POS sale: ${JSON.stringify(r.write?.json)?.slice(0, 200)}`).toBeLessThan(300);
+         |                                                                                             ^
+      31 |   expect(r.orderNo, 'order number shown').toBeTruthy();
+      32 |   recordOrder(section, r.orderNo!, 'pos', { product: prod.name });
+      33 |   await pos.closeSuccess();
+        at posSale (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\helpers\posSale.ts:30:93)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\13_returns_exchanges.spec.ts:203:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\13_returns_exchanges-C-Ret-e699b-ivery-not-refunded-silently-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\13_returns_exchanges-C-Ret-e699b-ivery-not-refunded-silently-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\13_returns_exchanges-C-Ret-e699b-ivery-not-refunded-silently-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\13_returns_exchanges-C-Ret-e699b-ivery-not-refunded-silently-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [D1] › tests\13_returns_exchanges.spec.ts:214:3 › C. Returns › RE-C06 bKash payout is kept ───
+
+    Error: POS sale: {"success":false,"message":"The order date field must be a date before or equal to today.","errors":{"order_date":["The order date field must be a date before or equal to today."]}}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   422
+
+       at ..\helpers\posSale.ts:30
+
+      28 |   if (o.bkash !== undefined) await pos.money('bkash').fill(String(o.bkash));
+      29 |   const r = await pos.complete();
+    > 30 |   expect(r.write?.status ?? 0, `POS sale: ${JSON.stringify(r.write?.json)?.slice(0, 200)}`).toBeLessThan(300);
+         |                                                                                             ^
+      31 |   expect(r.orderNo, 'order number shown').toBeTruthy();
+      32 |   recordOrder(section, r.orderNo!, 'pos', { product: prod.name });
+      33 |   await pos.closeSuccess();
+        at posSale (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\helpers\posSale.ts:30:93)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\13_returns_exchanges.spec.ts:216:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\13_returns_exchanges-C-Returns-RE-C06-bKash-payout-is-kept-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\13_returns_exchanges-C-Returns-RE-C06-bKash-payout-is-kept-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\13_returns_exchanges-C-Returns-RE-C06-bKash-payout-is-kept-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\13_returns_exchanges-C-Returns-RE-C06-bKash-payout-is-kept-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [D1] › tests\13_returns_exchanges.spec.ts:229:3 › C. Returns › RE-C07 double-click Complete Return: one request 
+
+    Error: POS sale: {"success":false,"message":"The order date field must be a date before or equal to today.","errors":{"order_date":["The order date field must be a date before or equal to today."]}}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   422
+
+       at ..\helpers\posSale.ts:30
+
+      28 |   if (o.bkash !== undefined) await pos.money('bkash').fill(String(o.bkash));
+      29 |   const r = await pos.complete();
+    > 30 |   expect(r.write?.status ?? 0, `POS sale: ${JSON.stringify(r.write?.json)?.slice(0, 200)}`).toBeLessThan(300);
+         |                                                                                             ^
+      31 |   expect(r.orderNo, 'order number shown').toBeTruthy();
+      32 |   recordOrder(section, r.orderNo!, 'pos', { product: prod.name });
+      33 |   await pos.closeSuccess();
+        at posSale (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\helpers\posSale.ts:30:93)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\13_returns_exchanges.spec.ts:231:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\13_returns_exchanges-C-Ret-551b8-Complete-Return-one-request-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\13_returns_exchanges-C-Ret-551b8-Complete-Return-one-request-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\13_returns_exchanges-C-Ret-551b8-Complete-Return-one-request-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\13_returns_exchanges-C-Ret-551b8-Complete-Return-one-request-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [D1] › tests\13_returns_exchanges.spec.ts:259:3 › D. Exchanges › RE-D01 same-price exchange moves stock both ways 
+
+    Error: POS sale: {"success":false,"message":"The order date field must be a date before or equal to today.","errors":{"order_date":["The order date field must be a date before or equal to today."]}}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   422
+
+       at ..\helpers\posSale.ts:30
+
+      28 |   if (o.bkash !== undefined) await pos.money('bkash').fill(String(o.bkash));
+      29 |   const r = await pos.complete();
+    > 30 |   expect(r.write?.status ?? 0, `POS sale: ${JSON.stringify(r.write?.json)?.slice(0, 200)}`).toBeLessThan(300);
+         |                                                                                             ^
+      31 |   expect(r.orderNo, 'order number shown').toBeTruthy();
+      32 |   recordOrder(section, r.orderNo!, 'pos', { product: prod.name });
+      33 |   await pos.closeSuccess();
+        at posSale (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\helpers\posSale.ts:30:93)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\13_returns_exchanges.spec.ts:262:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\13_returns_exchanges-D-Exc-981b3-hange-moves-stock-both-ways-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\13_returns_exchanges-D-Exc-981b3-hange-moves-stock-both-ways-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\13_returns_exchanges-D-Exc-981b3-hange-moves-stock-both-ways-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\13_returns_exchanges-D-Exc-981b3-hange-moves-stock-both-ways-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [D1] › tests\13_returns_exchanges.spec.ts:281:3 › D. Exchanges › RE-D04 replacement with 0 stock is refused 
+
+    Error: POS sale: {"success":false,"message":"The order date field must be a date before or equal to today.","errors":{"order_date":["The order date field must be a date before or equal to today."]}}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   422
+
+       at ..\helpers\posSale.ts:30
+
+      28 |   if (o.bkash !== undefined) await pos.money('bkash').fill(String(o.bkash));
+      29 |   const r = await pos.complete();
+    > 30 |   expect(r.write?.status ?? 0, `POS sale: ${JSON.stringify(r.write?.json)?.slice(0, 200)}`).toBeLessThan(300);
+         |                                                                                             ^
+      31 |   expect(r.orderNo, 'order number shown').toBeTruthy();
+      32 |   recordOrder(section, r.orderNo!, 'pos', { product: prod.name });
+      33 |   await pos.closeSuccess();
+        at posSale (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\helpers\posSale.ts:30:93)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\13_returns_exchanges.spec.ts:284:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\13_returns_exchanges-D-Exc-f3971-ent-with-0-stock-is-refused-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\13_returns_exchanges-D-Exc-f3971-ent-with-0-stock-is-refused-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\13_returns_exchanges-D-Exc-f3971-ent-with-0-stock-is-refused-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\13_returns_exchanges-D-Exc-f3971-ent-with-0-stock-is-refused-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [D1] › tests\14_pos.spec.ts:237:3 › C. Sales › PS-C01 exact cash sale: order, paid, stock, time @primary 
+
+    Error: POS sale: {"success":false,"message":"The order date field must be a date before or equal to today.","errors":{"order_date":["The order date field must be a date before or equal to today."]}}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   422
+
+       at ..\helpers\posSale.ts:30
+
+      28 |   if (o.bkash !== undefined) await pos.money('bkash').fill(String(o.bkash));
+      29 |   const r = await pos.complete();
+    > 30 |   expect(r.write?.status ?? 0, `POS sale: ${JSON.stringify(r.write?.json)?.slice(0, 200)}`).toBeLessThan(300);
+         |                                                                                             ^
+      31 |   expect(r.orderNo, 'order number shown').toBeTruthy();
+      32 |   recordOrder(section, r.orderNo!, 'pos', { product: prod.name });
+      33 |   await pos.closeSuccess();
+        at posSale (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\helpers\posSale.ts:30:93)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\14_pos.spec.ts:240:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C01-exac-f2cbc-der-paid-stock-time-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\14_pos-C-Sales-PS-C01-exac-f2cbc-der-paid-stock-time-primary-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C01-exac-f2cbc-der-paid-stock-time-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\14_pos-C-Sales-PS-C01-exac-f2cbc-der-paid-stock-time-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [D1] › tests\14_pos.spec.ts:252:3 › C. Sales › PS-C02 overpay shows change; paid = total ─────
+
+    Error: expect(received).toBeTruthy()
+
+    Received: undefined
+
+      260 |     await pos.money('cash').fill('1000');
+      261 |     await page.waitForTimeout(500);
+    > 262 |     const t = await pos.totals();
+          |                       ^
+      263 |     retest('BUG-025', !isNaN(t.change) && t.change === 650 ? 'Fixed' : 'Still Failing', `cash 1000 on ৳350 → change shown ${t.change}`);
+      264 |     const r = await pos.complete();
+      265 |     expect(r.orderNo).toBeTruthy();
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\14_pos.spec.ts:262:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C02-overpay-shows-change-paid-total-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\14_pos-C-Sales-PS-C02-overpay-shows-change-paid-total-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C02-overpay-shows-change-paid-total-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\14_pos-C-Sales-PS-C02-overpay-shows-change-paid-total-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [D1] › tests\14_pos.spec.ts:269:3 › C. Sales › PS-C03 split Cash 300 + bKash 400 kept by method 
+
+    Error: POS sale: {"success":false,"message":"The order date field must be a date before or equal to today.","errors":{"order_date":["The order date field must be a date before or equal to today."]}}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   422
+
+       at ..\helpers\posSale.ts:30
+
+      28 |   if (o.bkash !== undefined) await pos.money('bkash').fill(String(o.bkash));
+      29 |   const r = await pos.complete();
+    > 30 |   expect(r.write?.status ?? 0, `POS sale: ${JSON.stringify(r.write?.json)?.slice(0, 200)}`).toBeLessThan(300);
+         |                                                                                             ^
+      31 |   expect(r.orderNo, 'order number shown').toBeTruthy();
+      32 |   recordOrder(section, r.orderNo!, 'pos', { product: prod.name });
+      33 |   await pos.closeSuccess();
+        at posSale (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\helpers\posSale.ts:30:93)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\14_pos.spec.ts:271:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C03-spli-8501d-00-bKash-400-kept-by-method-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\14_pos-C-Sales-PS-C03-spli-8501d-00-bKash-400-kept-by-method-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C03-spli-8501d-00-bKash-400-kept-by-method-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\14_pos-C-Sales-PS-C03-spli-8501d-00-bKash-400-kept-by-method-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [D1] › tests\14_pos.spec.ts:278:3 › C. Sales › PS-C04 part payment leaves a due on order and customer 
+
+    Error: POS sale: {"success":false,"message":"The order date field must be a date before or equal to today.","errors":{"order_date":["The order date field must be a date before or equal to today."]}}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   422
+
+       at ..\helpers\posSale.ts:30
+
+      28 |   if (o.bkash !== undefined) await pos.money('bkash').fill(String(o.bkash));
+      29 |   const r = await pos.complete();
+    > 30 |   expect(r.write?.status ?? 0, `POS sale: ${JSON.stringify(r.write?.json)?.slice(0, 200)}`).toBeLessThan(300);
+         |                                                                                             ^
+      31 |   expect(r.orderNo, 'order number shown').toBeTruthy();
+      32 |   recordOrder(section, r.orderNo!, 'pos', { product: prod.name });
+      33 |   await pos.closeSuccess();
+        at posSale (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\helpers\posSale.ts:30:93)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\14_pos.spec.ts:280:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C04-part-4bed2-a-due-on-order-and-customer-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\14_pos-C-Sales-PS-C04-part-4bed2-a-due-on-order-and-customer-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C04-part-4bed2-a-due-on-order-and-customer-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\14_pos-C-Sales-PS-C04-part-4bed2-a-due-on-order-and-customer-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [D1] › tests\14_pos.spec.ts:286:3 › C. Sales › PS-C05 discount 50 + transport 30 → total everywhere 
+
+    Error: POS sale: {"success":false,"message":"The order date field must be a date before or equal to today.","errors":{"order_date":["The order date field must be a date before or equal to today."]}}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   422
+
+       at ..\helpers\posSale.ts:30
+
+      28 |   if (o.bkash !== undefined) await pos.money('bkash').fill(String(o.bkash));
+      29 |   const r = await pos.complete();
+    > 30 |   expect(r.write?.status ?? 0, `POS sale: ${JSON.stringify(r.write?.json)?.slice(0, 200)}`).toBeLessThan(300);
+         |                                                                                             ^
+      31 |   expect(r.orderNo, 'order number shown').toBeTruthy();
+      32 |   recordOrder(section, r.orderNo!, 'pos', { product: prod.name });
+      33 |   await pos.closeSuccess();
+        at posSale (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\helpers\posSale.ts:30:93)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\14_pos.spec.ts:288:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C05-disc-576b9-sport-30-→-total-everywhere-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\14_pos-C-Sales-PS-C05-disc-576b9-sport-30-→-total-everywhere-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C05-disc-576b9-sport-30-→-total-everywhere-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\14_pos-C-Sales-PS-C05-disc-576b9-sport-30-→-total-everywhere-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) [D1] › tests\14_pos.spec.ts:294:3 › C. Sales › PS-C06 double-click Complete Sale: one order, one deduction 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      304 |     const writes = await mutationsDuring(page, /\/api\/v1\/admin\/(orders|pos)(\/|$)/, () => pos.completeButton().dblclick());
+      305 |     const nos = [...new Set(writes.map((w) => JSON.stringify(w.json).match(ORDER_NO)?.[0]).filter(Boolean) as string[])];
+    > 306 |     nos.forEach((n) => recordOrder(SECTION, n, 'pos'));
+          |                        ^
+      307 |     const after = await stockOf(api, prod.id);
+      308 |     if (nos.length > 1) reportBug({ key: 'C06-double', severity: 'High', title: 'Double-clicking "Complete Sale" makes two sales', steps: ['POS: one item, exact cash', 'Double-click Complete Sale'], expected: 'One order', actual: `${nos.length} orders, stock −${before.physical - after.physical}` });
+      309 |     expect(nos.length).toBe(1);
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\14_pos.spec.ts:306:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C06-doub-0f078-ale-one-order-one-deduction-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\14_pos-C-Sales-PS-C06-doub-0f078-ale-one-order-one-deduction-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C06-doub-0f078-ale-one-order-one-deduction-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\14_pos-C-Sales-PS-C06-doub-0f078-ale-one-order-one-deduction-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20) [D1] › tests\14_pos.spec.ts:310:3 › C. Sales › PS-C07 after a sale, search shows the new stock 
+
+    Error: POS sale: {"success":false,"message":"The order date field must be a date before or equal to today.","errors":{"order_date":["The order date field must be a date before or equal to today."]}}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   422
+
+       at ..\helpers\posSale.ts:30
+
+      28 |   if (o.bkash !== undefined) await pos.money('bkash').fill(String(o.bkash));
+      29 |   const r = await pos.complete();
+    > 30 |   expect(r.write?.status ?? 0, `POS sale: ${JSON.stringify(r.write?.json)?.slice(0, 200)}`).toBeLessThan(300);
+         |                                                                                             ^
+      31 |   expect(r.orderNo, 'order number shown').toBeTruthy();
+      32 |   recordOrder(section, r.orderNo!, 'pos', { product: prod.name });
+      33 |   await pos.closeSuccess();
+        at posSale (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\helpers\posSale.ts:30:93)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\14_pos.spec.ts:312:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C07-afte-2f315--search-shows-the-new-stock-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\14_pos-C-Sales-PS-C07-afte-2f315--search-shows-the-new-stock-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C07-afte-2f315--search-shows-the-new-stock-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\14_pos-C-Sales-PS-C07-afte-2f315--search-shows-the-new-stock-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  21) [D1] › tests\14_pos.spec.ts:320:3 › C. Sales › PS-C08 note and customer address shown on the order page 
+
+    Error: POS sale: {"success":false,"message":"The order date field must be a date before or equal to today.","errors":{"order_date":["The order date field must be a date before or equal to today."]}}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   422
+
+       at ..\helpers\posSale.ts:30
+
+      28 |   if (o.bkash !== undefined) await pos.money('bkash').fill(String(o.bkash));
+      29 |   const r = await pos.complete();
+    > 30 |   expect(r.write?.status ?? 0, `POS sale: ${JSON.stringify(r.write?.json)?.slice(0, 200)}`).toBeLessThan(300);
+         |                                                                                             ^
+      31 |   expect(r.orderNo, 'order number shown').toBeTruthy();
+      32 |   recordOrder(section, r.orderNo!, 'pos', { product: prod.name });
+      33 |   await pos.closeSuccess();
+        at posSale (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\helpers\posSale.ts:30:93)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\14_pos.spec.ts:323:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C08-note-04947-ess-shown-on-the-order-page-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\14_pos-C-Sales-PS-C08-note-04947-ess-shown-on-the-order-page-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\14_pos-C-Sales-PS-C08-note-04947-ess-shown-on-the-order-page-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\14_pos-C-Sales-PS-C08-note-04947-ess-shown-on-the-order-page-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  22) [D1] › tests\16_social_orders.spec.ts:167:3 › B. Save › SO-B01 full COD: one order, real number, Confirmed, 2 reserved @primary 
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('main').last().getByPlaceholder('01XXXXXXXXX').first()
+        - locator resolved to <input value="" type="tel" required="" autocomplete="tel" inputmode="numeric" name="mobile_number" placeholder="01XXXXXXXXX"/>
+        - fill("01700000301")
+      - attempting fill action
+        2 × waiting for element to be visible, enabled and editable
+          - element is not visible
+        - retrying fill action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and editable
+          - element is not visible
+        - retrying fill action
+          - waiting 100ms
+        29 × waiting for element to be visible, enabled and editable
+           - element is not visible
+         - retrying fill action
+           - waiting 500ms
+
+
+       at ..\pages\SalesPages.ts:420
+
+      418 |   }
+      419 |   async delivery(f: { phone?: string; name?: string; district?: string; address?: string; email?: string }) {
+    > 420 |     // Two phone inputs exist; the first is a hidden copy, so use the visible one.
+          |                                                                                   ^
+      421 |     if (f.phone !== undefined) await this.main.getByPlaceholder('01XXXXXXXXX').filter({ visible: true }).first().fill(f.phone);
+      422 |     if (f.name !== undefined) await this.main.getByRole('textbox', { name: 'Customer name *' }).fill(f.name);
+      423 |     if (f.district) await this.main.getByRole('combobox', { name: 'District *' }).selectOption({ label: f.district });
+        at SocialOrderPage.delivery (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\SalesPages.ts:420:88)
+        at validDelivery (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\16_social_orders.spec.ts:21:12)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\16_social_orders.spec.ts:173:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\16_social_orders-B-Save-SO-33d82-onfirmed-2-reserved-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\16_social_orders-B-Save-SO-33d82-onfirmed-2-reserved-primary-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\16_social_orders-B-Save-SO-33d82-onfirmed-2-reserved-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\16_social_orders-B-Save-SO-33d82-onfirmed-2-reserved-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  23) [D1] › tests\16_social_orders.spec.ts:185:3 › B. Save › SO-B02 part advance bKash 200 is saved as bKash 
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('main').last().getByPlaceholder('01XXXXXXXXX').first()
+        - locator resolved to <input value="" type="tel" required="" autocomplete="tel" inputmode="numeric" name="mobile_number" placeholder="01XXXXXXXXX"/>
+        - fill("01700000302")
+      - attempting fill action
+        2 × waiting for element to be visible, enabled and editable
+          - element is not visible
+        - retrying fill action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and editable
+          - element is not visible
+        - retrying fill action
+          - waiting 100ms
+        29 × waiting for element to be visible, enabled and editable
+           - element is not visible
+         - retrying fill action
+           - waiting 500ms
+
+
+       at ..\pages\SalesPages.ts:420
+
+      418 |   }
+      419 |   async delivery(f: { phone?: string; name?: string; district?: string; address?: string; email?: string }) {
+    > 420 |     // Two phone inputs exist; the first is a hidden copy, so use the visible one.
+          |                                                                                   ^
+      421 |     if (f.phone !== undefined) await this.main.getByPlaceholder('01XXXXXXXXX').filter({ visible: true }).first().fill(f.phone);
+      422 |     if (f.name !== undefined) await this.main.getByRole('textbox', { name: 'Customer name *' }).fill(f.name);
+      423 |     if (f.district) await this.main.getByRole('combobox', { name: 'District *' }).selectOption({ label: f.district });
+        at SocialOrderPage.delivery (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\SalesPages.ts:420:88)
+        at validDelivery (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\16_social_orders.spec.ts:21:12)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\16_social_orders.spec.ts:190:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\16_social_orders-B-Save-SO-6166d-bKash-200-is-saved-as-bKash-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\16_social_orders-B-Save-SO-6166d-bKash-200-is-saved-as-bKash-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\16_social_orders-B-Save-SO-6166d-bKash-200-is-saved-as-bKash-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\16_social_orders-B-Save-SO-6166d-bKash-200-is-saved-as-bKash-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  24) [D1] › tests\16_social_orders.spec.ts:204:3 › B. Save › SO-B03 double-click Confirm & Save: one order 
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('main').last().getByPlaceholder('01XXXXXXXXX').first()
+        - locator resolved to <input value="" type="tel" required="" autocomplete="tel" inputmode="numeric" name="mobile_number" placeholder="01XXXXXXXXX"/>
+        - fill("01700000303")
+      - attempting fill action
+        2 × waiting for element to be visible, enabled and editable
+          - element is not visible
+        - retrying fill action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and editable
+          - element is not visible
+        - retrying fill action
+          - waiting 100ms
+        29 × waiting for element to be visible, enabled and editable
+           - element is not visible
+         - retrying fill action
+           - waiting 500ms
+
+
+       at ..\pages\SalesPages.ts:420
+
+      418 |   }
+      419 |   async delivery(f: { phone?: string; name?: string; district?: string; address?: string; email?: string }) {
+    > 420 |     // Two phone inputs exist; the first is a hidden copy, so use the visible one.
+          |                                                                                   ^
+      421 |     if (f.phone !== undefined) await this.main.getByPlaceholder('01XXXXXXXXX').filter({ visible: true }).first().fill(f.phone);
+      422 |     if (f.name !== undefined) await this.main.getByRole('textbox', { name: 'Customer name *' }).fill(f.name);
+      423 |     if (f.district) await this.main.getByRole('combobox', { name: 'District *' }).selectOption({ label: f.district });
+        at SocialOrderPage.delivery (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\SalesPages.ts:420:88)
+        at validDelivery (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\16_social_orders.spec.ts:21:12)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\16_social_orders.spec.ts:209:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\16_social_orders-B-Save-SO-c7aa8-lick-Confirm-Save-one-order-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\16_social_orders-B-Save-SO-c7aa8-lick-Confirm-Save-one-order-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\16_social_orders-B-Save-SO-c7aa8-lick-Confirm-Save-one-order-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\16_social_orders-B-Save-SO-c7aa8-lick-Confirm-Save-one-order-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  25) [D1] › tests\16_social_orders.spec.ts:217:3 › B. Save › SO-B04/B05 order page shows note, source, store; one customer per phone 
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('main').last().getByPlaceholder('01XXXXXXXXX').first()
+        - locator resolved to <input value="" type="tel" required="" autocomplete="tel" inputmode="numeric" name="mobile_number" placeholder="01XXXXXXXXX"/>
+        - fill("01700000301")
+      - attempting fill action
+        2 × waiting for element to be visible, enabled and editable
+          - element is not visible
+        - retrying fill action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and editable
+          - element is not visible
+        - retrying fill action
+          - waiting 100ms
+        29 × waiting for element to be visible, enabled and editable
+           - element is not visible
+         - retrying fill action
+           - waiting 500ms
+
+
+       at ..\pages\SalesPages.ts:420
+
+      418 |   }
+      419 |   async delivery(f: { phone?: string; name?: string; district?: string; address?: string; email?: string }) {
+    > 420 |     // Two phone inputs exist; the first is a hidden copy, so use the visible one.
+          |                                                                                   ^
+      421 |     if (f.phone !== undefined) await this.main.getByPlaceholder('01XXXXXXXXX').filter({ visible: true }).first().fill(f.phone);
+      422 |     if (f.name !== undefined) await this.main.getByRole('textbox', { name: 'Customer name *' }).fill(f.name);
+      423 |     if (f.district) await this.main.getByRole('combobox', { name: 'District *' }).selectOption({ label: f.district });
+        at SocialOrderPage.delivery (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\SalesPages.ts:420:88)
+        at validDelivery (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\16_social_orders.spec.ts:21:12)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\16_social_orders.spec.ts:222:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\16_social_orders-B-Save-SO-c5cb7-tore-one-customer-per-phone-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\16_social_orders-B-Save-SO-c5cb7-tore-one-customer-per-phone-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\16_social_orders-B-Save-SO-c5cb7-tore-one-customer-per-phone-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\16_social_orders-B-Save-SO-c5cb7-tore-one-customer-per-phone-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  25 failed
+    [D1] › tests\11_orders.spec.ts:263:3 › C. Create Order › OR-C01/C05 create: total, status, reservation, store @primary 
+    [D1] › tests\11_orders.spec.ts:308:3 › C. Create Order › OR-C04 double-click Create Order makes one order 
+    [D1] › tests\12_customers.spec.ts:167:3 › C. New Customer › CU-C01 create SW CUS One; listed and searchable 
+    [D1] › tests\12_customers.spec.ts:184:3 › C. New Customer › CU-C02/C03/C04 required fields, invalid phones, duplicate phone 
+    [D1] › tests\12_customers.spec.ts:210:3 › C. New Customer › CU-C05 email and hostile names ─────
+    [D1] › tests\12_customers.spec.ts:222:3 › C. New Customer › CU-C06 double-click Save makes one customer 
+    [D1] › tests\13_returns_exchanges.spec.ts:158:3 › C. Returns › RE-C01/C02 partial return, then over-return refused @primary 
+    [D1] › tests\13_returns_exchanges.spec.ts:188:3 › C. Returns › RE-C03 order discount shared on a partial return 
+    [D1] › tests\13_returns_exchanges.spec.ts:201:3 › C. Returns › RE-C04 partial return of an order with transport: delivery not refunded silently 
+    [D1] › tests\13_returns_exchanges.spec.ts:214:3 › C. Returns › RE-C06 bKash payout is kept ─────
+    [D1] › tests\13_returns_exchanges.spec.ts:229:3 › C. Returns › RE-C07 double-click Complete Return: one request 
+    [D1] › tests\13_returns_exchanges.spec.ts:259:3 › D. Exchanges › RE-D01 same-price exchange moves stock both ways 
+    [D1] › tests\13_returns_exchanges.spec.ts:281:3 › D. Exchanges › RE-D04 replacement with 0 stock is refused 
+    [D1] › tests\14_pos.spec.ts:237:3 › C. Sales › PS-C01 exact cash sale: order, paid, stock, time @primary 
+    [D1] › tests\14_pos.spec.ts:252:3 › C. Sales › PS-C02 overpay shows change; paid = total ───────
+    [D1] › tests\14_pos.spec.ts:269:3 › C. Sales › PS-C03 split Cash 300 + bKash 400 kept by method 
+    [D1] › tests\14_pos.spec.ts:278:3 › C. Sales › PS-C04 part payment leaves a due on order and customer 
+    [D1] › tests\14_pos.spec.ts:286:3 › C. Sales › PS-C05 discount 50 + transport 30 → total everywhere 
+    [D1] › tests\14_pos.spec.ts:294:3 › C. Sales › PS-C06 double-click Complete Sale: one order, one deduction 
+    [D1] › tests\14_pos.spec.ts:310:3 › C. Sales › PS-C07 after a sale, search shows the new stock ─
+    [D1] › tests\14_pos.spec.ts:320:3 › C. Sales › PS-C08 note and customer address shown on the order page 
+    [D1] › tests\16_social_orders.spec.ts:167:3 › B. Save › SO-B01 full COD: one order, real number, Confirmed, 2 reserved @primary 
+    [D1] › tests\16_social_orders.spec.ts:185:3 › B. Save › SO-B02 part advance bKash 200 is saved as bKash 
+    [D1] › tests\16_social_orders.spec.ts:204:3 › B. Save › SO-B03 double-click Confirm & Save: one order 
+    [D1] › tests\16_social_orders.spec.ts:217:3 › B. Save › SO-B04/B05 order page shows note, source, store; one customer per phone 
+  15 skipped
+  10 passed (11.0m)
+  markdown bug report → latest\bugs\section_11_orders.md
+  markdown bug report → latest\bugs\section_12_customers.md
+  markdown bug report → latest\bugs\section_13_returns_exchanges.md
+  markdown bug report → latest\bugs\section_14_pos.md
+  markdown bug report → latest\bugs\section_15_pos2.md
+  markdown bug report → latest\bugs\section_16_social_orders.md
+  markdown bug report → latest\bugs\section_17_reports_reconciliation.md
+  markdown bug report → latest\bugs\section_18_action_center_followups.md

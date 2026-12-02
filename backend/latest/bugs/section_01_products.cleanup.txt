@@ -1,0 +1,17 @@
+RUN UX5BEA
+product #225 "SW PROD Bulk UX5BEA": archived
+product #226 "SW PROD Simple UX5BEA v2 B": archived
+product #227 "SW PROD Price 0 UX5BEA": archived
+product #228 "SW PROD Price 1e3 UX5BEA": archived
+product #229 "SW PROD টি-শার্ট "Pro" & <b>x</b> 👕 UX5BEA": archived
+product #230 "SW PROD LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL": archived
+product #231 "SW PROD DoubleClick UX5BEA": archived
+product #232 "SW PROD Inactive UX5BEA": archived
+product #233 "SW PROD Brand UX5BEA": archived
+product #234 "SW PROD Variant UX5BEA": archived
+product #235: not found
+product #236 "SW PROD InCat UX5BEA": archived
+product #237 "SW PROD Usage UX5BEA": archived
+category "SW CAT <b>x</b> বাংলা UX5BEA": deleted
+category "SW CAT A1 UX5BEA R": kept (HTTP 422: still holds archived SW products)
+category "SW CAT A UX5BEA": kept (HTTP 422: still holds archived SW products)

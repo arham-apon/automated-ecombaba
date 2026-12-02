@@ -1,0 +1,1380 @@
+{
+ "section": "01_products",
+ "runId": "UX5BEA",
+ "finishedAt": "2026-11-30T07:13:38.617Z",
+ "bugs": [
+  {
+   "id": "S01-01",
+   "key": "B10-sw-script.svg",
+   "title": "Invalid image \"sw-script.svg\" accepted in product images",
+   "severity": "High",
+   "steps": [
+    "Add Product",
+    "Choose Images → sw-script.svg"
+   ],
+   "expected": "Refused with a message",
+   "actual": "Image count 1 → 2",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "PR-B10"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S01-02",
+   "key": "D05-lost-update",
+   "title": "Lost update: a stale tab silently overwrites the price saved in another tab",
+   "severity": "High",
+   "steps": [
+    "Open Edit Product for the same SW product in tabs A and B",
+    "A: retail 560 → Save",
+    "B (stale): change name → Save"
+   ],
+   "expected": "Conflict warning in B, or price 560 kept",
+   "actual": "Price now ৳549.00; no conflict message",
+   "apiProof": {
+    "a": 200,
+    "b": 200,
+    "after": {
+     "name": "SW PROD Simple UX5BEA v2 B",
+     "retail_price": "549.00"
+    }
+   },
+   "screenshots": [],
+   "tests": [
+    "PR-D05"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S01-03",
+   "key": "A08-export-page-only",
+   "title": "Products Export CSV contains only the current page (30 rows), not every product",
+   "severity": "Medium",
+   "steps": [
+    "Products (All, more than 30 products)",
+    "Export CSV"
+   ],
+   "expected": "64 rows",
+   "actual": "30 rows",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "PR-A08"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S01-04",
+   "key": "B04-500-99999999999",
+   "title": "Retail price 99999999999 causes HTTP 500",
+   "severity": "Medium",
+   "steps": [
+    "Add Product",
+    "Retail 99999999999",
+    "Create"
+   ],
+   "expected": "Clear validation message",
+   "actual": "HTTP 500; on screen: ",
+   "apiProof": {
+    "success": false,
+    "message": "An unexpected server error occurred."
+   },
+   "screenshots": [],
+   "tests": [
+    "PR-B04"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S01-05",
+   "key": "B04-500-100000000000000000",
+   "title": "Retail price 100000000000000000 causes HTTP 500",
+   "severity": "Medium",
+   "steps": [
+    "Add Product",
+    "Retail 100000000000000000",
+    "Create"
+   ],
+   "expected": "Clear validation message",
+   "actual": "HTTP 500; on screen: ",
+   "apiProof": {
+    "success": false,
+    "message": "An unexpected server error occurred."
+   },
+   "screenshots": [],
+   "tests": [
+    "PR-B04"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S01-06",
+   "key": "C02-dupes",
+   "title": "Variation builder keeps duplicate size values (S, s, \" S \")",
+   "severity": "Medium",
+   "steps": [
+    "Add Product → With Variations",
+    "Size values \"S, s,  S , ,\", Color \"Black\"",
+    "Generate combinations"
+   ],
+   "expected": "1 row (values merged, blank ignored)",
+   "actual": "2 rows",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "PR-C02"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S01-07",
+   "key": "A03-wildcard-%",
+   "title": "Products search treats \"%\" as a wildcard and lists every product",
+   "severity": "Low",
+   "steps": [
+    "Open /admin/products",
+    "Search \"%\""
+   ],
+   "expected": "Only products whose name / SKU contains the character",
+   "actual": "30 rows on screen; API search total 63 of 63",
+   "apiProof": {
+    "request": "GET /api/v1/admin/products?search=%25",
+    "total": 63,
+    "allProducts": 63
+   },
+   "screenshots": [],
+   "tests": [
+    "PR-A03"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S01-08",
+   "key": "A03-wildcard-_",
+   "title": "Products search treats \"_\" as a wildcard and lists every product",
+   "severity": "Low",
+   "steps": [
+    "Open /admin/products",
+    "Search \"_\""
+   ],
+   "expected": "Only products whose name / SKU contains the character",
+   "actual": "30 rows on screen; API search total 63 of 63",
+   "apiProof": {
+    "request": "GET /api/v1/admin/products?search=_",
+    "total": 63,
+    "allProducts": 63
+   },
+   "screenshots": [],
+   "tests": [
+    "PR-A03"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S01-09",
+   "key": "A06-columns-not-stored",
+   "title": "Products \"Choose columns\" choice is forgotten after reload",
+   "severity": "Low",
+   "steps": [
+    "Products → Choose columns → untick \"Category / Brand\"",
+    "Reload"
+   ],
+   "expected": "Column stays hidden",
+   "actual": "Column is shown again",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "PR-A06"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S01-10",
+   "key": "A07-bulk-no-confirm",
+   "title": "Bulk \"Archive\" runs immediately without a confirmation",
+   "severity": "Low",
+   "steps": [
+    "Products → tick one SW row",
+    "Bulk actions → Archive"
+   ],
+   "expected": "Confirmation before archiving",
+   "actual": "Archived straight away",
+   "apiProof": {
+    "status": 200,
+    "method": "PUT",
+    "path": "/api/v1/admin/products/bulk",
+    "json": {
+     "success": true,
+     "message": "Selected products updated.",
+     "data": {
+      "updated": 1
+     }
+    }
+   },
+   "screenshots": [],
+   "tests": [
+    "PR-A07"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S01-11",
+   "key": "A08-no-bom",
+   "title": "Products CSV export has no UTF-8 BOM (Bangla shows as garbage in Excel)",
+   "severity": "Low",
+   "steps": [
+    "Products → Export CSV",
+    "Open the file in Excel"
+   ],
+   "expected": "File starts with a UTF-8 BOM",
+   "actual": "No BOM",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "PR-A08"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S01-12",
+   "key": "A11-docket-type",
+   "title": "Product Docket header says \"Simple Product\" for a product with variants",
+   "severity": "Low",
+   "steps": [
+    "Products → QA Variant Tee → ⋯ → View details"
+   ],
+   "expected": "Header shows the same type as the body (\"Configurable / 4 variations\")",
+   "actual": "Header: \"Simple Product · Active in catalog\"; body: \"Configurable (4 variations)\"",
+   "apiProof": null,
+   "screenshots": [
+    "latest/screenshots/01_products/PR-A11_docket_type_D1.png",
+    "latest/screenshots/01_products/PR-A11_docket_type_M1.png"
+   ],
+   "tests": [
+    "PR-A11"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S01-13",
+   "key": "B13-brand-hidden",
+   "title": "Brand is saved but not shown in the Products \"Category / Brand\" column",
+   "severity": "Low",
+   "steps": [
+    "Add Product with Brand \"SW Brand টি\"",
+    "Find it in the Products list"
+   ],
+   "expected": "Category / Brand shows \"category 1 / SW Brand টি\"",
+   "actual": "Row: \" SW PROD Simple UX5BEA No SKU category 1 ৳499 WS: ৳450 Out Active \"; API brand \"SW Brand টি\"",
+   "apiProof": {
+    "id": 226,
+    "brand": "SW Brand টি"
+   },
+   "screenshots": [],
+   "tests": [
+    "PR-B02",
+    "PR-B13"
+   ],
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "S01-14",
+   "key": "B04-1e3",
+   "title": "Retail price \"1e3\" silently stored as 1,000",
+   "severity": "Low",
+   "steps": [
+    "Add Product",
+    "Retail price 1e3",
+    "Create"
+   ],
+   "expected": "Refused, or shown as 1000 before saving",
+   "actual": "Saved, stored 1000.00",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "PR-B04"
+   ],
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "retests": [
+  {
+   "id": "T3-05",
+   "status": "Fixed",
+   "note": "list row: \" QA Variant Tee No SKU · 4 variations QA Parent Cat ৳350 – ৳420 WS: ৳300 8 Active \"; exchange list not checked here",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "B1-05",
+   "status": "Fixed",
+   "note": "menu opens form: true; ?add=1 opens form: true",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "P5-03",
+   "status": "Fixed",
+   "note": "\"Created product SW PROD Simple UX5BEA\" shown in Activity Log; 10 activity lines mention P1 after create + 2 edits",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-024",
+   "status": "Still Failing",
+   "note": "৳0 product: HTTP 201 stored=0.00; message: Products — Arham Apon ERP | Product created.",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "P5-07",
+   "status": "Fixed",
+   "note": "WS ৳500 / retail ৳100 / cost ৳400 → refused; warning: none",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "T3-03",
+   "status": "Fixed",
+   "note": "barcode = another SKU: refused (422); barcode = QA-SIMPLE-1 → refused",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-009",
+   "status": "Fixed",
+   "note": "?edit=226: category \"category 1\"",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "T3-06",
+   "status": "Fixed",
+   "note": "duplicate name → HTTP 422",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "T3-10",
+   "status": "Fixed",
+   "note": "SKU option on label: true",
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "PR-A01",
+   "title": "A. Products list › PR-A01 counts agree across list, Plan & Usage and Barcodes @primary",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 6153
+  },
+  {
+   "id": "PR-A02",
+   "title": "A. Products list › PR-A02 chips show only matching products",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: Low stock chip rows all show \"Low\"  expect(received).toEqual(expected) // deep equality  - Expected  - 1 + Received  + 5",
+   "explained": false,
+   "ms": 4624
+  },
+  {
+   "id": "PR-A03",
+   "title": "A. Products list › PR-A03 search: name, SKU, barcode, wildcards, hostile text, spaces",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 18510
+  },
+  {
+   "id": "PR-A04",
+   "title": "A. Products list › PR-A04 sortable columns sort numerically",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 2606
+  },
+  {
+   "id": "PR-A05",
+   "title": "A. Products list › PR-A05 rows per page, pager and search reset to page 1",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5465
+  },
+  {
+   "id": "PR-A06",
+   "title": "A. Products list › PR-A06 density and column choice survive reload",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: column choice stored  expect(received).toBe(expected) // Object.is equality  Expected: true Received: false",
+   "explained": true,
+   "ms": 5834
+  },
+  {
+   "id": "PR-A07",
+   "title": "A. Products list › PR-A07 bulk actions apply only to selected SW rows",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 12705
+  },
+  {
+   "id": "PR-A08",
+   "title": "A. Products list › PR-A08 Export CSV: rows, filters, BOM, Bangla, leading zeros, formula escaping @primary",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: CSV rows = products listed  expect(received).toBe(expected) // Object.is equality  Expected: 64 Received: 30 / Error: UTF-8 BOM so Excel shows Bangla",
+   "explained": true,
+   "ms": 5497
+  },
+  {
+   "id": "PR-A09",
+   "title": "A. Products list › PR-A09 variant row: price range and stock = sum of variants",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 4766
+  },
+  {
+   "id": "PR-A10",
+   "title": "A. Products list › PR-A10 archived product labelled and excluded from Active",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5239
+  },
+  {
+   "id": "PR-A11",
+   "title": "A. Products list › PR-A11 row → product details → Back keeps filter and search",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 7521
+  },
+  {
+   "id": "PR-B01",
+   "title": "B. Add product: Single › PR-B01 Add Product button, + New menu and ?add=1 open the same form",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 6903
+  },
+  {
+   "id": "PR-B02",
+   "title": "B. Add product: Single › PR-B02 create P1 SW PROD Simple and find it everywhere @primary",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: brand shown in list  expect(received).toContain(expected) // indexOf  Expected substring: \"SW Brand\" Received string:    \"·",
+   "explained": true,
+   "ms": 17624
+  },
+  {
+   "id": "PR-B03",
+   "title": "B. Add product: Single › PR-B03 required fields refused next to the field",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 56155
+  },
+  {
+   "id": "PR-B04",
+   "title": "B. Add product: Single › PR-B04 retail price validation",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: huge value refused cleanly  expect(received).not.toMatch(expected)  Expected pattern: not /HTTP 5/ Received string:      \"HTTP 500\"",
+   "explained": true,
+   "ms": 42150
+  },
+  {
+   "id": "PR-B05",
+   "title": "B. Add product: Single › PR-B05 wholesale > retail and cost > retail are warned",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 17300
+  },
+  {
+   "id": "PR-B06",
+   "title": "B. Add product: Single › PR-B06 duplicate SKU / barcode / SKU-as-barcode refused",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 7777
+  },
+  {
+   "id": "PR-B07",
+   "title": "B. Add product: Single › PR-B07 hostile name (Bangla, quotes, &, <b>, emoji) saved and shown as text",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 15465
+  },
+  {
+   "id": "PR-B08",
+   "title": "B. Add product: Single › PR-B08 double / triple click Create makes one product",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 8464
+  },
+  {
+   "id": "PR-B09",
+   "title": "B. Add product: Single › PR-B09 Close / Escape with typed data: no ghost product, next form empty",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5908
+  },
+  {
+   "id": "PR-B10",
+   "title": "B. Add product: Single › PR-B10 image uploads: valid, fake, SVG with script, PDF",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: sw-fake.jpg: refusal message shown  expect(received).toBeGreaterThan(expected)  Expected: > 0 Received:   0 / Error: sw-doc.pdf: refusal message shown",
+   "explained": true,
+   "ms": 31918
+  },
+  {
+   "id": "PR-B11",
+   "title": "B. Add product: Single › PR-B11 reorder / delete images, set main image",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "PR-B12",
+   "title": "B. Add product: Single › PR-B12 inactive product (P3) not counted as active",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 9179
+  },
+  {
+   "id": "PR-B13",
+   "title": "B. Add product: Single › PR-B13 brand: long text and Bangla saved and shown",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: brand shown  expect(received).toContain(expected) // indexOf  Expected substring: \"SW ব্র্যান্ড\" Received string:    \"·",
+   "explained": true,
+   "ms": 8418
+  },
+  {
+   "id": "PR-C01",
+   "title": "C. Add product: With Variations › PR-C01 S/M/L × Black/White generates 6 rows",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 7752
+  },
+  {
+   "id": "PR-C02",
+   "title": "C. Add product: With Variations › PR-C02 duplicate and blank values are merged",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 1 Received: 2",
+   "explained": true,
+   "ms": 5449
+  },
+  {
+   "id": "PR-C03",
+   "title": "C. Add product: With Variations › PR-C03 defaults fill only blank fields; exception kept; SKUs unique",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 13407
+  },
+  {
+   "id": "PR-C04",
+   "title": "C. Add product: With Variations › PR-C04 a variant with no price is blocked",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 18562
+  },
+  {
+   "id": "PR-C05",
+   "title": "C. Add product: With Variations › PR-C05 zero variants is blocked",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 16750
+  },
+  {
+   "id": "PR-C06",
+   "title": "C. Add product: With Variations › PR-C06 save P2: 6 variants with own price and own barcode",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 9831
+  },
+  {
+   "id": "PR-C07",
+   "title": "C. Add product: With Variations › PR-C07 36 rows (6×6) and 3 attributes stay fast with unique SKUs",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 52309
+  },
+  {
+   "id": "PR-C08",
+   "title": "C. Add product: With Variations › PR-C08 edit P2: change one variant price",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5730
+  },
+  {
+   "id": "PR-C09",
+   "title": "C. Add product: With Variations › PR-C09 Single ↔ With Variations keeps name and category, no hidden variants",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5705
+  },
+  {
+   "id": "PR-C10",
+   "title": "C. Add product: With Variations › PR-C10 variant priced below cost shows a warning",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5795
+  },
+  {
+   "id": "PR-D01",
+   "title": "D. Edit product and product page › PR-D01 Edit pre-fills every field and selects the category (list, docket, ?edit=)",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 9846
+  },
+  {
+   "id": "PR-D02",
+   "title": "D. Edit product and product page › PR-D02 change name and price: list and Barcodes show new values",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 12608
+  },
+  {
+   "id": "PR-D03",
+   "title": "D. Edit product and product page › PR-D03 edit validation matches add (blank name refused)",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 17893
+  },
+  {
+   "id": "PR-D04",
+   "title": "D. Edit product and product page › PR-D04 cost change 300 → 350 is stored",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5990
+  },
+  {
+   "id": "PR-D05",
+   "title": "D. Edit product and product page › PR-D05 two tabs edit the same product: no lost update",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: false Received: true",
+   "explained": true,
+   "ms": 7000
+  },
+  {
+   "id": "PR-D06",
+   "title": "D. Edit product and product page › PR-D06 price change while a POS / Social cart holds the item",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "PR-D07",
+   "title": "D. Edit product and product page › PR-D07 deactivate a product with reserved stock",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "PR-D08",
+   "title": "D. Edit product and product page › PR-D08 product docket figures equal the API",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5188
+  },
+  {
+   "id": "PR-D09",
+   "title": "D. Edit product and product page › PR-D09 change category of a product with sales; Reports > Categories",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "PR-D10",
+   "title": "D. Edit product and product page › PR-D10 delete: allowed only without history; archive otherwise",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 8133
+  },
+  {
+   "id": "PR-D11",
+   "title": "D. Edit product and product page › PR-D11 Activity Log has one line for create, price, cost and deactivate",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5872
+  },
+  {
+   "id": "PR-E01",
+   "title": "E. Categories › PR-E01 add SW CAT A and child A1; search finds both",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5387
+  },
+  {
+   "id": "PR-E02",
+   "title": "E. Categories › PR-E02 duplicate category name gives a clear message",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 6370
+  },
+  {
+   "id": "PR-E03",
+   "title": "E. Categories › PR-E03 empty / spaces / 200 chars / <b> / Bangla",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 28953
+  },
+  {
+   "id": "PR-E04",
+   "title": "E. Categories › PR-E04 a category cannot be its own parent or loop",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 1945
+  },
+  {
+   "id": "PR-E05",
+   "title": "E. Categories › PR-E05 rename a category with products: product list follows",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 10201
+  },
+  {
+   "id": "PR-E06",
+   "title": "E. Categories › PR-E06 delete: with products and parent with children are protected",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 3225
+  },
+  {
+   "id": "PR-E07",
+   "title": "E. Categories › PR-E07 inactive category: are its products sellable?",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "PR-E08",
+   "title": "E. Categories › PR-E08 rename \"caategory 4\" to \"category 4\"",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "PR-E09",
+   "title": "E. Categories › PR-E09 Barcodes \"Categories\" tile vs category list",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 3951
+  },
+  {
+   "id": "PR-F01",
+   "title": "F. Barcodes and labels › PR-F01 Assigned ≤ Total SKUs; List / Matrix switch",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 3975
+  },
+  {
+   "id": "PR-F02",
+   "title": "F. Barcodes and labels › PR-F02 barcode edit: leading zeros kept, invalid refused",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 32336
+  },
+  {
+   "id": "PR-F03",
+   "title": "F. Barcodes and labels › PR-F03 duplicate barcode / another product's SKU refused",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 9843
+  },
+  {
+   "id": "PR-F04",
+   "title": "F. Barcodes and labels › PR-F04 Auto Generate gives a unique, valid code",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: digits only  expect(received).toMatch(expected)  Expected pattern: /^\\d{8,14}$/ Received string:  \"1111111111111111111111111111111111111111\"",
+   "explained": false,
+   "ms": 6337
+  },
+  {
+   "id": "PR-F05",
+   "title": "F. Barcodes and labels › PR-F05 label preview matches stored data; SKU can be included",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 4415
+  },
+  {
+   "id": "PR-F06",
+   "title": "F. Barcodes and labels › PR-F06 copies and sticker size presets exist",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 3193
+  },
+  {
+   "id": "PR-F07",
+   "title": "F. Barcodes and labels › PR-F07 search and Missing / Assigned chips",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 7524
+  },
+  {
+   "id": "PR-F08",
+   "title": "F. Barcodes and labels › PR-F08 new barcode is searchable on Products",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 4648
+  },
+  {
+   "id": "PR-G01",
+   "title": "G. Product ↔ other modules › PR-G01 receive 10 → sell 2 → return 1 → stock and COGS everywhere",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "PR-G02",
+   "title": "G. Product ↔ other modules › PR-G02 P1 in a promotion: POS price shown and charged",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "PR-G03",
+   "title": "G. Product ↔ other modules › PR-G03 P2 L/White sold via Social and shipped",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "PR-G04",
+   "title": "G. Product ↔ other modules › PR-G04 Plan & Usage products.active: archive −1, reactivate +1",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 18794
+  },
+  {
+   "id": "PR-G05",
+   "title": "G. Product ↔ other modules › PR-G05 plan limit message before the form is filled",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "PR-H01",
+   "title": "H. Permissions and security › PR-H01 staff role on Products",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 278
+  },
+  {
+   "id": "PR-H02",
+   "title": "H. Permissions and security › PR-H02 product API responses leak no secrets",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 2759
+  },
+  {
+   "id": "PR-H03",
+   "title": "H. Permissions and security › PR-H03 unknown product ids show a friendly not-found page @primary",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5870
+  },
+  {
+   "id": "PR-M01",
+   "title": "M. Mobile › PR-M01 products list on a phone: M-common + row actions reachable @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 257
+  },
+  {
+   "id": "PR-M02",
+   "title": "M. Mobile › PR-M02 Add Product drawer fits; Create reachable; numeric keypad @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 238
+  },
+  {
+   "id": "PR-M03",
+   "title": "M. Mobile › PR-M03 variant grid on a phone @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 233
+  },
+  {
+   "id": "PR-M04",
+   "title": "M. Mobile › PR-M04 image upload from camera / gallery @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "PR-M05",
+   "title": "M. Mobile › PR-M05 Edit Product on a phone selects the category @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 237
+  },
+  {
+   "id": "PR-M06",
+   "title": "M. Mobile › PR-M06 Categories dialogs fit; Back closes them @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 267
+  },
+  {
+   "id": "PR-M07",
+   "title": "M. Mobile › PR-M07 Barcodes on a phone: Matrix width, numeric keypad, Print reachable @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 254
+  },
+  {
+   "id": "PR-M08",
+   "title": "M. Mobile › PR-M08 search runs from the keyboard \"Go\" key @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 247
+  },
+  {
+   "id": "PR-M09",
+   "title": "M. Mobile › PR-M09 rotation keeps search state @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 246
+  },
+  {
+   "id": "PR-M10",
+   "title": "M. Mobile › PR-M10 Export CSV downloads a .csv on Android Chrome @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 272
+  }
+ ],
+ "facts": [
+  {
+   "title": "PR-A01",
+   "device": "D1",
+   "text": "{\"subtitle\":63,\"footer\":63,\"apiActiveOnly\":23,\"planUsageActive\":23,\"barcodesTotalSkus\":41,\"listedRows\":63}"
+  },
+  {
+   "title": "PR-A02",
+   "device": "D1",
+   "text": "Low stock chip rows without \"Low\": SW SMK M Var No SKU · 2 variations SW SMK CatA ৳300 WS: ৳260 8 Active || SW SMK Var Tee No SKU · 4 variations SW SMK CatA ৳350 17 Active || QA Variant Tee No SKU · 4 variations QA Parent Cat ৳350 – ৳420 WS: ৳300 8 Active"
+  },
+  {
+   "title": "PR-A02",
+   "device": "D1",
+   "text": "Active 23, Low 8, Out 4"
+  },
+  {
+   "title": "PR-A04",
+   "device": "D1",
+   "text": "sortable columns: none"
+  },
+  {
+   "title": "PR-A07",
+   "device": "D1",
+   "text": "bulk actions: Activate, Archive, Update prices, Clear"
+  },
+  {
+   "title": "PR-A08",
+   "device": "D1",
+   "text": "export 30 rows, header: ID | Name | SKU | Category | Retail Price | Wholesale Price | Available Stock | Status"
+  },
+  {
+   "title": "PR-A10",
+   "device": "D1",
+   "text": "POS / Social / PO finder exclusion is checked in their own sections"
+  },
+  {
+   "title": "PR-B04",
+   "device": "D1",
+   "text": "{\"0\":\"HTTP 201 stored=0.00\",\"-1\":\"blocked in form\",\"499.999\":\"blocked in form\",\"1e3\":\"HTTP 201 stored=1000.00\",\"99999999999\":\"HTTP 500\",\"100000000000000000\":\"HTTP 500\"}"
+  },
+  {
+   "title": "PR-B07",
+   "device": "D1",
+   "text": "255-char name → 201"
+  },
+  {
+   "title": "PR-C07",
+   "device": "D1",
+   "text": "generate again on 36 rows -> 44 rows (appends)"
+  },
+  {
+   "title": "PR-C08",
+   "device": "D1",
+   "text": "Adding XL / removing a sold variant needs a variant with sales: by hand"
+  },
+  {
+   "title": "PR-C10",
+   "device": "D1",
+   "text": "no warning for retail < cost"
+  },
+  {
+   "title": "PR-D04",
+   "device": "D1",
+   "text": "Past-COGS check needs sales of this product: see 07_reports"
+  },
+  {
+   "title": "PR-D10",
+   "device": "D1",
+   "text": "row actions: View details, Edit product, Add stock (PO), Archive, View storefront, Delete"
+  },
+  {
+   "title": "PR-D10",
+   "device": "D1",
+   "text": "delete product with no history -> HTTP 200; GET afterwards 404"
+  },
+  {
+   "title": "PR-D10",
+   "device": "D1",
+   "text": "Delete of a product WITH sales / stock: not tried on baseline data (needs an SW product with sales)"
+  },
+  {
+   "title": "PR-E09",
+   "device": "D1",
+   "text": "list 16 categories, tile \"Categories / Product Families\" 6"
+  },
+  {
+   "title": "PR-F02",
+   "device": "D1",
+   "text": "{\"\\\"0012345678905\\\"\":\"422 → 218464123607\",\"\\\"8901234567890\\\"\":\"200 → 8901234567890\",\"\\\"ABC123\\\"\":\"200 → 123\",\"\\\" 12 34 \\\"\":\"200 → 1234\",\"\\\"1111111111111111111111111111111111111111\\\"\":\"200 → 1111111111111111111111111111111111111111\",\"\\\"１２３４５６\\\"\":\"422 → 1111111111111111111111111111111111111111\",\"\\\"🙂\\\"\":\"422 → 1111111111111111111111111111111111111111\"}"
+  },
+  {
+   "title": "PR-F04",
+   "device": "D1",
+   "text": "auto code 1111111111111111111111111111111111111111 (EAN-13 checksum ok)"
+  },
+  {
+   "title": "PR-F05",
+   "device": "D1",
+   "text": "Physical scan of the printed label: by hand"
+  },
+  {
+   "title": "PR-F08",
+   "device": "D1",
+   "text": "POS scan of old vs new code: by hand / POS section"
+  },
+  {
+   "title": "PR-H02",
+   "device": "D1",
+   "text": "internal fields present: source_url, scraped_at, discovery_sources, tenant_id (compare B4-07)"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "A. Products list › PR-A04 sortable columns sort numerically",
+   "device": "D1",
+   "reason": "No sortable column headers on the products table (nothing to sort)."
+  },
+  {
+   "title": "B. Add product: Single › PR-B11 reorder / delete images, set main image",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "D. Edit product and product page › PR-D06 price change while a POS / Social cart holds the item",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "D. Edit product and product page › PR-D07 deactivate a product with reserved stock",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "D. Edit product and product page › PR-D09 change category of a product with sales; Reports > Categories",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "E. Categories › PR-E07 inactive category: are its products sellable?",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "E. Categories › PR-E08 rename \"caategory 4\" to \"category 4\"",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "G. Product ↔ other modules › PR-G01 receive 10 → sell 2 → return 1 → stock and COGS everywhere",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "G. Product ↔ other modules › PR-G02 P1 in a promotion: POS price shown and charged",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "G. Product ↔ other modules › PR-G03 P2 L/White sold via Social and shipped",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "G. Product ↔ other modules › PR-G05 plan limit message before the form is filled",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "H. Permissions and security › PR-H01 staff role on Products",
+   "device": "D1",
+   "reason": "auth/staff.json missing or expired: run `npm run auth:staff`"
+  },
+  {
+   "title": "M. Mobile › PR-M01 products list on a phone: M-common + row actions reachable @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › PR-M02 Add Product drawer fits; Create reachable; numeric keypad @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › PR-M03 variant grid on a phone @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › PR-M04 image upload from camera / gallery @mobile",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "M. Mobile › PR-M05 Edit Product on a phone selects the category @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › PR-M06 Categories dialogs fit; Back closes them @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › PR-M07 Barcodes on a phone: Matrix width, numeric keypad, Print reachable @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › PR-M08 search runs from the keyboard \"Go\" key @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › PR-M09 rotation keeps search state @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › PR-M10 Export CSV downloads a .csv on Android Chrome @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  }
+ ],
+ "serverErrors": [
+  "POST 500 https://app.ecombaba.xyz/api/v1/admin/products"
+ ],
+ "data": [
+  {
+   "name": "SW PROD Bulk UX5BEA",
+   "cleanedUp": true,
+   "note": "archived by the bulk action"
+  },
+  {
+   "name": "SW PROD Simple UX5BEA",
+   "cleanedUp": false,
+   "note": "id 226"
+  },
+  {
+   "name": "SW PROD টি-শার্ট \"Pro\" & <b>x</b> 👕 UX5BEA",
+   "cleanedUp": false,
+   "note": "id 229"
+  },
+  {
+   "name": "SW PROD Inactive UX5BEA",
+   "cleanedUp": false,
+   "note": "id 232"
+  },
+  {
+   "name": "SW PROD Variant UX5BEA",
+   "cleanedUp": false,
+   "note": "id 234"
+  }
+ ]
+}

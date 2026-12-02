@@ -1,0 +1,2 @@
+RUN S2
+customers kept (cannot be deleted): SW CUS One S2, SW CUS Double S2

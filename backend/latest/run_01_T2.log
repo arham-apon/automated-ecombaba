@@ -1,0 +1,679 @@
+  RUN_ID T2: SW records are named "SW … T2"
+  ! auth/staff.json missing: permission tests will be skipped (npm run auth:staff).
+
+Running 80 tests using 1 worker
+
+  x   1 [D1] › tests\01_products.spec.ts:76:3 › A. Products list › PR-A01 counts agree across list, Plan & Usage and Barcodes @primary (5.8s)
+  x   2 [D1] › tests\01_products.spec.ts:105:3 › A. Products list › PR-A02 chips show only matching products (4.9s)
+  ok  3 [D1] › tests\01_products.spec.ts:121:3 › A. Products list › PR-A03 search: name, SKU, barcode, wildcards, hostile text, spaces (18.2s)
+  -   4 [D1] › tests\01_products.spec.ts:161:3 › A. Products list › PR-A04 sortable columns sort numerically
+  ok  5 [D1] › tests\01_products.spec.ts:184:3 › A. Products list › PR-A05 rows per page, pager and search reset to page 1 (5.9s)
+  x   6 [D1] › tests\01_products.spec.ts:204:3 › A. Products list › PR-A06 density and column choice survive reload (7.0s)
+  ok  7 [D1] › tests\01_products.spec.ts:229:3 › A. Products list › PR-A07 bulk actions apply only to selected SW rows (13.2s)
+  x   8 [D1] › tests\01_products.spec.ts:260:3 › A. Products list › PR-A08 Export CSV: rows, filters, BOM, Bangla, leading zeros, formula escaping @primary (5.8s)
+  ok  9 [D1] › tests\01_products.spec.ts:294:3 › A. Products list › PR-A09 variant row: price range and stock = sum of variants (5.2s)
+  ok 10 [D1] › tests\01_products.spec.ts:312:3 › A. Products list › PR-A10 archived product labelled and excluded from Active (5.1s)
+  ok 11 [D1] › tests\01_products.spec.ts:324:3 › A. Products list › PR-A11 row → product details → Back keeps filter and search (8.5s)
+  ok 12 [D1] › tests\01_products.spec.ts:357:3 › B. Add product: Single › PR-B01 Add Product button, + New menu and ?add=1 open the same form (8.2s)
+  x  13 [D1] › tests\01_products.spec.ts:376:3 › B. Add product: Single › PR-B02 create P1 SW PROD Simple and find it everywhere @primary (21.1s)
+  ok 14 [D1] › tests\01_products.spec.ts:418:3 › B. Add product: Single › PR-B03 required fields refused next to the field (58.6s)
+  x  15 [D1] › tests\01_products.spec.ts:444:3 › B. Add product: Single › PR-B04 retail price validation (43.0s)
+  ok 16 [D1] › tests\01_products.spec.ts:474:3 › B. Add product: Single › PR-B05 wholesale > retail and cost > retail are warned (17.1s)
+  ok 17 [D1] › tests\01_products.spec.ts:488:3 › B. Add product: Single › PR-B06 duplicate SKU / barcode / SKU-as-barcode refused (9.2s)
+  ok 18 [D1] › tests\01_products.spec.ts:513:3 › B. Add product: Single › PR-B07 hostile name (Bangla, quotes, &, <b>, emoji) saved and shown as text (16.9s)
+  ok 19 [D1] › tests\01_products.spec.ts:538:3 › B. Add product: Single › PR-B08 double / triple click Create makes one product (8.5s)
+  ok 20 [D1] › tests\01_products.spec.ts:553:3 › B. Add product: Single › PR-B09 Close / Escape with typed data: no ghost product, next form empty (6.0s)
+  x  21 [D1] › tests\01_products.spec.ts:569:3 › B. Add product: Single › PR-B10 image uploads: valid, fake, SVG with script, PDF (31.3s)
+  -  22 [D1] › tests\01_products.spec.ts:593:8 › B. Add product: Single › PR-B11 reorder / delete images, set main image
+  x  23 [D1] › tests\01_products.spec.ts:597:3 › B. Add product: Single › PR-B12 inactive product (P3) not counted as active (21.0s)
+  x  24 [D1] › tests\01_products.spec.ts:612:3 › B. Add product: Single › PR-B13 brand: long text and Bangla saved and shown (10.1s)
+  ok 25 [D1] › tests\01_products.spec.ts:634:3 › C. Add product: With Variations › PR-C01 S/M/L × Black/White generates 6 rows (10.0s)
+  x  26 [D1] › tests\01_products.spec.ts:647:3 › C. Add product: With Variations › PR-C02 duplicate and blank values are merged (6.6s)
+  ok 27 [D1] › tests\01_products.spec.ts:659:3 › C. Add product: With Variations › PR-C03 defaults fill only blank fields; exception kept; SKUs unique (15.7s)
+  ok 28 [D1] › tests\01_products.spec.ts:678:3 › C. Add product: With Variations › PR-C04 a variant with no price is blocked (20.5s)
+  ok 29 [D1] › tests\01_products.spec.ts:696:3 › C. Add product: With Variations › PR-C05 zero variants is blocked (15.9s)
+  ok 30 [D1] › tests\01_products.spec.ts:711:3 › C. Add product: With Variations › PR-C06 save P2: 6 variants with own price and own barcode (8.8s)
+  x  31 [D1] › tests\01_products.spec.ts:738:3 › C. Add product: With Variations › PR-C07 36 rows (6×6) and 3 attributes stay fast with unique SKUs (52.2s)
+  ok 32 [D1] › tests\01_products.spec.ts:756:3 › C. Add product: With Variations › PR-C08 edit P2: change one variant price (6.1s)
+  ok 33 [D1] › tests\01_products.spec.ts:774:3 › C. Add product: With Variations › PR-C09 Single ↔ With Variations keeps name and category, no hidden variants (6.6s)
+  ok 34 [D1] › tests\01_products.spec.ts:789:3 › C. Add product: With Variations › PR-C10 variant priced below cost shows a warning (6.4s)
+  x  35 [D1] › tests\01_products.spec.ts:806:3 › D. Edit product and product page › PR-D01 Edit pre-fills every field and selects the category (list, docket, ?edit=) (7.2s)
+  ok 36 [D1] › tests\01_products.spec.ts:830:3 › D. Edit product and product page › PR-D02 change name and price: list and Barcodes show new values (13.6s)
+  ok 37 [D1] › tests\01_products.spec.ts:853:3 › D. Edit product and product page › PR-D03 edit validation matches add (blank name refused) (17.8s)
+  ok 38 [D1] › tests\01_products.spec.ts:869:3 › D. Edit product and product page › PR-D04 cost change 300 → 350 is stored (6.6s)
+  x  39 [D1] › tests\01_products.spec.ts:883:3 › D. Edit product and product page › PR-D05 two tabs edit the same product: no lost update (10.0s)
+  -  40 [D1] › tests\01_products.spec.ts:909:8 › D. Edit product and product page › PR-D06 price change while a POS / Social cart holds the item
+  -  41 [D1] › tests\01_products.spec.ts:912:8 › D. Edit product and product page › PR-D07 deactivate a product with reserved stock
+  ok 42 [D1] › tests\01_products.spec.ts:916:3 › D. Edit product and product page › PR-D08 product docket figures equal the API (5.6s)
+  -  43 [D1] › tests\01_products.spec.ts:929:8 › D. Edit product and product page › PR-D09 change category of a product with sales; Reports > Categories
+  x  44 [D1] › tests\01_products.spec.ts:933:3 › D. Edit product and product page › PR-D10 delete: archive is offered instead of delete (5.9s)
+  ok 45 [D1] › tests\01_products.spec.ts:946:3 › D. Edit product and product page › PR-D11 Activity Log has one line for create, price, cost and deactivate (6.7s)
+  ok 46 [D1] › tests\01_products.spec.ts:964:3 › E. Categories › PR-E01 add SW CAT A and child A1; search finds both (6.7s)
+  ok 47 [D1] › tests\01_products.spec.ts:984:3 › E. Categories › PR-E02 duplicate category name gives a clear message (8.3s)
+  ok 48 [D1] › tests\01_products.spec.ts:1002:3 › E. Categories › PR-E03 empty / spaces / 200 chars / <b> / Bangla (30.1s)
+  ok 49 [D1] › tests\01_products.spec.ts:1031:3 › E. Categories › PR-E04 a category cannot be its own parent or loop (2.2s)
+  ok 50 [D1] › tests\01_products.spec.ts:1047:3 › E. Categories › PR-E05 rename a category with products: product list follows (10.8s)
+  ok 51 [D1] › tests\01_products.spec.ts:1065:3 › E. Categories › PR-E06 delete: with products and parent with children are protected (4.1s)
+  -  52 [D1] › tests\01_products.spec.ts:1081:8 › E. Categories › PR-E07 inactive category: are its products sellable?
+  -  53 [D1] › tests\01_products.spec.ts:1084:8 › E. Categories › PR-E08 rename "caategory 4" to "category 4"
+  ok 54 [D1] › tests\01_products.spec.ts:1088:3 › E. Categories › PR-E09 Barcodes "Categories" tile vs category list (5.4s)
+  ok 55 [D1] › tests\01_products.spec.ts:1104:3 › F. Barcodes and labels › PR-F01 Assigned ≤ Total SKUs; List / Matrix switch (4.5s)
+  x  56 [D1] › tests\01_products.spec.ts:1116:3 › F. Barcodes and labels › PR-F02 barcode edit: leading zeros kept, invalid refused (21.9s)
+  ok 57 [D1] › tests\01_products.spec.ts:1138:3 › F. Barcodes and labels › PR-F03 duplicate barcode / another product's SKU refused (10.6s)
+  ok 58 [D1] › tests\01_products.spec.ts:1158:3 › F. Barcodes and labels › PR-F04 Auto Generate gives a unique, valid code (6.3s)
+  ok 59 [D1] › tests\01_products.spec.ts:1180:3 › F. Barcodes and labels › PR-F05 label preview matches stored data; SKU can be included (4.6s)
+  ok 60 [D1] › tests\01_products.spec.ts:1199:3 › F. Barcodes and labels › PR-F06 copies and sticker size presets exist (4.0s)
+  ok 61 [D1] › tests\01_products.spec.ts:1211:3 › F. Barcodes and labels › PR-F07 search and Missing / Assigned chips (7.8s)
+  x  62 [D1] › tests\01_products.spec.ts:1226:3 › F. Barcodes and labels › PR-F08 new barcode is searchable on Products (615ms)
+  -  63 [D1] › tests\01_products.spec.ts:1243:8 › G. Product ↔ other modules › PR-G01 receive 10 → sell 2 → return 1 → stock and COGS everywhere
+  -  64 [D1] › tests\01_products.spec.ts:1246:8 › G. Product ↔ other modules › PR-G02 P1 in a promotion: POS price shown and charged
+  -  65 [D1] › tests\01_products.spec.ts:1249:8 › G. Product ↔ other modules › PR-G03 P2 L/White sold via Social and shipped
+  ok 66 [D1] › tests\01_products.spec.ts:1253:3 › G. Product ↔ other modules › PR-G04 Plan & Usage products.active: archive −1, reactivate +1 (21.3s)
+  -  67 [D1] › tests\01_products.spec.ts:1274:8 › G. Product ↔ other modules › PR-G05 plan limit message before the form is filled
+  -  68 [D1] › tests\01_products.spec.ts:1281:3 › H. Permissions and security › PR-H01 staff role on Products
+  ok 69 [D1] › tests\01_products.spec.ts:1289:3 › H. Permissions and security › PR-H02 product API responses leak no secrets (2.8s)
+  ok 70 [D1] › tests\01_products.spec.ts:1300:3 › H. Permissions and security › PR-H03 unknown product ids show a friendly not-found page @primary (6.0s)
+  -  71 [D1] › tests\01_products.spec.ts:1313:3 › M. Mobile › PR-M01 products list on a phone: M-common + row actions reachable @mobile
+  -  72 [D1] › tests\01_products.spec.ts:1329:3 › M. Mobile › PR-M02 Add Product drawer fits; Create reachable; numeric keypad @mobile
+  -  73 [D1] › tests\01_products.spec.ts:1351:3 › M. Mobile › PR-M03 variant grid on a phone @mobile
+  -  74 [D1] › tests\01_products.spec.ts:1367:8 › M. Mobile › PR-M04 image upload from camera / gallery @mobile
+  -  75 [D1] › tests\01_products.spec.ts:1371:3 › M. Mobile › PR-M05 Edit Product on a phone selects the category @mobile
+  -  76 [D1] › tests\01_products.spec.ts:1381:3 › M. Mobile › PR-M06 Categories dialogs fit; Back closes them @mobile
+  -  77 [D1] › tests\01_products.spec.ts:1397:3 › M. Mobile › PR-M07 Barcodes on a phone: Matrix width, numeric keypad, Print reachable @mobile
+  -  78 [D1] › tests\01_products.spec.ts:1415:3 › M. Mobile › PR-M08 search runs from the keyboard "Go" key @mobile
+  -  79 [D1] › tests\01_products.spec.ts:1424:3 › M. Mobile › PR-M09 rotation keeps search state @mobile
+  -  80 [D1] › tests\01_products.spec.ts:1432:3 › M. Mobile › PR-M10 Export CSV downloads a .csv on Android Chrome @mobile
+  clean-up 01_products: 14 item(s) → latest/bugs/section_01_products.cleanup.txt
+
+
+  1) [D1] › tests\01_products.spec.ts:76:3 › A. Products list › PR-A01 counts agree across list, Plan & Usage and Barcodes @primary 
+
+    Error: subtitle = server total
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: undefined
+    Received: 36
+
+      88 |     const facts = { subtitle, footer, apiTotalInclInactive: apiTotal, apiActiveOnly: activeCount, planUsageActive: usageActive, barcodesTotalSkus: tiles.total, listedRows: all.length };
+      89 |     test.info().annotations.push({ type: 'facts', description: JSON.stringify(facts) });
+    > 90 |     expect.soft(subtitle, 'subtitle = server total').toBe(apiTotal);
+         |                                                      ^
+      91 |     expect.soft(footer, 'footer = subtitle').toBe(subtitle);
+      92 |     if (usageActive !== activeCount) {
+      93 |       reportBug({
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:90:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-A-Products-lis-7c63c--Usage-and-Barcodes-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-A-Products-lis-7c63c--Usage-and-Barcodes-primary-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-A-Products-lis-7c63c--Usage-and-Barcodes-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-A-Products-lis-7c63c--Usage-and-Barcodes-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [D1] › tests\01_products.spec.ts:105:3 › A. Products list › PR-A02 chips show only matching products 
+
+    Error: Low stock chip rows all show "Low"
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "SW SMK M Var No SKU · 2 variations SW SMK CatA ৳300 WS: ৳260 8 Active",
+    +   "SW SMK Var Tee No SKU · 4 variations SW SMK CatA ৳350 17 Active",
+    +   "QA Variant Tee No SKU · 4 variations QA Parent Cat ৳350 – ৳420 WS: ৳300 8 Active",
+    + ]
+
+      112 |     await pp.chip('Low stock');
+      113 |     const low = await pp.rowTexts();
+    > 114 |     expect.soft(low.filter((t) => !/Low/.test(t)), 'Low stock chip rows all show "Low"').toEqual([]);
+          |                                                                                          ^
+      115 |     await pp.chip('Out of stock');
+      116 |     const out = await pp.rowTexts();
+      117 |     expect.soft(out.filter((t) => !/\bOut\b/.test(t)), 'Out of stock chip rows all show "Out"').toEqual([]);
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:114:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-A-Products-lis-0f757-show-only-matching-products-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-A-Products-lis-0f757-show-only-matching-products-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-A-Products-lis-0f757-show-only-matching-products-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-A-Products-lis-0f757-show-only-matching-products-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [D1] › tests\01_products.spec.ts:204:3 › A. Products list › PR-A06 density and column choice survive reload 
+
+    Error: column choice stored
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      224 |         expected: 'Column stays hidden', actual: 'Column is shown again',
+      225 |       });
+    > 226 |     expect.soft(kept, 'column choice stored').toBe(true);
+          |                                               ^
+      227 |   });
+      228 |
+      229 |   test('PR-A07 bulk actions apply only to selected SW rows', async ({ page, api, health }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:226:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-A-Products-lis-d0d76-olumn-choice-survive-reload-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-A-Products-lis-d0d76-olumn-choice-survive-reload-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-A-Products-lis-d0d76-olumn-choice-survive-reload-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-A-Products-lis-d0d76-olumn-choice-survive-reload-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [D1] › tests\01_products.spec.ts:260:3 › A. Products list › PR-A08 Export CSV: rows, filters, BOM, Bangla, leading zeros, formula escaping @primary 
+
+    Error: CSV rows = products listed
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 37
+    Received: 30
+
+      265 |     const a = auditCsv(file);
+      266 |     test.info().annotations.push({ type: 'facts', description: `export ${a.rows.length} rows, header: ${a.header.join(' | ')}` });
+    > 267 |     expect.soft(a.rows.length, 'CSV rows = products listed').toBe(total);
+          |                                                              ^
+      268 |     expect.soft(a.hasBom, 'UTF-8 BOM so Excel shows Bangla').toBe(true);
+      269 |     expect.soft(a.mojibake, 'no mojibake').toBe(false);
+      270 |     expect.soft(a.unescapedFormulaCells, 'cells starting with = + - @ are escaped').toEqual([]);
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:267:62
+
+    Error: UTF-8 BOM so Excel shows Bangla
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      266 |     test.info().annotations.push({ type: 'facts', description: `export ${a.rows.length} rows, header: ${a.header.join(' | ')}` });
+      267 |     expect.soft(a.rows.length, 'CSV rows = products listed').toBe(total);
+    > 268 |     expect.soft(a.hasBom, 'UTF-8 BOM so Excel shows Bangla').toBe(true);
+          |                                                              ^
+      269 |     expect.soft(a.mojibake, 'no mojibake').toBe(false);
+      270 |     expect.soft(a.unescapedFormulaCells, 'cells starting with = + - @ are escaped').toEqual([]);
+      271 |     const all = await findProducts(api, '');
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:268:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-A-Products-lis-9e362-os-formula-escaping-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-A-Products-lis-9e362-os-formula-escaping-primary-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-A-Products-lis-9e362-os-formula-escaping-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-A-Products-lis-9e362-os-formula-escaping-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [D1] › tests\01_products.spec.ts:376:3 › B. Add product: Single › PR-B02 create P1 SW PROD Simple and find it everywhere @primary 
+
+    Error: brand shown in list
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "SW Brand"
+    Received string:    "·
+    SW PROD Simple T2
+    No SKU
+    	category 1·
+    ৳499
+    WS: ৳450
+    	Out	Active	"
+
+      399 |         apiProof: { id, brand: prod?.brand },
+      400 |       });
+    > 401 |     expect.soft(rowText, 'brand shown in list').toContain('SW Brand');
+          |                                                 ^
+      402 |
+      403 |     const bp = new BarcodesPage(page);
+      404 |     await bp.goto();
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:401:49
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-B-Add-product--513c6--find-it-everywhere-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-B-Add-product--513c6--find-it-everywhere-primary-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-B-Add-product--513c6--find-it-everywhere-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-B-Add-product--513c6--find-it-everywhere-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [D1] › tests\01_products.spec.ts:444:3 › B. Add product: Single › PR-B04 retail price validation 
+
+    Error: huge value refused cleanly
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /HTTP 5/
+    Received string:      "HTTP 500"
+
+      469 |     test.info().annotations.push({ type: 'facts', description: JSON.stringify(results) });
+      470 |     expect.soft(results['-1'], 'negative refused').not.toMatch(/HTTP 2/);
+    > 471 |     expect.soft(results['100000000000000000'], 'huge value refused cleanly').not.toMatch(/HTTP 5/);
+          |                                                                                  ^
+      472 |   });
+      473 |
+      474 |   test('PR-B05 wholesale > retail and cost > retail are warned', async ({ page, api }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:471:82
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-B-Add-product--08d45-B04-retail-price-validation-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-B-Add-product--08d45-B04-retail-price-validation-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-B-Add-product--08d45-B04-retail-price-validation-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-B-Add-product--08d45-B04-retail-price-validation-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [D1] › tests\01_products.spec.ts:569:3 › B. Add product: Single › PR-B10 image uploads: valid, fake, SVG with script, PDF 
+
+    Error: sw-fake.jpg: refusal message shown
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      585 |       const msg = (await visibleErrors(page)).join(' | ');
+      586 |       if (after > before) reportBug({ key: `B10-${f.name}`, severity: f === FILES.svgScript ? 'High' : 'Medium', title: `Invalid image "${f.name}" accepted in product images`, steps: ['Add Product', `Choose Images → ${f.name}`], expected: 'Refused with a message', actual: `Image count ${before} → ${after}` });
+    > 587 |       else expect.soft(msg.length, `${f.name}: refusal message shown`).toBeGreaterThan(0);
+          |                                                                        ^
+      588 |     }
+      589 |     expect.soft(await page.evaluate(() => (window as any).__SW_SVG_XSS), 'SVG script never ran').toBeUndefined();
+      590 |     await pp.closeDrawer();
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:587:72
+
+    Error: sw-doc.pdf: refusal message shown
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      585 |       const msg = (await visibleErrors(page)).join(' | ');
+      586 |       if (after > before) reportBug({ key: `B10-${f.name}`, severity: f === FILES.svgScript ? 'High' : 'Medium', title: `Invalid image "${f.name}" accepted in product images`, steps: ['Add Product', `Choose Images → ${f.name}`], expected: 'Refused with a message', actual: `Image count ${before} → ${after}` });
+    > 587 |       else expect.soft(msg.length, `${f.name}: refusal message shown`).toBeGreaterThan(0);
+          |                                                                        ^
+      588 |     }
+      589 |     expect.soft(await page.evaluate(() => (window as any).__SW_SVG_XSS), 'SVG script never ran').toBeUndefined();
+      590 |     await pp.closeDrawer();
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:587:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-B-Add-product--4631f-id-fake-SVG-with-script-PDF-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-B-Add-product--4631f-id-fake-SVG-with-script-PDF-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-B-Add-product--4631f-id-fake-SVG-with-script-PDF-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-B-Add-product--4631f-id-fake-SVG-with-script-PDF-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [D1] › tests\01_products.spec.ts:597:3 › B. Add product: Single › PR-B12 inactive product (P3) not counted as active 
+
+    TimeoutError: locator.isChecked: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('complementary').filter({ has: getByRole('button', { name: 'Close product editor' }) }).getByRole('checkbox', { name: 'Active in Catalog' })
+
+
+       at ..\pages\ProductsPage.ts:136
+
+      134 |       // Styled switch: the native box is visually hidden, so click its label.
+      135 |       await this.field.active().setChecked(false, { force: true }).catch(() => this.drawer.getByText('Active in Catalog').first().click());
+    > 136 |       if (await this.field.active().isChecked()) await this.drawer.getByText('Active in Catalog').first().click();
+          |                                     ^
+      137 |     }
+      138 |   }
+      139 |
+        at ProductsPage.fillSingle (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\ProductsPage.ts:136:37)
+        at createSingle (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:66:3)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:600:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-B-Add-product--ce7be-ct-P3-not-counted-as-active-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-B-Add-product--ce7be-ct-P3-not-counted-as-active-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-B-Add-product--ce7be-ct-P3-not-counted-as-active-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-B-Add-product--ce7be-ct-P3-not-counted-as-active-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [D1] › tests\01_products.spec.ts:612:3 › B. Add product: Single › PR-B13 brand: long text and Bangla saved and shown 
+
+    Error: brand shown
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "SW ব্র্যান্ড"
+    Received string:    "·
+    SW PROD Brand T2
+    No SKU
+    	category 1·
+    ৳130
+    WS: ৳130
+    	Out	Active	"
+
+      626 |         apiProof: { id, brand: stored },
+      627 |       });
+    > 628 |     expect.soft(rowText, 'brand shown').toContain('SW ব্র্যান্ড');
+          |                                         ^
+      629 |   });
+      630 | });
+      631 |
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:628:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-B-Add-product--4b1a1--and-Bangla-saved-and-shown-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-B-Add-product--4b1a1--and-Bangla-saved-and-shown-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-B-Add-product--4b1a1--and-Bangla-saved-and-shown-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-B-Add-product--4b1a1--and-Bangla-saved-and-shown-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [D1] › tests\01_products.spec.ts:647:3 › C. Add product: With Variations › PR-C02 duplicate and blank values are merged 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 2
+
+      653 |     const n = await pp.variantRows().count();
+      654 |     if (n > 1) reportBug({ key: 'C02-dupes', severity: 'Medium', title: 'Variation builder keeps duplicate size values (S, s, " S ")', steps: ['Add Product → With Variations', 'Size values "S, s,  S , ,", Color "Black"', 'Generate combinations'], expected: '1 row (values merged, blank ignored)', actual: `${n} rows` });
+    > 655 |     expect.soft(n).toBe(1);
+          |                    ^
+      656 |     await pp.closeDrawer();
+      657 |   });
+      658 |
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:655:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-C-Add-product--b1a8b-and-blank-values-are-merged-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-C-Add-product--b1a8b-and-blank-values-are-merged-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-C-Add-product--b1a8b-and-blank-values-are-merged-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-C-Add-product--b1a8b-and-blank-values-are-merged-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [D1] › tests\01_products.spec.ts:738:3 › C. Add product: With Variations › PR-C07 36 rows (6×6) and 3 attributes stay fast with unique SKUs 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('complementary').filter({ has: getByRole('button', { name: 'Close product editor' }) }).locator('table tbody tr')
+    Expected: 8
+    Received: 44
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "soft toHaveCount" getByRole('complementary').filter({ has: getByRole('button', { name: 'Close product editor' }) }).locator('table tbody tr') with timeout 10000ms
+      - waiting for getByRole('complementary').filter({ has: getByRole('button', { name: 'Close product editor' }) }).locator('table tbody tr')
+        22 × locator resolved to 44 elements
+           - unexpected value "44"
+
+
+      750 |     expect.soft(ms, 'generated in < 5 s').toBeLessThan(5_000);
+      751 |     await pp.generate('S, M', 'Black, White', 'Cotton, Silk');
+    > 752 |     await expect.soft(pp.variantRows()).toHaveCount(8);
+          |                                         ^
+      753 |     await pp.closeDrawer();
+      754 |   });
+      755 |
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:752:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-C-Add-product--2ce8b--stay-fast-with-unique-SKUs-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-C-Add-product--2ce8b--stay-fast-with-unique-SKUs-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-C-Add-product--2ce8b--stay-fast-with-unique-SKUs-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-C-Add-product--2ce8b--stay-fast-with-unique-SKUs-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [D1] › tests\01_products.spec.ts:806:3 › D. Edit product and product page › PR-D01 Edit pre-fills every field and selects the category (list, docket, ?edit=) 
+
+    Error: locator.click: Error: strict mode violation: locator('[role="dialog"], [role="complementary"], aside').filter({ hasText: 'Product Docket' }).last().getByRole('button', { name: 'Edit product' }) resolved to 2 elements:
+        1) <button type="button" class="cl-btn cl-btn-primary cl-btn-sm">…</button> aka getByRole('button', { name: 'Edit product' }).first()
+        2) <button type="button" class="cl-btn cl-btn-primary cl-btn-sm">…</button> aka getByRole('button', { name: 'Edit product' }).nth(1)
+
+    Call log:
+      - waiting for locator('[role="dialog"], [role="complementary"], aside').filter({ hasText: 'Product Docket' }).last().getByRole('button', { name: 'Edit product' })
+
+
+      817 |
+      818 |     await pp.rowAction(target!.name, 'View details');
+    > 819 |     await pp.docket.getByRole('button', { name: 'Edit product' }).click();
+          |                                                                   ^
+      820 |     expect.soft(await pp.field.category().locator('option:checked').innerText(), 'docket → category selected').toBe(BASELINE.category1);
+      821 |     await pp.closeDrawer();
+      822 |
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:819:67
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-D-Edit-product-06ca1--category-list-docket-edit--D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-D-Edit-product-06ca1--category-list-docket-edit--D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-D-Edit-product-06ca1--category-list-docket-edit--D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-D-Edit-product-06ca1--category-list-docket-edit--D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [D1] › tests\01_products.spec.ts:883:3 › D. Edit product and product page › PR-D05 two tabs edit the same product: no lost update 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      903 |         key: 'D05-lost-update', severity: 'High', title: 'Lost update: a stale tab silently overwrites the price saved in another tab',
+      904 |         steps: ['Open Edit Product for the same SW product in tabs A and B', 'A: retail 560 → Save', 'B (stale): change name → Save'],
+    > 905 |         expected: 'Conflict warning in B, or price 560 kept', actual: `Price now ৳${after?.retail_price}; no conflict message`, apiProof: { a: wa?.status, b: wb?.status, after: { name: after?.name, retail_price: after?.retail_price } },
+          |                       ^
+      906 |       });
+      907 |     expect.soft(lost).toBe(false);
+      908 |     if (after?.name && after.name !== target!.name) rename(SECTION, 'product', target!.name, after.name);
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:905:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-D-Edit-product-80589-same-product-no-lost-update-D1\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-D-Edit-product-80589-same-product-no-lost-update-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-D-Edit-product-80589-same-product-no-lost-update-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-D-Edit-product-80589-same-product-no-lost-update-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-D-Edit-product-80589-same-product-no-lost-update-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [D1] › tests\01_products.spec.ts:933:3 › D. Edit product and product page › PR-D10 delete: archive is offered instead of delete 
+
+    Error: no hard delete in the product menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      940 |     await pp.doSearch(target!.name);
+      941 |     await pp.row(target!.name).getByRole('button', { name: 'Product actions' }).click();
+    > 942 |     const items = await pp.row(target!.name).locator('button, a').allInnerTexts();
+          |                                                                                   ^
+      943 |     test.info().annotations.push({ type: 'facts', description: `row actions: ${items.map((s) => s.trim()).filter(Boolean).join(', ')}` });
+      944 |     expect.soft(items.some((s) => /delete/i.test(s)), 'no hard delete in the product menu').toBe(false);
+      945 |     await page.keyboard.press('Escape');
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:942:93
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-D-Edit-product-4d413-s-offered-instead-of-delete-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-D-Edit-product-4d413-s-offered-instead-of-delete-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-D-Edit-product-4d413-s-offered-instead-of-delete-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-D-Edit-product-4d413-s-offered-instead-of-delete-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [D1] › tests\01_products.spec.ts:1116:3 › F. Barcodes and labels › PR-F02 barcode edit: leading zeros kept, invalid refused 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').getByRole('button', { name: /Cancel|Close dialog/ }).first()
+        - locator resolved to <button type="button" class="cl-modal-close" aria-label="Close dialog">…</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+      - element was detached from the DOM, retrying
+
+
+       at ..\pages\CatalogPages.ts:125
+
+      123 |
+      124 |   async closeDialog() {
+    > 125 |     if (await this.dialog.isVisible().catch(() => false)) await this.dialog.getByRole('button', { name: /Cancel|Close dialog/ }).first().click();
+          |                                                                                                                                          ^
+      126 |   }
+      127 | }
+      128 |
+        at BarcodesPage.closeDialog (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\CatalogPages.ts:125:138)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:1133:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-F-Barcodes-and-851de--zeros-kept-invalid-refused-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-F-Barcodes-and-851de--zeros-kept-invalid-refused-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-F-Barcodes-and-851de--zeros-kept-invalid-refused-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-F-Barcodes-and-851de--zeros-kept-invalid-refused-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [D1] › tests\01_products.spec.ts:1226:3 › F. Barcodes and labels › PR-F08 new barcode is searchable on Products 
+
+    Error: page.evaluate: SecurityError: Failed to read the 'localStorage' property from 'Window': Access is denied for this document.
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at ApiAudit.get (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\helpers\api-audit.ts:72:22)
+        at productById (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:54:21)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\01_products.spec.ts:1229:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\01_products-F-Barcodes-and-c1d0a-e-is-searchable-on-Products-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\01_products-F-Barcodes-and-c1d0a-e-is-searchable-on-Products-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\01_products-F-Barcodes-and-c1d0a-e-is-searchable-on-Products-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\01_products-F-Barcodes-and-c1d0a-e-is-searchable-on-Products-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16 failed
+    [D1] › tests\01_products.spec.ts:76:3 › A. Products list › PR-A01 counts agree across list, Plan & Usage and Barcodes @primary 
+    [D1] › tests\01_products.spec.ts:105:3 › A. Products list › PR-A02 chips show only matching products 
+    [D1] › tests\01_products.spec.ts:204:3 › A. Products list › PR-A06 density and column choice survive reload 
+    [D1] › tests\01_products.spec.ts:260:3 › A. Products list › PR-A08 Export CSV: rows, filters, BOM, Bangla, leading zeros, formula escaping @primary 
+    [D1] › tests\01_products.spec.ts:376:3 › B. Add product: Single › PR-B02 create P1 SW PROD Simple and find it everywhere @primary 
+    [D1] › tests\01_products.spec.ts:444:3 › B. Add product: Single › PR-B04 retail price validation 
+    [D1] › tests\01_products.spec.ts:569:3 › B. Add product: Single › PR-B10 image uploads: valid, fake, SVG with script, PDF 
+    [D1] › tests\01_products.spec.ts:597:3 › B. Add product: Single › PR-B12 inactive product (P3) not counted as active 
+    [D1] › tests\01_products.spec.ts:612:3 › B. Add product: Single › PR-B13 brand: long text and Bangla saved and shown 
+    [D1] › tests\01_products.spec.ts:647:3 › C. Add product: With Variations › PR-C02 duplicate and blank values are merged 
+    [D1] › tests\01_products.spec.ts:738:3 › C. Add product: With Variations › PR-C07 36 rows (6×6) and 3 attributes stay fast with unique SKUs 
+    [D1] › tests\01_products.spec.ts:806:3 › D. Edit product and product page › PR-D01 Edit pre-fills every field and selects the category (list, docket, ?edit=) 
+    [D1] › tests\01_products.spec.ts:883:3 › D. Edit product and product page › PR-D05 two tabs edit the same product: no lost update 
+    [D1] › tests\01_products.spec.ts:933:3 › D. Edit product and product page › PR-D10 delete: archive is offered instead of delete 
+    [D1] › tests\01_products.spec.ts:1116:3 › F. Barcodes and labels › PR-F02 barcode edit: leading zeros kept, invalid refused 
+    [D1] › tests\01_products.spec.ts:1226:3 › F. Barcodes and labels › PR-F08 new barcode is searchable on Products 
+  22 skipped
+  42 passed (13.9m)
+  markdown bug report → latest\bugs\section_01_products.md

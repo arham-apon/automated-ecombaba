@@ -1,0 +1,120 @@
+[
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 197,
+    "name": "SW PROD Bulk T2",
+    "project": "D1",
+    "at": "2026-11-30T05:36:15.333Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 198,
+    "name": "SW PROD Simple T2 v2 B",
+    "project": "D1",
+    "meta": {
+      "role": "P1-D1"
+    },
+    "at": "2026-11-30T05:37:04.833Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 199,
+    "name": "SW PROD Price 0 T2",
+    "project": "D1",
+    "at": "2026-11-30T05:38:39.286Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 200,
+    "name": "SW PROD Price 1e3 T2",
+    "project": "D1",
+    "at": "2026-11-30T05:38:56.906Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 201,
+    "name": "SW PROD টি-শার্ট \"Pro\" & <b>x</b> 👕 T2",
+    "project": "D1",
+    "at": "2026-11-30T05:39:36.749Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 202,
+    "name": "SW PROD LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL T2",
+    "project": "D1",
+    "at": "2026-11-30T05:39:44.724Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 203,
+    "name": "SW PROD DoubleClick T2",
+    "project": "D1",
+    "at": "2026-11-30T05:39:57.791Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 204,
+    "name": "SW PROD Brand T2",
+    "project": "D1",
+    "at": "2026-11-30T05:41:03.604Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 205,
+    "name": "SW PROD Variant T2",
+    "project": "D1",
+    "meta": {
+      "role": "P2"
+    },
+    "at": "2026-11-30T05:42:30.792Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "category",
+    "id": 40,
+    "name": "SW CAT A T2",
+    "project": "D1",
+    "at": "2026-11-30T05:45:05.835Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "category",
+    "id": 41,
+    "name": "SW CAT A1 T2 R",
+    "project": "D1",
+    "at": "2026-11-30T05:45:07.955Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "category",
+    "id": 42,
+    "name": "SW CAT <b>x</b> বাংলা T2",
+    "project": "D1",
+    "at": "2026-11-30T05:45:45.658Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 206,
+    "name": "SW PROD InCat T2",
+    "project": "D1",
+    "at": "2026-11-30T05:45:56.124Z"
+  },
+  {
+    "section": "01_products",
+    "kind": "product",
+    "id": 207,
+    "name": "SW PROD Usage T2",
+    "project": "D1",
+    "at": "2026-11-30T05:47:21.040Z"
+  }
+]

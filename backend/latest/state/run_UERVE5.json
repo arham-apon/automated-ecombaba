@@ -1,0 +1,21 @@
+[
+  {
+    "section": "02_inventory",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-11-30T15:14:26.027Z"
+  },
+  {
+    "section": "02_inventory",
+    "kind": "product",
+    "id": 238,
+    "name": "SW INV Tee UERVE5",
+    "project": "D1",
+    "meta": {
+      "role": "INV-TEE",
+      "sku": "SWINV-UERVE5"
+    },
+    "at": "2026-11-30T15:16:34.405Z"
+  }
+]

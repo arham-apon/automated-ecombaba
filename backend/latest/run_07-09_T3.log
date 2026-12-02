@@ -1,0 +1,605 @@
+  RUN_ID T3: SW records are named "SW … T3"
+  ! auth/staff.json missing: permission tests will be skipped (npm run auth:staff).
+
+Running 112 tests using 1 worker
+
+  ok   1 [D1] › tests\07_reports.spec.ts:21:3 › A. Foundations › RP2-A01 "Net Sales" means the same in Reports, Finance and Dashboard (9.2s)
+  -    2 [D1] › tests\07_reports.spec.ts:34:8 › A. Foundations › RP2-A02 date basis: future-dated orders counted on the same day everywhere
+  -    3 [D1] › tests\07_reports.spec.ts:37:8 › A. Foundations › RP2-A03 23:50 vs 00:10 Asia/Dhaka split
+  ok   4 [D1] › tests\07_reports.spec.ts:44:3 › B. Report pages › RP2-B01/B17/B18 every report loads: no 5xx, NaN, Infinity or raw field names @primary (45.6s)
+  x    5 [D1] › tests\07_reports.spec.ts:67:3 › B. Report pages › RP2-B02/B05/B06 Sales: KPI = Σ daily ledger; discounts and units filled (4.4s)
+  ok   6 [D1] › tests\07_reports.spec.ts:86:3 › B. Report pages › RP2-B03 gross profit ≤ net sales per day (3.9s)
+  ok   7 [D1] › tests\07_reports.spec.ts:94:3 › B. Report pages › RP2-B08 Orders report: paid + due = total; Σ paid = KPI (3.7s)
+  ok   8 [D1] › tests\07_reports.spec.ts:106:3 › B. Report pages › RP2-B11 Inventory report vs Inventory / Flow counts (3.6s)
+  ok   9 [D1] › tests\07_reports.spec.ts:114:3 › B. Report pages › RP2-B16 Business Health / Weekly Review / Forecast sentences have numbers that exist (13.7s)
+  -   10 [D1] › tests\07_reports.spec.ts:131:10 › B. Report pages › RP2-B04 unshipped Social orders: COGS with the sale (L1-04)
+  -   11 [D1] › tests\07_reports.spec.ts:131:10 › B. Report pages › RP2-B07 payment-method split = payments (L1-07)
+  -   12 [D1] › tests\07_reports.spec.ts:131:10 › B. Report pages › RP2-B09 Returns refund = Returns Ledger = Finance (L1-08)
+  -   13 [D1] › tests\07_reports.spec.ts:131:10 › B. Report pages › RP2-B10 Products report per product / variant
+  -   14 [D1] › tests\07_reports.spec.ts:131:10 › B. Report pages › RP2-B12 Customers report dues = Customers page
+  -   15 [D1] › tests\07_reports.spec.ts:131:10 › B. Report pages › RP2-B13 Geography districts incl. Other / POS
+  -   16 [D1] › tests\07_reports.spec.ts:131:10 › B. Report pages › RP2-B14 Fulfilment stage times from real timestamps
+  -   17 [D1] › tests\07_reports.spec.ts:131:10 › B. Report pages › RP2-B15 Promotions report excludes manual discounts
+  -   18 [D1] › tests\07_reports.spec.ts:131:10 › B. Report pages › RP2-B19 legacy tables = new reports
+  -   19 [D1] › tests\07_reports.spec.ts:131:10 › B. Report pages › RP2-B20 drill-down opens Orders with the same filter
+  ok  20 [D1] › tests\07_reports.spec.ts:139:3 › C. Filters, URL, performance › RP2-C02 custom range: From > To, far future, 2000–2099 give no 5xx (13.2s)
+  ok  21 [D1] › tests\07_reports.spec.ts:150:3 › C. Filters, URL, performance › RP2-C03 filters live in the URL; Back / Forward; new tab keeps them (13.7s)
+  ok  22 [D1] › tests\07_reports.spec.ts:166:3 › C. Filters, URL, performance › RP2-C04 stored filters vs URL: URL wins; clearing storage resets (11.4s)
+  ok  23 [D1] › tests\07_reports.spec.ts:178:3 › C. Filters, URL, performance › RP2-C05 no polling loop: request count stays flat while idle (23.8s)
+  ok  24 [D1] › tests\07_reports.spec.ts:188:3 › C. Filters, URL, performance › RP2-C06 failed request → error with Retry; no stale numbers (6.4s)
+  -   25 [D1] › tests\07_reports.spec.ts:201:8 › C. Filters, URL, performance › RP2-C01 branch / channel filters combine; All = sum
+  ok  26 [D1] › tests\07_reports.spec.ts:208:3 › D. Export › RP2-D01 Export menu vs capabilities (4.4s)
+  ok  27 [D1] › tests\07_reports.spec.ts:222:3 › D. Export › RP2-D02/D03 Export sales: rows = screen, Bangla, formula escaping @primary (4.3s)
+  -   28 [D1] › tests\07_reports.spec.ts:243:8 › D. Export › RP2-D04 empty period export
+  ok  29 [D1] › tests\07_reports.spec.ts:250:3 › E. Report Studio › RP2-E01 8 templates listed; "Use template" opens the right one (3.5s)
+  x   30 [D1] › tests\07_reports.spec.ts:259:3 › E. Report Studio › RP2-E04 schedule form: shows recipients / channel; NOT saved (no sends) (18.9s)
+  -   31 [D1] › tests\07_reports.spec.ts:277:10 › E. Report Studio › RP2-E02 custom builder measures × groupings
+  -   32 [D1] › tests\07_reports.spec.ts:277:10 › E. Report Studio › RP2-E03 saved reports rename / re-run / delete
+  -   33 [D1] › tests\07_reports.spec.ts:277:10 › E. Report Studio › RP2-E05 runs list
+  -   34 [D1] › tests\07_reports.spec.ts:277:10 › E. Report Studio › RP2-E06 Studio on an empty period
+  x   35 [D1] › tests\07_reports.spec.ts:285:3 › F. Master Reports and Voice › RP2-F01 /admin/master-reports loads without 404 / 503 / login prompt (6.6s)
+  -   36 [D1] › tests\07_reports.spec.ts:295:8 › F. Master Reports and Voice › RP2-F02 voice: microphone permission, "sales today" = Dashboard
+  -   37 [D1] › tests\07_reports.spec.ts:302:3 › G. Permissions and security › RP2-G01 staff: which reports; profitability hidden?
+  ok  38 [D1] › tests\07_reports.spec.ts:307:3 › G. Permissions and security › RP2-G02 report APIs leak no secrets (10.5s)
+  -   39 [D1] › tests\07_reports.spec.ts:316:3 › M. Mobile › RP2-M01 hub on a phone @mobile
+  -   40 [D1] › tests\07_reports.spec.ts:322:3 › M. Mobile › RP2-M02 KPI cards and charts fit on a phone @mobile
+  -   41 [D1] › tests\07_reports.spec.ts:332:3 › M. Mobile › RP2-M03 Daily Sales Ledger: sticky date or cards; row tap works @mobile
+  -   42 [D1] › tests\07_reports.spec.ts:345:3 › M. Mobile › RP2-M04 filter sheet on a phone; Back closes it @mobile
+  -   43 [D1] › tests\07_reports.spec.ts:355:8 › M. Mobile › RP2-M05 export from a phone @mobile
+  -   44 [D1] › tests\07_reports.spec.ts:358:3 › M. Mobile › RP2-M06 Report Studio template cards readable @mobile
+  -   45 [D1] › tests\07_reports.spec.ts:365:3 › M. Mobile › RP2-M07 landscape re-flow @mobile
+  -   46 [D1] › tests\07_reports.spec.ts:375:3 › M. Mobile › RP2-M08 large numbers in cards on 320 px @mobile
+  ok  47 [D1] › tests\08_activity_log.spec.ts:45:3 › A. Completeness › AL-A04/A05/A08 every SW product, category and promotion of this run has an entry (33.1s)
+  ok  48 [D1] › tests\08_activity_log.spec.ts:64:3 › A. Completeness › AL-A06 stock adjustments of SW INV Tee are logged (3.9s)
+  ok  49 [D1] › tests\08_activity_log.spec.ts:74:3 › A. Completeness › AL-A09 delivery charge change logged (4.0s)
+  ok  50 [D1] › tests\08_activity_log.spec.ts:81:3 › A. Completeness › AL-A12 Action Center resolve / dismiss logged (5.6s)
+  -   51 [D1] › tests\08_activity_log.spec.ts:88:8 › A. Completeness › AL-A13 sign-in / failed sign-in / sign-out / password change (owner only)
+  ok  52 [D1] › tests\08_activity_log.spec.ts:93:3 › A. Completeness › AL-A13b Security & System tile vs security events seen (4.0s)
+  -   53 [D1] › tests\08_activity_log.spec.ts:102:3 › A. Completeness › AL-A15 refused actions create no entry; double click creates one
+  -   54 [D1] › tests\08_activity_log.spec.ts:114:10 › A. Completeness › AL-A01 order created (POS / Social / website)
+  -   55 [D1] › tests\08_activity_log.spec.ts:114:10 › A. Completeness › AL-A02 order edits, payments, cancel, ship, deliver
+  -   56 [D1] › tests\08_activity_log.spec.ts:114:10 › A. Completeness › AL-A03 return / exchange details (BUG-042)
+  -   57 [D1] › tests\08_activity_log.spec.ts:114:10 › A. Completeness › AL-A07 PO and vendor actions
+  -   58 [D1] › tests\08_activity_log.spec.ts:114:10 › A. Completeness › AL-A10 finance money in / out / account (B4-04)
+  -   59 [D1] › tests\08_activity_log.spec.ts:114:10 › A. Completeness › AL-A11 customer create / edit
+  -   60 [D1] › tests\08_activity_log.spec.ts:114:10 › A. Completeness › AL-A14 system jobs under System
+  x   61 [D1] › tests\08_activity_log.spec.ts:122:3 › B. Accuracy › AL-B01 entry time = action time in Asia/Dhaka @primary (5.6s)
+  ok  62 [D1] › tests\08_activity_log.spec.ts:140:3 › B. Accuracy › AL-B02 amounts formatted like the rest of the app (৳3,000) (2.3s)
+  ok  63 [D1] › tests\08_activity_log.spec.ts:150:3 › B. Accuracy › AL-B03 subject labels readable; links open the record (2.2s)
+  ok  64 [D1] › tests\08_activity_log.spec.ts:161:3 › B. Accuracy › AL-B04 Inspect: before/after shown; secrets masked (2.6s)
+  ok  65 [D1] › tests\08_activity_log.spec.ts:174:3 › B. Accuracy › AL-B05 IP and user agent recorded (2.0s)
+  ok  66 [D1] › tests\08_activity_log.spec.ts:181:3 › B. Accuracy › AL-B06 no edit / delete controls on entries (2.0s)
+  ok  67 [D1] › tests\08_activity_log.spec.ts:191:3 › C. Filters, search, paging › AL-C01 module chips sum to All; Finance and Purchase Orders chips exist (2.1s)
+  ok  68 [D1] › tests\08_activity_log.spec.ts:201:3 › C. Filters, search, paging › AL-C02 action colour filter puts entries in the right group (3.6s)
+  ok  69 [D1] › tests\08_activity_log.spec.ts:210:3 › C. Filters, search, paging › AL-C04 period chips: Today ⊆ 7 Days ⊆ 30 Days ⊆ All Time (8.7s)
+  ok  70 [D1] › tests\08_activity_log.spec.ts:225:3 › C. Filters, search, paging › AL-C05 search: product name, Bangla, %; Ctrl+K focuses search (6.0s)
+  x   71 [D1] › tests\08_activity_log.spec.ts:236:3 › C. Filters, search, paging › AL-C06 rows per page vs "Showing"; total = AUDIT LOGGED tile (3.4s)
+  ok  72 [D1] › tests\08_activity_log.spec.ts:248:3 › C. Filters, search, paging › AL-C08 Live Stream adds a new entry without reload (18.8s)
+  ok  73 [D1] › tests\08_activity_log.spec.ts:260:3 › C. Filters, search, paging › AL-C09 no polling loop while idle (Live Stream off) (22.6s)
+  -   74 [D1] › tests\08_activity_log.spec.ts:269:8 › C. Filters, search, paging › AL-C03 actor filter shows staff names
+  -   75 [D1] › tests\08_activity_log.spec.ts:272:8 › C. Filters, search, paging › AL-C07 combined filters AND
+  ok  76 [D1] › tests\08_activity_log.spec.ts:279:3 › D. JSON and Export › AL-D01 JSON button: filtered rows, secrets masked (3.3s)
+  x   77 [D1] › tests\08_activity_log.spec.ts:288:3 › D. JSON and Export › AL-D02 Export Audit Log with a filter: rows = screen, UTF-8, Dhaka time @primary (7.2s)
+  -   78 [D1] › tests\08_activity_log.spec.ts:301:8 › D. JSON and Export › AL-D03 export of all rows (not just the page)
+  -   79 [D1] › tests\08_activity_log.spec.ts:308:3 › E. Permissions › AL-E01 staff access to the Activity Log
+  -   80 [D1] › tests\08_activity_log.spec.ts:317:3 › M. Mobile › AL-M01 tiles, selects and chips reachable @mobile
+  -   81 [D1] › tests\08_activity_log.spec.ts:324:3 › M. Mobile › AL-M02 rows as cards; text ≥ 12 px @mobile
+  -   82 [D1] › tests\08_activity_log.spec.ts:332:3 › M. Mobile › AL-M03 Inspect sheet wraps; Back closes it @mobile
+  -   83 [D1] › tests\08_activity_log.spec.ts:341:8 › M. Mobile › AL-M04 Export / JSON on Android @mobile
+  ok  84 [D1] › tests\09_customer_insights.spec.ts:56:3 › A. Numbers › CI-A01/A02 revenue pulse vs Orders API by order date and by creation date @primary (9.2s)
+  x   85 [D1] › tests\09_customer_insights.spec.ts:78:3 › A. Numbers › CI-A03 fulfillment funnel ≤ 100% and monotonic (6.8s)
+  x   86 [D1] › tests\09_customer_insights.spec.ts:94:3 › A. Numbers › CI-A04 segments: open each and check its members against the stated rule (7.2s)
+  ok  87 [D1] › tests\09_customer_insights.spec.ts:107:3 › A. Numbers › CI-A05 Customers tab "With orders" lists customers who have orders (8.6s)
+  ok  88 [D1] › tests\09_customer_insights.spec.ts:119:3 › A. Numbers › CI-A07/A08 empty tabs are honest: no NaN, no fake zeros (23.2s)
+  -   89 [D1] › tests\09_customer_insights.spec.ts:135:8 › A. Numbers › CI-A06 customer evidence trail = Customers page
+  -   90 [D1] › tests\09_customer_insights.spec.ts:142:8 › B. Checkout recovery and Action Inbox › CI-B01/B02 abandoned checkout → lead → recover
+  ok  91 [D1] › tests\09_customer_insights.spec.ts:145:3 › B. Checkout recovery and Action Inbox › CI-B03 Action Inbox lists overdue pending orders (or a clear empty state) (6.2s)
+  ok  92 [D1] › tests\09_customer_insights.spec.ts:150:3 › B. Checkout recovery and Action Inbox › CI-B05 contact buttons only open dialler / app links (nothing sent) (4.2s)
+  -   93 [D1] › tests\09_customer_insights.spec.ts:157:8 › B. Checkout recovery and Action Inbox › CI-B04 staff without order permission: Create case hidden
+  ok  94 [D1] › tests\09_customer_insights.spec.ts:164:3 › C. Live tab and polling › CI-C01 Live polls only while visible (46.4s)
+  x   95 [D1] › tests\09_customer_insights.spec.ts:181:3 › C. Live tab and polling › CI-C02 request count over 60 s on Today and Dashboard (1.5m)
+  x   96 [D1] › tests\09_customer_insights.spec.ts:194:3 › C. Live tab and polling › CI-C03 "Refresh now" sends one request (9.3s)
+  -   97 [D1] › tests\09_customer_insights.spec.ts:205:8 › C. Live tab and polling › CI-C04 Active now / Paid social with a storefront session
+  x   98 [D1] › tests\09_customer_insights.spec.ts:212:3 › D. Lineage tracer › CI-D01 trace real, unknown, empty, %, <b> inputs (23.7s)
+  ok  99 [D1] › tests\09_customer_insights.spec.ts:230:3 › D. Lineage tracer › CI-D02 quick samples are real recent orders (4.2s)
+  ok 100 [D1] › tests\09_customer_insights.spec.ts:242:3 › E. Filters, URL, privacy › CI-E01 tab in the URL; Back / reload keep it (14.0s)
+  x  101 [D1] › tests\09_customer_insights.spec.ts:256:3 › E. Filters, URL, privacy › CI-E02 customer search by name and both phone forms (1.9s)
+  -  102 [D1] › tests\09_customer_insights.spec.ts:273:8 › E. Filters, URL, privacy › CI-E03 anonymous visitors stay anonymous
+  -  103 [D1] › tests\09_customer_insights.spec.ts:276:8 › E. Filters, URL, privacy › CI-E04 rows and pager on Customers
+  -  104 [D1] › tests\09_customer_insights.spec.ts:283:3 › F. Permissions › CI-F01 staff: tabs and phone numbers
+  ok 105 [D1] › tests\09_customer_insights.spec.ts:288:3 › F. Permissions › CI-F02 journeys APIs leak no secrets (3.8s)
+  -  106 [D1] › tests\09_customer_insights.spec.ts:297:3 › M. Mobile › CI-M01 all 9 tabs reachable on a phone @mobile
+  -  107 [D1] › tests\09_customer_insights.spec.ts:306:3 › M. Mobile › CI-M02 tracer input and button usable @mobile
+  -  108 [D1] › tests\09_customer_insights.spec.ts:312:3 › M. Mobile › CI-M03 segment cards readable @mobile
+  -  109 [D1] › tests\09_customer_insights.spec.ts:317:8 › M. Mobile › CI-M04 Live polling stops in the background on Android @mobile
+  -  110 [D1] › tests\09_customer_insights.spec.ts:320:8 › M. Mobile › CI-M05 call button opens the dialler @mobile
+  -  111 [D1] › tests\09_customer_insights.spec.ts:323:3 › M. Mobile › CI-M06 charts fit @mobile
+  -  112 [D1] › tests\09_customer_insights.spec.ts:329:3 › M. Mobile › CI-M07 Android Back between tabs @mobile
+  clean-up 02_inventory: 1 item(s) → latest/bugs/section_02_inventory.cleanup.txt
+  clean-up 03_promotions: 4 item(s) → latest/bugs/section_03_promotions.cleanup.txt
+  clean-up 04_delivery_charge: 2 item(s) → latest/bugs/section_04_delivery_charge.cleanup.txt
+  clean-up 05_action_center: 2 item(s) → latest/bugs/section_05_action_center.cleanup.txt
+
+
+  1) [D1] › tests\07_reports.spec.ts:67:3 › B. Report pages › RP2-B02/B05/B06 Sales: KPI = Σ daily ledger; discounts and units filled 
+
+    Error: Σ ledger Gross = KPI Gross
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 4970
+    Received: 5050
+
+      74 |     test.info().annotations.push({ type: 'facts', description: JSON.stringify(facts) });
+      75 |     expect.soft(Math.round(sum('Net Sales')), 'Σ ledger Net = KPI Net').toBe(Math.round(k['Net Sales']));
+    > 76 |     expect.soft(Math.round(sum('Gross Sales')), 'Σ ledger Gross = KPI Gross').toBe(Math.round(k['Gross Sales']));
+         |                                                                               ^
+      77 |     expect.soft(sum('Orders'), 'Σ ledger Orders = KPI Orders').toBe(k['Orders']);
+      78 |     expect.soft(sum('Units'), 'Σ ledger Units = KPI Units').toBe(k['Units Sold']);
+      79 |     const gEqN = ledger.filter((r) => r['Gross Sales'] === r['Net Sales'] && parseMoney(r['Discounts']) > 0);
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\07_reports.spec.ts:76:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\07_reports-B-Report-pages--cf866--discounts-and-units-filled-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\07_reports-B-Report-pages--cf866--discounts-and-units-filled-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\07_reports-B-Report-pages--cf866--discounts-and-units-filled-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\07_reports-B-Report-pages--cf866--discounts-and-units-filled-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [D1] › tests\07_reports.spec.ts:259:3 › E. Report Studio › RP2-E04 schedule form: shows recipients / channel; NOT saved (no sends) 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('main').last().getByRole('button', { name: /schedule/i }).first()
+        - locator resolved to <button disabled type="button" aria-busy="false" class="admin-btn admin-button admin-btn-md admin-btn-primary">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        29 × waiting for element to be visible, enabled and stable
+           - element is not enabled
+         - retrying click action
+           - waiting 500ms
+
+
+      266 |       return `${s.color} on ${s.backgroundColor}`;
+      267 |     });
+    > 268 |     await btn.click();
+          |               ^
+      269 |     await page.waitForTimeout(1000);
+      270 |     const form = page.getByRole('dialog').or(rp.main);
+      271 |     const t = (await form.innerText()).replace(/\s+/g, ' ');
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\07_reports.spec.ts:268:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\07_reports-E-Report-Studio-261ca-channel-NOT-saved-no-sends--D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\07_reports-E-Report-Studio-261ca-channel-NOT-saved-no-sends--D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\07_reports-E-Report-Studio-261ca-channel-NOT-saved-no-sends--D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\07_reports-E-Report-Studio-261ca-channel-NOT-saved-no-sends--D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [D1] › tests\07_reports.spec.ts:285:3 › F. Master Reports and Voice › RP2-F01 /admin/master-reports loads without 404 / 503 / login prompt 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 400
+    Received:   503
+
+      291 |     retest('TJB-01', status && status < 400 ? 'Fixed' : 'Still Failing', `page loads (Bangla voice UI); ${sum?.method} ${sum?.path} → HTTP ${status}: "${(sum?.json as any)?.message ?? ''}"`);
+      292 |     retest('M1-14', /Go to Admin Login/i.test(t) ? 'Still Failing' : 'Fixed', 'no "Go to Admin Login" for a signed-in owner');
+    > 293 |     expect.soft(status ?? 0).toBeLessThan(400);
+          |                              ^
+      294 |   });
+      295 |   test.fixme('RP2-F02 voice: microphone permission, "sales today" = Dashboard', async () => {
+      296 |     // Microphone needs the owner's approval and a real voice: by hand.
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\07_reports.spec.ts:293:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\07_reports-F-Master-Report-9c2cf-ithout-404-503-login-prompt-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\07_reports-F-Master-Report-9c2cf-ithout-404-503-login-prompt-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\07_reports-F-Master-Report-9c2cf-ithout-404-503-login-prompt-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\07_reports-F-Master-Report-9c2cf-ithout-404-503-login-prompt-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [D1] › tests\08_activity_log.spec.ts:122:3 › B. Accuracy › AL-B01 entry time = action time in Asia/Dhaka @primary 
+
+    Error: shown time is Dhaka time
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 5
+    Received:    361
+
+      135 |     if (shown && diffMin > 5 && Math.abs(diffMin - 360) < 10)
+      136 |       reportBug({ key: 'B01-utc-as-bst', severity: 'Medium', title: 'Activity Log shows UTC times labelled "BST" (6 hours behind Dhaka time)', steps: ['Do any action (e.g. save a product)', 'Open Activity Log'], expected: `Time in Asia/Dhaka (≈ ${expDhaka})`, actual: `Shown "${shownHm} ${shown[3] ?? ''}" for an action ${agoMin} min ago`, screenshots: await dualWidthShots(page, 'AL-B01_timezone') });
+    > 137 |     expect.soft(diffMin, 'shown time is Dhaka time').toBeLessThanOrEqual(5);
+          |                                                      ^
+      138 |   });
+      139 |
+      140 |   test('AL-B02 amounts formatted like the rest of the app (৳3,000)', async ({ page }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\08_activity_log.spec.ts:137:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\08_activity_log-B-Accuracy-2cf04--time-in-Asia-Dhaka-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\08_activity_log-B-Accuracy-2cf04--time-in-Asia-Dhaka-primary-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\08_activity_log-B-Accuracy-2cf04--time-in-Asia-Dhaka-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\08_activity_log-B-Accuracy-2cf04--time-in-Asia-Dhaka-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [D1] › tests\08_activity_log.spec.ts:236:3 › C. Filters, search, paging › AL-C06 rows per page vs "Showing"; total = AUDIT LOGGED tile 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: NaN
+    Received: 386
+
+      243 |     test.info().annotations.push({ type: 'facts', description: `"${showing?.[0]}", rows select ${rowsSel}, table rows ${await al.rows.count()}, tile ${tile}` });
+      244 |     if (showing && rowsSel && Number(showing[2]) - Number(showing[1]) + 1 !== Number(rowsSel)) test.info().annotations.push({ type: 'facts', description: 'Rows selector and "Showing" disagree (frontend §34)' });
+    > 245 |     if (showing) expect.soft(Number(showing[3].replace(/,/g, ''))).toBe(tile);
+          |                                                                    ^
+      246 |   });
+      247 |
+      248 |   test('AL-C08 Live Stream adds a new entry without reload', async ({ page, secondPage }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\08_activity_log.spec.ts:245:68
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\08_activity_log-C-Filters--65e8a-ing-total-AUDIT-LOGGED-tile-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\08_activity_log-C-Filters--65e8a-ing-total-AUDIT-LOGGED-tile-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\08_activity_log-C-Filters--65e8a-ing-total-AUDIT-LOGGED-tile-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\08_activity_log-C-Filters--65e8a-ing-total-AUDIT-LOGGED-tile-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [D1] › tests\08_activity_log.spec.ts:288:3 › D. JSON and Export › AL-D02 Export Audit Log with a filter: rows = screen, UTF-8, Dhaka time @primary 
+
+    Error: export = filtered total
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 129
+    Received: 40
+
+      295 |     const a = auditCsv(file);
+      296 |     test.info().annotations.push({ type: 'facts', description: `export rows ${a.rows.length} vs screen total ${shown}; BOM ${a.hasBom}; header ${a.header.join(' | ')}` });
+    > 297 |     expect.soft(a.rows.length, 'export = filtered total').toBe(shown);
+          |                                                           ^
+      298 |     expect.soft(a.unescapedFormulaCells).toEqual([]);
+      299 |     expect.soft(a.mojibake).toBe(false);
+      300 |   });
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\08_activity_log.spec.ts:297:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\08_activity_log-D-JSON-and-a2c52-en-UTF-8-Dhaka-time-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\08_activity_log-D-JSON-and-a2c52-en-UTF-8-Dhaka-time-primary-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\08_activity_log-D-JSON-and-a2c52-en-UTF-8-Dhaka-time-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\08_activity_log-D-JSON-and-a2c52-en-UTF-8-Dhaka-time-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [D1] › tests\09_customer_insights.spec.ts:78:3 › A. Numbers › CI-A03 fulfillment funnel ≤ 100% and monotonic 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 5
+    Received:    NaN
+
+      86 |     expect.soft(pct.filter((p) => p > 100), 'no % above 100').toEqual([]);
+      87 |     if (!isNaN(f.placed)) {
+    > 88 |       expect.soft(f.confirmed).toBeLessThanOrEqual(f.placed);
+         |                                ^
+      89 |       expect.soft(f.dispatched).toBeLessThanOrEqual(f.confirmed);
+      90 |       expect.soft(f.delivered).toBeLessThanOrEqual(f.dispatched);
+      91 |     }
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\09_customer_insights.spec.ts:88:32
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= NaN
+    Received:    NaN
+
+      87 |     if (!isNaN(f.placed)) {
+      88 |       expect.soft(f.confirmed).toBeLessThanOrEqual(f.placed);
+    > 89 |       expect.soft(f.dispatched).toBeLessThanOrEqual(f.confirmed);
+         |                                 ^
+      90 |       expect.soft(f.delivered).toBeLessThanOrEqual(f.dispatched);
+      91 |     }
+      92 |   });
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\09_customer_insights.spec.ts:89:33
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= NaN
+    Received:    2
+
+      88 |       expect.soft(f.confirmed).toBeLessThanOrEqual(f.placed);
+      89 |       expect.soft(f.dispatched).toBeLessThanOrEqual(f.confirmed);
+    > 90 |       expect.soft(f.delivered).toBeLessThanOrEqual(f.dispatched);
+         |                                ^
+      91 |     }
+      92 |   });
+      93 |
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\09_customer_insights.spec.ts:90:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\09_customer_insights-A-Num-c1dac--funnel-≤-100-and-monotonic-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\09_customer_insights-A-Num-c1dac--funnel-≤-100-and-monotonic-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\09_customer_insights-A-Num-c1dac--funnel-≤-100-and-monotonic-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\09_customer_insights-A-Num-c1dac--funnel-≤-100-and-monotonic-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [D1] › tests\09_customer_insights.spec.ts:94:3 › A. Numbers › CI-A04 segments: open each and check its members against the stated rule 
+
+    Error: Repeat segment = customers with ≥ 2 orders
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 11
+
+      102 |     test.info().annotations.push({ type: 'facts', description: `segment cards: ${cards.join(', ')}; recount from customers API: repeat(≥2) ${repeat}, frequent(≥4) ${frequent}, total ${customers.length}` });
+      103 |     const pageRepeat = Number((cards.find((c) => /Repeat/i.test(c)) ?? '').match(/(\d+)$/)?.[1] ?? NaN);
+    > 104 |     if (!isNaN(pageRepeat)) expect.soft(pageRepeat, 'Repeat segment = customers with ≥ 2 orders').toBe(repeat);
+          |                                                                                                   ^
+      105 |   });
+      106 |
+      107 |   test('CI-A05 Customers tab "With orders" lists customers who have orders', async ({ page, api }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\09_customer_insights.spec.ts:104:99
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\09_customer_insights-A-Num-dc6af-ers-against-the-stated-rule-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\09_customer_insights-A-Num-dc6af-ers-against-the-stated-rule-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\09_customer_insights-A-Num-dc6af-ers-against-the-stated-rule-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\09_customer_insights-A-Num-dc6af-ers-against-the-stated-rule-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [D1] › tests\09_customer_insights.spec.ts:181:3 › C. Live tab and polling › CI-C02 request count over 60 s on Today and Dashboard 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: page.waitForTimeout: Test timeout of 90000ms exceeded.
+
+      188 |     j = 0;
+      189 |     await gotoAdmin(page, '/admin');
+    > 190 |     await page.waitForTimeout(60_000);
+          |                ^
+      191 |     test.info().annotations.push({ type: 'facts', description: `journeys requests per 60 s: Today ${onToday}, Dashboard ${j}` });
+      192 |     retest('B2-15', j > 15 ? 'Still Failing' : 'Fixed', `Dashboard journeys requests in 60 s: ${j}`);
+      193 |   });
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\09_customer_insights.spec.ts:190:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\09_customer_insights-C-Liv-03472-60-s-on-Today-and-Dashboard-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\09_customer_insights-C-Liv-03472-60-s-on-Today-and-Dashboard-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\09_customer_insights-C-Liv-03472-60-s-on-Today-and-Dashboard-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\09_customer_insights-C-Liv-03472-60-s-on-Today-and-Dashboard-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [D1] › tests\09_customer_insights.spec.ts:194:3 › C. Live tab and polling › CI-C03 "Refresh now" sends one request 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 2
+
+      201 |     await btn.click();
+      202 |     await page.waitForTimeout(1500);
+    > 203 |     expect.soft(n).toBe(1);
+          |                    ^
+      204 |   });
+      205 |   test.fixme('CI-C04 Active now / Paid social with a storefront session', async () => {
+      206 |     // Needs storefront traffic (storefront 404).
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\09_customer_insights.spec.ts:203:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\09_customer_insights-C-Liv-cbe5d-fresh-now-sends-one-request-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\09_customer_insights-C-Liv-cbe5d-fresh-now-sends-one-request-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\09_customer_insights-C-Liv-cbe5d-fresh-now-sends-one-request-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\09_customer_insights-C-Liv-cbe5d-fresh-now-sends-one-request-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [D1] › tests\09_customer_insights.spec.ts:212:3 › D. Lineage tracer › CI-D01 trace real, unknown, empty, %, <b> inputs 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('main').last().getByRole('button', { name: 'Trace order' })
+        - locator resolved to <button type="button" aria-busy="false" class="admin-btn admin-button admin-btn-md admin-btn-primary">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="admin-drawer-head">…</div> from <div class="admin-drawer open">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="admin-drawer-head">…</div> from <div class="admin-drawer open">…</div> subtree intercepts pointer events
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button aria-label="Close" class="admin-drawer-backdrop"></button> from <div class="admin-drawer open">…</div> subtree intercepts pointer events
+      6 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="admin-drawer-head">…</div> from <div class="admin-drawer open">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="admin-drawer-head">…</div> from <div class="admin-drawer open">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button aria-label="Close" class="admin-drawer-backdrop"></button> from <div class="admin-drawer open">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <button aria-label="Close" class="admin-drawer-backdrop"></button> from <div class="admin-drawer open">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="admin-drawer-head">…</div> from <div class="admin-drawer open">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+      220 |       await input.fill(q);
+      221 |       const disabled = await btn.isDisabled();
+    > 222 |       if (!disabled) await btn.click();
+          |                                ^
+      223 |       await page.waitForTimeout(2500);
+      224 |       const region = (await jp.main.getByRole('region', { name: 'Order Journey Lineage Tracer' }).innerText()).replace(/\s+/g, ' ');
+      225 |       res[q || '(empty)'] = disabled ? 'button disabled' : region.slice(0, 140);
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\09_customer_insights.spec.ts:222:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\09_customer_insights-D-Lin-cc3ae-real-unknown-empty-b-inputs-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\09_customer_insights-D-Lin-cc3ae-real-unknown-empty-b-inputs-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\09_customer_insights-D-Lin-cc3ae-real-unknown-empty-b-inputs-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\09_customer_insights-D-Lin-cc3ae-real-unknown-empty-b-inputs-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [D1] › tests\09_customer_insights.spec.ts:256:3 › E. Filters, URL, privacy › CI-E02 customer search by name and both phone forms 
+
+    TypeError: (intermediate value)(intermediate value)(intermediate value).find is not a function
+
+      255 |   });
+      256 |   test('CI-E02 customer search by name and both phone forms', async ({ page, api }) => {
+    > 257 |     const c = ((await api.get<any>('/admin/customers?page=1&per_page=5')).json?.data ?? []).find((x: any) => x.phone);
+          |                                                                                             ^
+      258 |     test.skip(!c, 'no customer with a phone');
+      259 |     const jp = new JourneysPage(page);
+      260 |     await jp.goto('Customers');
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\09_customer_insights.spec.ts:257:93
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\09_customer_insights-E-Fil-68333-y-name-and-both-phone-forms-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\09_customer_insights-E-Fil-68333-y-name-and-both-phone-forms-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\09_customer_insights-E-Fil-68333-y-name-and-both-phone-forms-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\09_customer_insights-E-Fil-68333-y-name-and-both-phone-forms-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12 failed
+    [D1] › tests\07_reports.spec.ts:67:3 › B. Report pages › RP2-B02/B05/B06 Sales: KPI = Σ daily ledger; discounts and units filled 
+    [D1] › tests\07_reports.spec.ts:259:3 › E. Report Studio › RP2-E04 schedule form: shows recipients / channel; NOT saved (no sends) 
+    [D1] › tests\07_reports.spec.ts:285:3 › F. Master Reports and Voice › RP2-F01 /admin/master-reports loads without 404 / 503 / login prompt 
+    [D1] › tests\08_activity_log.spec.ts:122:3 › B. Accuracy › AL-B01 entry time = action time in Asia/Dhaka @primary 
+    [D1] › tests\08_activity_log.spec.ts:236:3 › C. Filters, search, paging › AL-C06 rows per page vs "Showing"; total = AUDIT LOGGED tile 
+    [D1] › tests\08_activity_log.spec.ts:288:3 › D. JSON and Export › AL-D02 Export Audit Log with a filter: rows = screen, UTF-8, Dhaka time @primary 
+    [D1] › tests\09_customer_insights.spec.ts:78:3 › A. Numbers › CI-A03 fulfillment funnel ≤ 100% and monotonic 
+    [D1] › tests\09_customer_insights.spec.ts:94:3 › A. Numbers › CI-A04 segments: open each and check its members against the stated rule 
+    [D1] › tests\09_customer_insights.spec.ts:181:3 › C. Live tab and polling › CI-C02 request count over 60 s on Today and Dashboard 
+    [D1] › tests\09_customer_insights.spec.ts:194:3 › C. Live tab and polling › CI-C03 "Refresh now" sends one request 
+    [D1] › tests\09_customer_insights.spec.ts:212:3 › D. Lineage tracer › CI-D01 trace real, unknown, empty, %, <b> inputs 
+    [D1] › tests\09_customer_insights.spec.ts:256:3 › E. Filters, URL, privacy › CI-E02 customer search by name and both phone forms 
+  59 skipped
+  41 passed (11.1m)
+  markdown bug report → latest\bugs\section_07_reports.md
+  markdown bug report → latest\bugs\section_08_activity_log.md
+  markdown bug report → latest\bugs\section_09_customer_insights.md

@@ -1,0 +1,341 @@
+{
+ "section": "06_offline_operations",
+ "runId": "UWZ1RI",
+ "finishedAt": "2026-11-30T06:57:45.830Z",
+ "bugs": [
+  {
+   "id": "S06-01",
+   "key": "A01-500",
+   "title": "Offline Operations API now returns HTTP 500 (was 404)",
+   "severity": "High",
+   "steps": [
+    "Open /admin/offline-operations"
+   ],
+   "expected": "Device table and refund actions load",
+   "actual": "HTTP 500: \"An unexpected server error occurred.\"; both panels show errors",
+   "apiProof": {
+    "success": false,
+    "message": "An unexpected server error occurred."
+   },
+   "screenshots": [
+    "latest/screenshots/06_offline_operations/OF-A01_D1.png",
+    "latest/screenshots/06_offline_operations/OF-A01_M1.png"
+   ],
+   "tests": [
+    "OF-A01"
+   ],
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "retests": [
+  {
+   "id": "B4-10",
+   "status": "Still Failing",
+   "note": "GET /api/v1/admin/offline-operations → HTTP 500 (was 404 on 22 Nov); page: \"An unexpected server error occurred.\"",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "B4-22",
+   "status": "Still Failing",
+   "note": "5 pings / 65 s, 4 aborted",
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "OF-A01",
+   "title": "A. Page and API health › OF-A01 page data loads (200) or shows an empty state @primary",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 200 Received: 500",
+   "explained": true,
+   "ms": 6075
+  },
+  {
+   "id": "OF-A02",
+   "title": "A. Page and API health › OF-A02 wording when the API really fails: \"Couldn't load, Retry\", not \"check the connection\"",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 4253
+  },
+  {
+   "id": "OF-A03",
+   "title": "A. Page and API health › OF-A03 Refresh reloads without duplicate requests",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 6704
+  },
+  {
+   "id": "OF-B01",
+   "title": "B. Device registration and heartbeat › OF-B01 POS registers this browser as a device",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 8989
+  },
+  {
+   "id": "OF-B02",
+   "title": "B. Device registration and heartbeat › OF-B02 second device with limit 1 → clear message",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OF-B03",
+   "title": "B. Device registration and heartbeat › OF-B03 heartbeat stops → state Offline / Stale",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OF-B04",
+   "title": "B. Device registration and heartbeat › OF-B04 pos/ping: one per interval, none aborted",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 0 Received: 4",
+   "explained": true,
+   "ms": 67069
+  },
+  {
+   "id": "OF-B05",
+   "title": "B. Device registration and heartbeat › OF-B05 revoke a device",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OF-C01",
+   "title": "C. Offline sale and sync › OF-C01 / OF-C05 offline POS: sale UI available, cart survives a reload while offline",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OF-C02",
+   "title": "C. Offline sale and sync › OF-C02 back online: synced once, order time = sale time",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OF-C03",
+   "title": "C. Offline sale and sync › OF-C03 offline last unit vs online Social order → reconciliation",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OF-C04",
+   "title": "C. Offline sale and sync › OF-C04 resolve a reconciliation item once",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OF-C06",
+   "title": "C. Offline sale and sync › OF-C06 offline sale then sign-out",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OF-C07",
+   "title": "C. Offline sale and sync › OF-C07 split payment / discount / coupon offline",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OF-C08",
+   "title": "C. Offline sale and sync › OF-C08 long offline period",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OF-C09",
+   "title": "C. Offline sale and sync › OF-C09 Finance after sync",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OF-D01",
+   "title": "D. Permissions and security › OF-D01 staff access to devices / reconciliation",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 319
+  },
+  {
+   "id": "OF-M01",
+   "title": "M. Mobile › OF-M01 page on a phone; device table cards or sticky column @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 195
+  },
+  {
+   "id": "OF-M02",
+   "title": "M. Mobile › OF-M02 Android airplane mode sale @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "OF-M03",
+   "title": "M. Mobile › OF-M03 browser backgrounded during sync @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  }
+ ],
+ "facts": [
+  {
+   "title": "OF-A02",
+   "device": "D1",
+   "text": "forced 503 → \"Observability & Recovery Offline Operations Monitor store connectivity states, offline session boundaries, victim order refunds, and lost-device recovery protocols. Refresh Something went wrong. Refresh Store Connectivit\"; retry/refresh buttons 2"
+  },
+  {
+   "title": "OF-A03",
+   "device": "D1",
+   "text": "Refresh → 1 request(s)"
+  },
+  {
+   "title": "OF-B01",
+   "device": "D1",
+   "text": "POS storage keys: ecombaba-offline-active-tenant-id, hajjmart-commerce-device-v2:2, tenant:2:hajjmart-pos-terminal-v1"
+  },
+  {
+   "title": "OF-B04",
+   "device": "D1",
+   "text": "5 pings in 65 s, gaps 15,15,15,15 s, aborted 4"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "B. Device registration and heartbeat › OF-B01 POS registers this browser as a device",
+   "device": "D1",
+   "reason": "Device table not loading (OF-A01)"
+  },
+  {
+   "title": "B. Device registration and heartbeat › OF-B02 second device with limit 1 → clear message",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "B. Device registration and heartbeat › OF-B03 heartbeat stops → state Offline / Stale",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "B. Device registration and heartbeat › OF-B05 revoke a device",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "C. Offline sale and sync › OF-C01 / OF-C05 offline POS: sale UI available, cart survives a reload while offline",
+   "device": "D1",
+   "reason": "Offline tests need the owner's OK: set RUN_OFFLINE_TESTS=true"
+  },
+  {
+   "title": "C. Offline sale and sync › OF-C02 back online: synced once, order time = sale time",
+   "device": "D1",
+   "reason": "Offline tests need the owner's OK: set RUN_OFFLINE_TESTS=true"
+  },
+  {
+   "title": "C. Offline sale and sync › OF-C03 offline last unit vs online Social order → reconciliation",
+   "device": "D1",
+   "reason": "Offline tests need the owner's OK: set RUN_OFFLINE_TESTS=true"
+  },
+  {
+   "title": "C. Offline sale and sync › OF-C04 resolve a reconciliation item once",
+   "device": "D1",
+   "reason": "Offline tests need the owner's OK: set RUN_OFFLINE_TESTS=true"
+  },
+  {
+   "title": "C. Offline sale and sync › OF-C06 offline sale then sign-out",
+   "device": "D1",
+   "reason": "Offline tests need the owner's OK: set RUN_OFFLINE_TESTS=true"
+  },
+  {
+   "title": "C. Offline sale and sync › OF-C07 split payment / discount / coupon offline",
+   "device": "D1",
+   "reason": "Offline tests need the owner's OK: set RUN_OFFLINE_TESTS=true"
+  },
+  {
+   "title": "C. Offline sale and sync › OF-C08 long offline period",
+   "device": "D1",
+   "reason": "Offline tests need the owner's OK: set RUN_OFFLINE_TESTS=true"
+  },
+  {
+   "title": "C. Offline sale and sync › OF-C09 Finance after sync",
+   "device": "D1",
+   "reason": "Offline tests need the owner's OK: set RUN_OFFLINE_TESTS=true"
+  },
+  {
+   "title": "D. Permissions and security › OF-D01 staff access to devices / reconciliation",
+   "device": "D1",
+   "reason": "auth/staff.json missing or expired: run `npm run auth:staff`"
+  },
+  {
+   "title": "M. Mobile › OF-M01 page on a phone; device table cards or sticky column @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › OF-M02 Android airplane mode sale @mobile",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "M. Mobile › OF-M03 browser backgrounded during sync @mobile",
+   "device": "D1",
+   "reason": ""
+  }
+ ],
+ "serverErrors": [
+  "GET 500 https://app.ecombaba.xyz/api/v1/admin/offline-operations",
+  "GET 503 https://app.ecombaba.xyz/api/v1/admin/offline-operations"
+ ],
+ "data": []
+}

@@ -1,0 +1,728 @@
+  RUN_ID N1: SW records are named "SW … N1"
+  ! auth/staff.json missing: permission tests will be skipped (npm run auth:staff).
+
+Running 162 tests using 1 worker
+
+  ok   1 [D1] › tests\11_orders.spec.ts:23:3 › A. List, tabs, search › OR-A01 tab counts = orders/summary; All = sum of statuses @primary (2.6s)
+  ok   2 [D1] › tests\11_orders.spec.ts:37:3 › A. List, tabs, search › OR-A02 each status tab lists only that status (9.1s)
+  ok   3 [D1] › tests\11_orders.spec.ts:50:3 › A. List, tabs, search › OR-A03 search: number, numeric part, phone, +880, name, wildcards, <b> (18.3s)
+  ok   4 [D1] › tests\11_orders.spec.ts:77:3 › A. List, tabs, search › OR-A04 "Today" uses today in Dhaka; the 25 Dec order is not counted (4.9s)
+  ok   5 [D1] › tests\11_orders.spec.ts:90:3 › A. List, tabs, search › OR-A05 "Needs attention" rows show a reason (3.9s)
+  x    6 [D1] › tests\11_orders.spec.ts:103:3 › A. List, tabs, search › OR-A06 rows per page, pager, "of N" = server (4.3s)
+  ok   7 [D1] › tests\11_orders.spec.ts:117:3 › A. List, tabs, search › OR-A07 Columns choice survives reload (5.3s)
+  ok   8 [D1] › tests\11_orders.spec.ts:134:3 › A. List, tabs, search › OR-A09 order APIs leak no staff records or secrets (5.7s)
+  -    9 [D1] › tests\11_orders.spec.ts:144:8 › A. List, tabs, search › OR-A08 "Same phone (this page)" groups orders by phone
+  x   10 [D1] › tests\11_orders.spec.ts:151:3 › B. Order window › OR-B01 Paid + Due = Total; items = subtotal, for 5 orders (14.3s)
+  ok  11 [D1] › tests\11_orders.spec.ts:169:3 › B. Order window › OR-B02 POS order time is the real time, not 12:00 AM (3.4s)
+  ok  12 [D1] › tests\11_orders.spec.ts:178:3 › B. Order window › OR-B03 a cancelled order shows one payment state everywhere (6.8s)
+  ok  13 [D1] › tests\11_orders.spec.ts:192:3 › B. Order window › OR-B04 actions match the status; no payment on a cancelled order (8.4s)
+  ok  14 [D1] › tests\11_orders.spec.ts:214:3 › B. Order window › OR-B05 ?order=<id> deep link; unknown id is friendly (8.8s)
+  ok  15 [D1] › tests\11_orders.spec.ts:225:3 › B. Order window › OR-B06 Escape and Close close the order window (5.8s)
+  -   16 [D1] › tests\11_orders.spec.ts:263:3 › C. Create Order › OR-C01/C05 create: total, status, reservation, store @primary
+  -   17 [D1] › tests\11_orders.spec.ts:282:3 › C. Create Order › OR-C02 required fields and phone validation
+  -   18 [D1] › tests\11_orders.spec.ts:308:3 › C. Create Order › OR-C04 double-click Create Order makes one order
+  -   19 [D1] › tests\11_orders.spec.ts:320:3 › C. Create Order › OR-C03 delivery fee: negative, decimal, text
+  -   20 [D1] › tests\11_orders.spec.ts:332:3 › C. Create Order › OR-C06 district list: Create Order vs Social Order vs New Customer
+  -   21 [D1] › tests\11_orders.spec.ts:366:3 › D. Lifecycle › OR-D03 collect a part payment incl. decimals
+  -   22 [D1] › tests\11_orders.spec.ts:379:3 › D. Lifecycle › OR-D06/D07 cancel a part-paid order; no payment afterwards
+  -   23 [D1] › tests\11_orders.spec.ts:400:8 › D. Lifecycle › OR-D01 edit quantity / add line / change address
+  -   24 [D1] › tests\11_orders.spec.ts:403:8 › D. Lifecycle › OR-D02 edit phone to invalid / another customer (P1-03)
+  -   25 [D1] › tests\11_orders.spec.ts:406:8 › D. Lifecycle › OR-D04/D05 Mark shipped and delivered on an SW order
+  -   26 [D1] › tests\11_orders.spec.ts:409:8 › D. Lifecycle › OR-D08 illegal status moves
+  -   27 [D1] › tests\11_orders.spec.ts:412:8 › D. Lifecycle › OR-D09 two tabs: cancel vs collect payment
+  ok  28 [D1] › tests\11_orders.spec.ts:419:3 › E. Bulk and export › OR-E01 bulk bar offers no send to unconnected couriers (3.4s)
+  -   29 [D1] › tests\11_orders.spec.ts:431:3 › E. Bulk and export › OR-E02 export with a status filter
+  -   30 [D1] › tests\11_orders.spec.ts:443:8 › E. Bulk and export › OR-E03 Print Selected Invoices opens a printable view
+  -   31 [D1] › tests\11_orders.spec.ts:450:3 › M. Mobile › OR-M01 list on a phone @mobile
+  -   32 [D1] › tests\11_orders.spec.ts:459:3 › M. Mobile › OR-M02 all 9 status tabs reachable @mobile
+  -   33 [D1] › tests\11_orders.spec.ts:467:3 › M. Mobile › OR-M03 order window actions reachable; Mark shipped on a phone @mobile
+  -   34 [D1] › tests\11_orders.spec.ts:479:3 › M. Mobile › OR-M05 Back closes the order window @mobile
+  -   35 [D1] › tests\11_orders.spec.ts:486:8 › M. Mobile › OR-M04 Create Order dialog on a phone @mobile
+  x   36 [D1] › tests\12_customers.spec.ts:30:3 › A. List, chips, search › CU-A01 subtitle = All = server; channel chips add up @primary (3.5s)
+  ok  37 [D1] › tests\12_customers.spec.ts:43:3 › A. List, chips, search › CU-A02 "Has due" lists only customers with due (4.7s)
+  x   38 [D1] › tests\12_customers.spec.ts:54:3 › A. List, chips, search › CU-A03 search: phone, last 4, +880, name, email, %, SKU, <b> (3.4s)
+  ok  39 [D1] › tests\12_customers.spec.ts:72:3 › A. List, chips, search › CU-A04 row figures = server (orders, spent, due) (3.1s)
+  ok  40 [D1] › tests\12_customers.spec.ts:88:3 › A. List, chips, search › CU-A06 Export: rows, leading-zero phones, Bangla, formula escaping @primary (3.4s)
+  -   41 [D1] › tests\12_customers.spec.ts:102:8 › A. List, chips, search › CU-A05 density toggle and pager
+  ok  42 [D1] › tests\12_customers.spec.ts:109:3 › B. Customer window › CU-B01/B02 overview figures and Orders tab = the API (588ms)
+  x   43 [D1] › tests\12_customers.spec.ts:128:3 › B. Customer window › CU-B03 Call / WhatsApp links use the customer number (not opened) (3.5s)
+  x   44 [D1] › tests\12_customers.spec.ts:143:3 › B. Customer window › CU-B05 "Create Order for Customer" pre-fills the order (not saved) (3.7s)
+  -   45 [D1] › tests\12_customers.spec.ts:158:8 › B. Customer window › CU-B04 Intelligence tab empty state
+  -   46 [D1] › tests\12_customers.spec.ts:167:3 › C. New Customer › CU-C01 create SW CUS One; listed and searchable
+  -   47 [D1] › tests\12_customers.spec.ts:184:3 › C. New Customer › CU-C02/C03/C04 required fields, invalid phones, duplicate phone
+  -   48 [D1] › tests\12_customers.spec.ts:210:3 › C. New Customer › CU-C05 email and hostile names
+  -   49 [D1] › tests\12_customers.spec.ts:222:3 › C. New Customer › CU-C06 double-click Save makes one customer
+  x   50 [D1] › tests\12_customers.spec.ts:239:3 › D. Consistency › CU-D01 total customer due = Dashboard "Customer due" (5.7s)
+  x   51 [D1] › tests\12_customers.spec.ts:249:3 › D. Consistency › CU-D03 global search by phone finds the customer; a SKU does not (2.3s)
+  -   52 [D1] › tests\12_customers.spec.ts:262:8 › D. Consistency › CU-D02 Customer Intelligence count = this list
+  -   53 [D1] › tests\12_customers.spec.ts:269:3 › M. Mobile › CU-M01 list on a phone @mobile
+  -   54 [D1] › tests\12_customers.spec.ts:277:3 › M. Mobile › CU-M02 customer window: Back closes it @mobile
+  -   55 [D1] › tests\12_customers.spec.ts:286:3 › M. Mobile › CU-M03 New Customer: phone opens the number keypad @mobile
+  ok  56 [D1] › tests\13_returns_exchanges.spec.ts:28:3 › A. Ledger › RE-A01/A02 subtitle = All = server; chips add up and filter @primary (6.1s)
+  ok  57 [D1] › tests\13_returns_exchanges.spec.ts:44:3 › A. Ledger › RE-A03 search by request, order, phone, name, % (10.9s)
+  ok  58 [D1] › tests\13_returns_exchanges.spec.ts:59:3 › A. Ledger › RE-A04 Refund / Diff per row = the API amount (4.2s)
+  ok  59 [D1] › tests\13_returns_exchanges.spec.ts:73:3 › A. Ledger › RE-A05 View details shows items, reason, payout method, amount, who / when (3.9s)
+  -   60 [D1] › tests\13_returns_exchanges.spec.ts:87:8 › A. Ledger › RE-A06 date filter and Export
+  ok  61 [D1] › tests\13_returns_exchanges.spec.ts:96:3 › B. Return form › RE-B01 order picker lists only returnable orders (12.0s)
+  ok  62 [D1] › tests\13_returns_exchanges.spec.ts:113:3 › B. Return form › RE-B02/B03 limits per line; refund shown before saving (5.6s)
+  ok  63 [D1] › tests\13_returns_exchanges.spec.ts:124:3 › B. Return form › RE-B04 reason required; spaces refused; nothing selected refused (5.7s)
+  ok  64 [D1] › tests\13_returns_exchanges.spec.ts:134:3 › B. Return form › RE-B05 payout methods include Nagad (5.5s)
+  ok  65 [D1] › tests\13_returns_exchanges.spec.ts:142:3 › B. Return form › RE-B06 closing the form saves nothing (7.5s)
+  -   66 [D1] › tests\13_returns_exchanges.spec.ts:158:3 › C. Returns › RE-C01/C02 partial return, then over-return refused @primary
+  -   67 [D1] › tests\13_returns_exchanges.spec.ts:188:3 › C. Returns › RE-C03 order discount shared on a partial return
+  -   68 [D1] › tests\13_returns_exchanges.spec.ts:201:3 › C. Returns › RE-C04 partial return of an order with transport: delivery not refunded silently
+  -   69 [D1] › tests\13_returns_exchanges.spec.ts:214:3 › C. Returns › RE-C06 bKash payout is kept
+  -   70 [D1] › tests\13_returns_exchanges.spec.ts:229:3 › C. Returns › RE-C07 double-click Complete Return: one request
+  -   71 [D1] › tests\13_returns_exchanges.spec.ts:244:8 › C. Returns › RE-C05 return on a part-paid order (BUG-031 / TJB-14)
+  -   72 [D1] › tests\13_returns_exchanges.spec.ts:247:8 › C. Returns › RE-C08 two tabs return the last unit
+  -   73 [D1] › tests\13_returns_exchanges.spec.ts:250:8 › C. Returns › RE-C09 customer, Dashboard, Reports and Activity Log after a return
+  -   74 [D1] › tests\13_returns_exchanges.spec.ts:259:3 › D. Exchanges › RE-D01 same-price exchange moves stock both ways
+  -   75 [D1] › tests\13_returns_exchanges.spec.ts:281:3 › D. Exchanges › RE-D04 replacement with 0 stock is refused
+  -   76 [D1] › tests\13_returns_exchanges.spec.ts:303:10 › D. Exchanges › RE-D02 cheaper exchange refunds the difference (BUG-034)
+  -   77 [D1] › tests\13_returns_exchanges.spec.ts:303:10 › D. Exchanges › RE-D03 dearer exchange collects the difference
+  -   78 [D1] › tests\13_returns_exchanges.spec.ts:303:10 › D. Exchanges › RE-D05 variant replacement offers a size / colour choice
+  -   79 [D1] › tests\13_returns_exchanges.spec.ts:303:10 › D. Exchanges › RE-D06 order lines and stock labels after an exchange (BUG-035, B4-18)
+  -   80 [D1] › tests\13_returns_exchanges.spec.ts:311:3 › M. Mobile › RE-M01 ledger on a phone @mobile
+  -   81 [D1] › tests\13_returns_exchanges.spec.ts:319:3 › M. Mobile › RE-M02/M04 return form on a phone: buttons ≥ 32 px; Back closes it @mobile
+  -   82 [D1] › tests\13_returns_exchanges.spec.ts:328:8 › M. Mobile › RE-M03 exchange replacement search on a phone @mobile
+  x   83 [D1] › tests\14_pos.spec.ts:21:3 › A. First look and search › PS-A01 outlet = Main Branch, only active stores, date = today @primary (2.8s)
+  ok  84 [D1] › tests\14_pos.spec.ts:34:3 › A. First look and search › PS-A02 tile price / stock = products API; variants never ৳0 (2.7s)
+  ok  85 [D1] › tests\14_pos.spec.ts:51:3 › A. First look and search › PS-A03 search by name, SKU, category, zzzz, % (10.1s)
+  ok  86 [D1] › tests\14_pos.spec.ts:64:3 › A. First look and search › PS-A04 out-of-stock and archived products are not sellable (5.8s)
+  ok  87 [D1] › tests\14_pos.spec.ts:78:3 › A. First look and search › PS-A05 unknown barcode clears; a real code then adds the item (5.1s)
+  ok  88 [D1] › tests\14_pos.spec.ts:95:3 › A. First look and search › PS-A06 pos/ping: none aborted in 60 s (1.0m)
+  ok  89 [D1] › tests\14_pos.spec.ts:110:3 › B. Cart and guards › PS-B01/B02 one line per product; quantity stops at stock (6.2s)
+  ok  90 [D1] › tests\14_pos.spec.ts:123:3 › B. Cart and guards › PS-B03 order discount: decimals, negative, above the cart (5.7s)
+  ok  91 [D1] › tests\14_pos.spec.ts:139:3 › B. Cart and guards › PS-B04 transport cost negative / text (4.8s)
+  ok  92 [D1] › tests\14_pos.spec.ts:149:3 › B. Cart and guards › PS-B05 future sale date refused (2.6s)
+  ok  93 [D1] › tests\14_pos.spec.ts:161:3 › B. Cart and guards › PS-B06 Complete Sale with an empty cart is refused (4.6s)
+  ok  94 [D1] › tests\14_pos.spec.ts:173:3 › B. Cart and guards › PS-B07 Register Customer help text vs dialog (2.4s)
+  ok  95 [D1] › tests\14_pos.spec.ts:186:3 › B. Cart and guards › PS-B08 invalid customer mobile refused before the sale (5.1s)
+  ok  96 [D1] › tests\14_pos.spec.ts:197:3 › B. Cart and guards › PS-B09 Hold Sale → Held → resume (9.9s)
+  ok  97 [D1] › tests\14_pos.spec.ts:223:3 › B. Cart and guards › PS-B10 ৳0 product gives a warning (4.7s)
+  -   98 [D1] › tests\14_pos.spec.ts:237:3 › C. Sales › PS-C01 exact cash sale: order, paid, stock, time @primary
+  -   99 [D1] › tests\14_pos.spec.ts:252:3 › C. Sales › PS-C02 overpay shows change; paid = total
+  -  100 [D1] › tests\14_pos.spec.ts:269:3 › C. Sales › PS-C03 split Cash 300 + bKash 400 kept by method
+  -  101 [D1] › tests\14_pos.spec.ts:278:3 › C. Sales › PS-C04 part payment leaves a due on order and customer
+  -  102 [D1] › tests\14_pos.spec.ts:286:3 › C. Sales › PS-C05 discount 50 + transport 30 → total everywhere
+  -  103 [D1] › tests\14_pos.spec.ts:294:3 › C. Sales › PS-C06 double-click Complete Sale: one order, one deduction
+  -  104 [D1] › tests\14_pos.spec.ts:310:3 › C. Sales › PS-C07 after a sale, search shows the new stock
+  -  105 [D1] › tests\14_pos.spec.ts:320:3 › C. Sales › PS-C08 note and customer address shown on the order page
+  -  106 [D1] › tests\14_pos.spec.ts:336:8 › C. Sales › PS-C09 two tabs sell the last unit
+  -  107 [D1] › tests\14_pos.spec.ts:343:3 › M. Mobile › PS-M01/M03 POS on a phone: M-common; payment boxes open the keypad @mobile
+  -  108 [D1] › tests\14_pos.spec.ts:357:3 › M. Mobile › PS-M02 customer section usable on a phone @mobile
+  -  109 [D1] › tests\14_pos.spec.ts:367:8 › M. Mobile › PS-M04 tablet landscape layout @mobile
+  ok 110 [D1] › tests\15_pos2.spec.ts:19:3 › A. Catalogue › P2-A01 counter = cards; card price / stock = products API @primary (2.7s)
+  ok 111 [D1] › tests\15_pos2.spec.ts:37:3 › A. Catalogue › P2-A02 search: name, lowercase, Bangla, SKU, nonsense (10.0s)
+  x  112 [D1] › tests\15_pos2.spec.ts:48:3 › A. Catalogue › P2-A03 sort by price is numeric (5.2s)
+  ok 113 [D1] › tests\15_pos2.spec.ts:61:3 › A. Catalogue › P2-A04/A05 "in stock" filters; "best sellers" differs from "all" (5.8s)
+  ok 114 [D1] › tests\15_pos2.spec.ts:80:3 › A. Catalogue › P2-A06 category chip filters; every chip reachable (4.4s)
+  ok 115 [D1] › tests\15_pos2.spec.ts:91:3 › A. Catalogue › P2-A07 variant cards never show ৳0 (2.7s)
+  x  116 [D1] › tests\15_pos2.spec.ts:101:3 › B. Cart › P2-B01/B02 same item twice = one line; adding above stock is blocked (7.5s)
+  ok 117 [D1] › tests\15_pos2.spec.ts:115:3 › B. Cart › P2-B03 retail → wholesale reprices; never ৳0 (9.3s)
+  ok 118 [D1] › tests\15_pos2.spec.ts:129:3 › B. Cart › P2-B04 discount: taka, %, 100 %, 101 %, negative (7.5s)
+  ok 119 [D1] › tests\15_pos2.spec.ts:145:3 › B. Cart › P2-B05 carts never mix (9.2s)
+  ok 120 [D1] › tests\15_pos2.spec.ts:161:3 › B. Cart › P2-B06 reload with a cart: restored or cleanly empty (9.4s)
+  -  121 [D1] › tests\15_pos2.spec.ts:175:8 › B. Cart › P2-B07 invalid customer mobile refused before paying
+  -  122 [D1] › tests\15_pos2.spec.ts:199:3 › C. Sales › P2-C01 cash sale: success, order, stock −1, card updated @primary
+  -  123 [D1] › tests\15_pos2.spec.ts:213:3 › C. Sales › P2-C02 typed customer is kept on the order
+  -  124 [D1] › tests\15_pos2.spec.ts:221:3 › C. Sales › P2-C03 double-click pay: one order
+  -  125 [D1] › tests\15_pos2.spec.ts:235:8 › C. Sales › P2-C04 last unit in two tabs
+  -  126 [D1] › tests\15_pos2.spec.ts:242:3 › M. Mobile › P2-M01 POS 2 on a phone: cards, cart and pay reachable @mobile
+  -  127 [D1] › tests\15_pos2.spec.ts:255:3 › M. Mobile › P2-M02 category chips reachable @mobile
+  -  128 [D1] › tests\15_pos2.spec.ts:260:3 › M. Mobile › P2-M03 laptop: pay button visible without scrolling @primary
+  ok 129 [D1] › tests\16_social_orders.spec.ts:27:3 › A. Form and search › SO-A01 empty: Confirm disabled; outlet list = active stores only @primary (4.5s)
+  ok 130 [D1] › tests\16_social_orders.spec.ts:38:3 › A. Form and search › SO-A02 search: name, SKU, nonsense, %; stock in English digits (11.9s)
+  x  131 [D1] › tests\16_social_orders.spec.ts:52:3 › A. Form and search › SO-A03 branch availability = Inventory (7.1s)
+  ok 132 [D1] › tests\16_social_orders.spec.ts:62:3 › A. Form and search › SO-A04 district list matches the other forms (4.3s)
+  ok 133 [D1] › tests\16_social_orders.spec.ts:69:3 › A. Form and search › SO-A05 one "Phone number *" label (4.0s)
+  x  134 [D1] › tests\16_social_orders.spec.ts:76:3 › A. Form and search › SO-A06/A07 required fields and phone checks happen before saving (21.7s)
+  ok 135 [D1] › tests\16_social_orders.spec.ts:100:3 › A. Form and search › SO-A08/A09 transport and special discount: negative / above total (7.8s)
+  ok 136 [D1] › tests\16_social_orders.spec.ts:117:3 › A. Form and search › SO-A10 wrong coupon gives a clear message (8.6s)
+  ok 137 [D1] › tests\16_social_orders.spec.ts:128:3 › A. Form and search › SO-A11 payment modes keep the total; no unusable methods (9.4s)
+  ok 138 [D1] › tests\16_social_orders.spec.ts:141:3 › A. Form and search › SO-A12 an abandoned cart is not carried into the next order (11.7s)
+  x  139 [D1] › tests\16_social_orders.spec.ts:152:3 › A. Form and search › SO-A13 an existing customer phone offers "Use Customer" (1.4s)
+  -  140 [D1] › tests\16_social_orders.spec.ts:167:3 › B. Save › SO-B01 full COD: one order, real number, Confirmed, 2 reserved @primary
+  -  141 [D1] › tests\16_social_orders.spec.ts:185:3 › B. Save › SO-B02 part advance bKash 200 is saved as bKash
+  -  142 [D1] › tests\16_social_orders.spec.ts:204:3 › B. Save › SO-B03 double-click Confirm & Save: one order
+  -  143 [D1] › tests\16_social_orders.spec.ts:217:3 › B. Save › SO-B04/B05 order page shows note, source, store; one customer per phone
+  -  144 [D1] › tests\16_social_orders.spec.ts:234:8 › B. Save › SO-B06 last unit race in two tabs
+  -  145 [D1] › tests\16_social_orders.spec.ts:241:3 › M. Mobile › SO-M01 form on a phone: results not hidden; Confirm reachable @mobile
+  -  146 [D1] › tests\16_social_orders.spec.ts:252:3 › M. Mobile › SO-M02 phone opens the number keypad; payment buttons ≥ 32 px @mobile
+  -  147 [D1] › tests\16_social_orders.spec.ts:260:8 › M. Mobile › SO-M03 Back with a filled form asks first @mobile
+  x  148 [D1] › tests\17_reports_reconciliation.spec.ts:29:1 › RP2-H01/H02 Orders KPI = Orders report = orders data (last 30 days) @primary (7.9s)
+  ok 149 [D1] › tests\17_reports_reconciliation.spec.ts:46:1 › RP2-H03 Returns report refund = Σ Returns Ledger refunds; rate ≤ 100% (4.6s)
+  ok 150 [D1] › tests\17_reports_reconciliation.spec.ts:62:1 › RP2-H04 channels add up to net sales (3.7s)
+  ok 151 [D1] › tests\17_reports_reconciliation.spec.ts:72:1 › RP2-H05 Customers report dues = Customers page "Has due" total (3.8s)
+  ok 152 [D1] › tests\17_reports_reconciliation.spec.ts:85:1 › RP2-H06 hub "Orders today" = Orders "Today" tab (4.2s)
+  ok 153 [D1] › tests\17_reports_reconciliation.spec.ts:96:1 › RP2-H07 Dashboard "sales channels active today" with no sales (5.1s)
+  -  154 [D1] › tests\17_reports_reconciliation.spec.ts:105:1 › RP2-H08 today's Sales Summary includes this run's SW sales
+  ok 155 [D1] › tests\18_action_center_followups.spec.ts:15:1 › S05-ALL "ALL" tab = OPEN + RESOLVED + DISMISSED (8.1s)
+  ok 156 [D1] › tests\18_action_center_followups.spec.ts:23:1 › S05-STORE no alerts for a deactivated store (3.1s)
+  ok 157 [D1] › tests\18_action_center_followups.spec.ts:33:1 › B1-02 notifications bell shows real alerts only (3.6s)
+  ok 158 [D1] › tests\18_action_center_followups.spec.ts:42:1 › AC-E01 order-queue alert vs Orders "Needs attention" @primary (5.3s)
+  -  159 [D1] › tests\18_action_center_followups.spec.ts:55:1 › AC-E02 SW product sold low by this run raised a Low alert
+  ok 160 [D1] › tests\18_action_center_followups.spec.ts:64:1 › AC-E03 "Receive Stock" link pre-selects product and store (21.4s)
+  ok 161 [D1] › tests\18_action_center_followups.spec.ts:78:1 › AC-E04 critical and high differ in text, not only colour (2.3s)
+  ok 162 [D1] › tests\18_action_center_followups.spec.ts:87:1 › AC-E05 Dashboard "N items need attention" = Action Center active (6.9s)
+  clean-up 11_orders: 0 item(s) → latest/bugs/section_11_orders.cleanup.txt
+  clean-up 12_customers: 0 item(s) → latest/bugs/section_12_customers.cleanup.txt
+  clean-up 13_returns_exchanges: 0 item(s) → latest/bugs/section_13_returns_exchanges.cleanup.txt
+  clean-up 14_pos: 0 item(s) → latest/bugs/section_14_pos.cleanup.txt
+  clean-up 15_pos2: 0 item(s) → latest/bugs/section_15_pos2.cleanup.txt
+  clean-up 16_social_orders: 0 item(s) → latest/bugs/section_16_social_orders.cleanup.txt
+
+
+  1) [D1] › tests\11_orders.spec.ts:103:3 › A. List, tabs, search › OR-A06 rows per page, pager, "of N" = server 
+
+    Error: locator.click: Error: strict mode violation: locator('main').last().getByRole('button', { name: 'Next page' }) resolved to 2 elements:
+        1) <button type="button" aria-label="Next page" class="hm-orders-icon-control">…</button> aka getByRole('button', { name: 'Next page' }).first()
+        2) <button type="button" aria-label="Next page">…</button> aka getByRole('region', { name: 'Orders list' }).getByRole('button', { name: 'Next page' })
+
+    Call log:
+      - waiting for locator('main').last().getByRole('button', { name: 'Next page' })
+
+
+      108 |     await page.waitForTimeout(1500);
+      109 |     const p1 = await op.rows.allInnerTexts();
+    > 110 |     await op.main.getByRole('button', { name: 'Next page' }).click();
+          |                                                              ^
+      111 |     await page.waitForTimeout(1500);
+      112 |     const p2 = await op.rows.allInnerTexts();
+      113 |     expect.soft(p1.length).toBe(Math.min(10, total));
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\11_orders.spec.ts:110:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\11_orders-A-List-tabs-sear-57753--per-page-pager-of-N-server-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\11_orders-A-List-tabs-sear-57753--per-page-pager-of-N-server-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\11_orders-A-List-tabs-sear-57753--per-page-pager-of-N-server-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\11_orders-A-List-tabs-sear-57753--per-page-pager-of-N-server-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [D1] › tests\11_orders.spec.ts:151:3 › B. Order window › OR-B01 Paid + Due = Total; items = subtotal, for 5 orders 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "ORD-S-1792999428214869 (delivered): paid 0 + due 1100 ≠ total 2100",
+    + ]
+
+      164 |     }
+      165 |     if (bad.length) reportBug({ key: 'B01-money', severity: 'High', title: 'Order window money figures do not add up', steps: ['Orders', 'Open the orders listed'], expected: 'Paid + Due = Total, and Total = server grand_total', actual: bad.join('; ') });
+    > 166 |     expect.soft(bad).toEqual([]);
+          |                      ^
+      167 |   });
+      168 |
+      169 |   test('OR-B02 POS order time is the real time, not 12:00 AM', async ({ page, api }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\11_orders.spec.ts:166:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\11_orders-B-Order-window-O-da787-items-subtotal-for-5-orders-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\11_orders-B-Order-window-O-da787-items-subtotal-for-5-orders-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\11_orders-B-Order-window-O-da787-items-subtotal-for-5-orders-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\11_orders-B-Order-window-O-da787-items-subtotal-for-5-orders-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [D1] › tests\12_customers.spec.ts:30:3 › A. List, chips, search › CU-A01 subtitle = All = server; channel chips add up @primary 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 36
+
+      36 |     test.info().annotations.push({ type: 'facts', description: JSON.stringify({ subtitle: sub, chips, server }) });
+      37 |     expect.soft(sub).toBe(chips.All);
+    > 38 |     expect.soft(chips.All).toBe(server);
+         |                            ^
+      39 |     const channels = (chips.POS ?? 0) + (chips.Website ?? 0) + (chips.Social ?? 0);
+      40 |     if (channels !== chips.All) test.info().annotations.push({ type: 'facts', description: `POS + Website + Social = ${channels} vs All ${chips.All} (a customer can buy on several channels: rule not stated on screen)` });
+      41 |   });
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\12_customers.spec.ts:38:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\12_customers-A-List-chips--fcc54-hannel-chips-add-up-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\12_customers-A-List-chips--fcc54-hannel-chips-add-up-primary-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\12_customers-A-List-chips--fcc54-hannel-chips-add-up-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\12_customers-A-List-chips--fcc54-hannel-chips-add-up-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [D1] › tests\12_customers.spec.ts:54:3 › A. List, chips, search › CU-A03 search: phone, last 4, +880, name, email, %, SKU, <b> 
+
+    TypeError: Cannot read properties of undefined (reading 'phone')
+
+      60 |     const count = async (q: string) => { await cp.doSearch(q); return cp.rows.filter({ hasNot: page.getByText(/No customers/i) }).count(); };
+      61 |     const res: Record<string, number> = {};
+    > 62 |     for (const q of [c.phone!, c.phone!.slice(-4), `+880${c.phone!.slice(1)}`, c.name.split(' ')[0], '%', 'SKU-180', '<b>x</b>']) res[q] = await count(q);
+         |                        ^
+      63 |     test.info().annotations.push({ type: 'facts', description: JSON.stringify(res) });
+      64 |     expect.soft(res[c.phone!], 'full phone').toBeGreaterThanOrEqual(1);
+      65 |     expect.soft(res[`+880${c.phone!.slice(1)}`], '+880 form').toBeGreaterThanOrEqual(1);
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\12_customers.spec.ts:62:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\12_customers-A-List-chips--b261a-ast-4-880-name-email-SKU-b--D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\12_customers-A-List-chips--b261a-ast-4-880-name-email-SKU-b--D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\12_customers-A-List-chips--b261a-ast-4-880-name-email-SKU-b--D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\12_customers-A-List-chips--b261a-ast-4-880-name-email-SKU-b--D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [D1] › tests\12_customers.spec.ts:128:3 › B. Customer window › CU-B03 Call / WhatsApp links use the customer number (not opened) 
+
+    TypeError: Cannot read properties of undefined (reading 'phone')
+
+      130 |     const cp = new CustomersPage(page);
+      131 |     await cp.goto();
+    > 132 |     await cp.doSearch(String(c.phone));
+          |                                ^
+      133 |     await cp.row(c.name).first().getByRole('button', { name: 'Actions' }).click();
+      134 |     const call = await cp.row(c.name).first().getByRole('link', { name: 'Call' }).getAttribute('href');
+      135 |     const wa = await cp.row(c.name).first().getByRole('link', { name: 'WhatsApp' }).getAttribute('href');
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\12_customers.spec.ts:132:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\12_customers-B-Customer-wi-cc3de-customer-number-not-opened--D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\12_customers-B-Customer-wi-cc3de-customer-number-not-opened--D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\12_customers-B-Customer-wi-cc3de-customer-number-not-opened--D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\12_customers-B-Customer-wi-cc3de-customer-number-not-opened--D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [D1] › tests\12_customers.spec.ts:143:3 › B. Customer window › CU-B05 "Create Order for Customer" pre-fills the order (not saved) 
+
+    TypeError: Cannot read properties of undefined (reading 'phone')
+
+      145 |     const cp = new CustomersPage(page);
+      146 |     await cp.goto();
+    > 147 |     await cp.doSearch(String(c.phone));
+          |                                ^
+      148 |     const d = await cp.openDetails(c.name);
+      149 |     await d.getByRole('link', { name: /Create Order for Customer|New order/ }).first().click();
+      150 |     await page.waitForTimeout(3500);
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\12_customers.spec.ts:147:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\12_customers-B-Customer-wi-a5241--fills-the-order-not-saved--D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\12_customers-B-Customer-wi-a5241--fills-the-order-not-saved--D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\12_customers-B-Customer-wi-a5241--fills-the-order-not-saved--D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\12_customers-B-Customer-wi-a5241--fills-the-order-not-saved--D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [D1] › tests\12_customers.spec.ts:239:3 › D. Consistency › CU-D01 total customer due = Dashboard "Customer due" 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 15128
+
+      245 |     const shown = parseMoney(dash.match(/Customer due\D{0,20}(৳[\d,.]+)/i)?.[1]);
+      246 |     test.info().annotations.push({ type: 'facts', description: `Σ customer due (API, ${rows.length} customers) ৳${sum}; Dashboard "Customer due" ৳${shown}` });
+    > 247 |     if (!isNaN(shown)) expect.soft(Math.round(shown)).toBe(Math.round(sum));
+          |                                                       ^
+      248 |   });
+      249 |   test('CU-D03 global search by phone finds the customer; a SKU does not', async ({ page, api }) => {
+      250 |     const c = (await customers(api)).rows.find((x) => x.phone)!;
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\12_customers.spec.ts:247:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\12_customers-D-Consistency-72801-due-Dashboard-Customer-due--D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\12_customers-D-Consistency-72801-due-Dashboard-Customer-due--D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\12_customers-D-Consistency-72801-due-Dashboard-Customer-due--D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\12_customers-D-Consistency-72801-due-Dashboard-Customer-due--D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [D1] › tests\12_customers.spec.ts:249:3 › D. Consistency › CU-D03 global search by phone finds the customer; a SKU does not 
+
+    TypeError: Cannot read properties of undefined (reading 'phone')
+
+      251 |     await gotoAdmin(page, '/admin');
+      252 |     const box = page.getByRole('textbox', { name: 'Global search' });
+    > 253 |     await box.fill(String(c.phone));
+          |                             ^
+      254 |     await page.waitForTimeout(2000);
+      255 |     const byPhone = (await page.locator('body').innerText()).includes(c.name);
+      256 |     await box.fill('SKU-180');
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\12_customers.spec.ts:253:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\12_customers-D-Consistency-3fdb7-the-customer-a-SKU-does-not-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\12_customers-D-Consistency-3fdb7-the-customer-a-SKU-does-not-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\12_customers-D-Consistency-3fdb7-the-customer-a-SKU-does-not-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\12_customers-D-Consistency-3fdb7-the-customer-a-SKU-does-not-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [D1] › tests\14_pos.spec.ts:21:3 › A. First look and search › PS-A01 outlet = Main Branch, only active stores, date = today @primary 
+
+    Error: "N available" = tiles
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 12
+    Received: 19
+
+      29 |     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
+      30 |     expect.soft(await pos.dateBox().inputValue().catch(() => today)).toBe(today);
+    > 31 |     expect.soft(await pos.availableCount(), '"N available" = tiles').toBe(await pos.page.getByRole('region', { name: 'Products' }).getByRole('button', { name: /^Add / }).count());
+         |                                                                      ^
+      32 |   });
+      33 |
+      34 |   test('PS-A02 tile price / stock = products API; variants never ৳0', async ({ page, api }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\14_pos.spec.ts:31:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\14_pos-A-First-look-and-se-93a80-e-stores-date-today-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\14_pos-A-First-look-and-se-93a80-e-stores-date-today-primary-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\14_pos-A-First-look-and-se-93a80-e-stores-date-today-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\14_pos-A-First-look-and-se-93a80-e-stores-date-today-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [D1] › tests\15_pos2.spec.ts:48:3 › A. Catalogue › P2-A03 sort by price is numeric ───────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 3
+
+    @@ -1,18 +1,18 @@
+      Array [
+        0,
+    -   19.98,
+    +   100,
+        50,
+        95,
+    -   100,
+    +   350,
+    +   19.98,
+        100,
+        100,
+        290,
+        300,
+        300,
+        300,
+    -   350,
+        350,
+        350,
+        450,
+        500,
+        500,
+
+      55 |       const sorted = [...prices].sort((a, b) => dir * (a - b));
+      56 |       if (JSON.stringify(prices) !== JSON.stringify(sorted)) reportBug({ key: `A03-sort-${dir}`, severity: 'Low', title: `POS 2 sort "${label}" is not in price order`, steps: ['POS 2', `Sort: ${label}`], expected: 'Prices in numeric order', actual: prices.slice(0, 12).join(', ') });
+    > 57 |       expect.soft(prices).toEqual(sorted);
+         |                           ^
+      58 |     }
+      59 |   });
+      60 |
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\15_pos2.spec.ts:57:27
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 4
+
+    @@ -4,18 +4,18 @@
+        500,
+        500,
+        450,
+        350,
+        350,
+    -   350,
+        300,
+        300,
+        300,
+        290,
+    -   100,
+        100,
+        100,
+    -   95,
+    -   50,
+        19.98,
+        0,
+    +   100,
+    +   50,
+    +   95,
+    +   350,
+      ]
+
+      55 |       const sorted = [...prices].sort((a, b) => dir * (a - b));
+      56 |       if (JSON.stringify(prices) !== JSON.stringify(sorted)) reportBug({ key: `A03-sort-${dir}`, severity: 'Low', title: `POS 2 sort "${label}" is not in price order`, steps: ['POS 2', `Sort: ${label}`], expected: 'Prices in numeric order', actual: prices.slice(0, 12).join(', ') });
+    > 57 |       expect.soft(prices).toEqual(sorted);
+         |                           ^
+      58 |     }
+      59 |   });
+      60 |
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\15_pos2.spec.ts:57:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\15_pos2-A-Catalogue-P2-A03-sort-by-price-is-numeric-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\15_pos2-A-Catalogue-P2-A03-sort-by-price-is-numeric-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\15_pos2-A-Catalogue-P2-A03-sort-by-price-is-numeric-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\15_pos2-A-Catalogue-P2-A03-sort-by-price-is-numeric-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [D1] › tests\15_pos2.spec.ts:101:3 › B. Cart › P2-B01/B02 same item twice = one line; adding above stock is blocked 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 300
+    Received: 600
+
+      110 |     const price = Number(one.retail_price);
+      111 |     if (total > price) reportBug({ key: 'B02-oversell', severity: 'High', title: 'POS 2 lets a 1-unit product be added twice', steps: ['POS 2', `Add "${one.name}" (1 in stock) twice`], expected: 'Second add blocked with a message', actual: `Cart total ৳${total} (= ${total / price} units)` });
+    > 112 |     expect.soft(total).toBe(price);
+          |                        ^
+      113 |   });
+      114 |
+      115 |   test('P2-B03 retail → wholesale reprices; never ৳0', async ({ page }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\15_pos2.spec.ts:112:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\15_pos2-B-Cart-P2-B01-B02--ccdb2-ding-above-stock-is-blocked-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\15_pos2-B-Cart-P2-B01-B02--ccdb2-ding-above-stock-is-blocked-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\15_pos2-B-Cart-P2-B01-B02--ccdb2-ding-above-stock-is-blocked-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\15_pos2-B-Cart-P2-B01-B02--ccdb2-ding-above-stock-is-blocked-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [D1] › tests\16_social_orders.spec.ts:52:3 › A. Form and search › SO-A03 branch availability = Inventory 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "33"
+    Received string:    "Branch availability"
+
+      57 |     const p = ((await api.get<any>('/admin/products?page=1&per_page=100')).json?.data ?? []).find((x: any) => x.name === 'QA100');
+      58 |     test.info().annotations.push({ type: 'facts', description: `panel "${panel.slice(0, 160)}"; API available ${p?.available_stock}` });
+    > 59 |     expect.soft(panel).toContain(String(p?.available_stock));
+         |                        ^
+      60 |   });
+      61 |
+      62 |   test('SO-A04 district list matches the other forms', async ({ page }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\16_social_orders.spec.ts:59:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\16_social_orders-A-Form-an-70dde-anch-availability-Inventory-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\16_social_orders-A-Form-an-70dde-anch-availability-Inventory-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\16_social_orders-A-Form-an-70dde-anch-availability-Inventory-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\16_social_orders-A-Form-an-70dde-anch-availability-Inventory-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [D1] › tests\16_social_orders.spec.ts:76:3 › A. Form and search › SO-A06/A07 required fields and phone checks happen before saving 
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('main').last().getByPlaceholder('01XXXXXXXXX').first()
+        - locator resolved to <input value="" type="tel" required="" autocomplete="tel" inputmode="numeric" name="mobile_number" placeholder="01XXXXXXXXX"/>
+        - fill("01700000301")
+      - attempting fill action
+        2 × waiting for element to be visible, enabled and editable
+          - element is not visible
+        - retrying fill action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and editable
+          - element is not visible
+        - retrying fill action
+          - waiting 100ms
+        29 × waiting for element to be visible, enabled and editable
+           - element is not visible
+         - retrying fill action
+           - waiting 500ms
+
+
+       at ..\pages\SalesPages.ts:420
+
+      418 |   }
+      419 |   async delivery(f: { phone?: string; name?: string; district?: string; address?: string; email?: string }) {
+    > 420 |     if (f.phone !== undefined) await this.main.getByPlaceholder('01XXXXXXXXX').first().fill(f.phone);
+          |                                                                                        ^
+      421 |     if (f.name !== undefined) await this.main.getByRole('textbox', { name: 'Customer name *' }).fill(f.name);
+      422 |     if (f.district) await this.main.getByRole('combobox', { name: 'District *' }).selectOption({ label: f.district });
+      423 |     if (f.address !== undefined) await this.main.getByRole('textbox', { name: 'Street address *' }).fill(f.address);
+        at SocialOrderPage.delivery (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\SalesPages.ts:420:88)
+        at validDelivery (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\16_social_orders.spec.ts:21:12)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\16_social_orders.spec.ts:88:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\16_social_orders-A-Form-an-6f8c1-checks-happen-before-saving-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\16_social_orders-A-Form-an-6f8c1-checks-happen-before-saving-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\16_social_orders-A-Form-an-6f8c1-checks-happen-before-saving-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\16_social_orders-A-Form-an-6f8c1-checks-happen-before-saving-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [D1] › tests\16_social_orders.spec.ts:152:3 › A. Form and search › SO-A13 an existing customer phone offers "Use Customer" 
+
+    TypeError: (intermediate value)(intermediate value)(intermediate value).find is not a function
+
+      151 |
+      152 |   test('SO-A13 an existing customer phone offers "Use Customer"', async ({ page, api }) => {
+    > 153 |     const c = ((await api.get<any>('/admin/customers?page=1&per_page=20')).json?.data ?? []).find((x: any) => x.phone);
+          |                                                                                              ^
+      154 |     const so = new SocialOrderPage(page);
+      155 |     await so.goto();
+      156 |     await so.delivery({ phone: String(c.phone) });
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\16_social_orders.spec.ts:153:94
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\16_social_orders-A-Form-an-ca9e9--phone-offers-Use-Customer--D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\16_social_orders-A-Form-an-ca9e9--phone-offers-Use-Customer--D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\16_social_orders-A-Form-an-ca9e9--phone-offers-Use-Customer--D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\16_social_orders-A-Form-an-ca9e9--phone-offers-Use-Customer--D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [D1] › tests\17_reports_reconciliation.spec.ts:29:1 › RP2-H01/H02 Orders KPI = Orders report = orders data (last 30 days) @primary 
+
+    Error: Sales Summary = Orders report
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 11
+    Received: 10
+
+      41 |   const mismatch = salesOrders !== reportOrders || (salesOrders !== byOrderDate && salesOrders !== byCreated);
+      42 |   retest('TJB-15', mismatch ? 'Still Failing' : 'Fixed', JSON.stringify(facts));
+    > 43 |   expect.soft(salesOrders, 'Sales Summary = Orders report').toBe(reportOrders);
+         |                                                             ^
+      44 | });
+      45 |
+      46 | test('RP2-H03 Returns report refund = Σ Returns Ledger refunds; rate ≤ 100%', async ({ page, api }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\17_reports_reconciliation.spec.ts:43:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\17_reports_reconciliation--9af67-s-data-last-30-days-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\17_reports_reconciliation--9af67-s-data-last-30-days-primary-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\17_reports_reconciliation--9af67-s-data-last-30-days-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\17_reports_reconciliation--9af67-s-data-last-30-days-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15 failed
+    [D1] › tests\11_orders.spec.ts:103:3 › A. List, tabs, search › OR-A06 rows per page, pager, "of N" = server 
+    [D1] › tests\11_orders.spec.ts:151:3 › B. Order window › OR-B01 Paid + Due = Total; items = subtotal, for 5 orders 
+    [D1] › tests\12_customers.spec.ts:30:3 › A. List, chips, search › CU-A01 subtitle = All = server; channel chips add up @primary 
+    [D1] › tests\12_customers.spec.ts:54:3 › A. List, chips, search › CU-A03 search: phone, last 4, +880, name, email, %, SKU, <b> 
+    [D1] › tests\12_customers.spec.ts:128:3 › B. Customer window › CU-B03 Call / WhatsApp links use the customer number (not opened) 
+    [D1] › tests\12_customers.spec.ts:143:3 › B. Customer window › CU-B05 "Create Order for Customer" pre-fills the order (not saved) 
+    [D1] › tests\12_customers.spec.ts:239:3 › D. Consistency › CU-D01 total customer due = Dashboard "Customer due" 
+    [D1] › tests\12_customers.spec.ts:249:3 › D. Consistency › CU-D03 global search by phone finds the customer; a SKU does not 
+    [D1] › tests\14_pos.spec.ts:21:3 › A. First look and search › PS-A01 outlet = Main Branch, only active stores, date = today @primary 
+    [D1] › tests\15_pos2.spec.ts:48:3 › A. Catalogue › P2-A03 sort by price is numeric ─────────────
+    [D1] › tests\15_pos2.spec.ts:101:3 › B. Cart › P2-B01/B02 same item twice = one line; adding above stock is blocked 
+    [D1] › tests\16_social_orders.spec.ts:52:3 › A. Form and search › SO-A03 branch availability = Inventory 
+    [D1] › tests\16_social_orders.spec.ts:76:3 › A. Form and search › SO-A06/A07 required fields and phone checks happen before saving 
+    [D1] › tests\16_social_orders.spec.ts:152:3 › A. Form and search › SO-A13 an existing customer phone offers "Use Customer" 
+    [D1] › tests\17_reports_reconciliation.spec.ts:29:1 › RP2-H01/H02 Orders KPI = Orders report = orders data (last 30 days) @primary 
+  78 skipped
+  69 passed (10.6m)
+  markdown bug report → latest\bugs\section_11_orders.md
+  markdown bug report → latest\bugs\section_12_customers.md
+  markdown bug report → latest\bugs\section_13_returns_exchanges.md
+  markdown bug report → latest\bugs\section_14_pos.md
+  markdown bug report → latest\bugs\section_15_pos2.md
+  markdown bug report → latest\bugs\section_16_social_orders.md
+  markdown bug report → latest\bugs\section_17_reports_reconciliation.md
+  markdown bug report → latest\bugs\section_18_action_center_followups.md

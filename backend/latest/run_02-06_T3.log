@@ -1,0 +1,940 @@
+  RUN_ID T3: SW records are named "SW … T3"
+  ! auth/staff.json missing: permission tests will be skipped (npm run auth:staff).
+
+Running 171 tests using 1 worker
+
+  ok   1 [D1] › tests\02_inventory.spec.ts:75:3 › A. Stock list › IN-A01 Available = Physical − Reserved; list = API = product docket @primary (3.2s)
+  ok   2 [D1] › tests\02_inventory.spec.ts:93:3 › A. Stock list › IN-A02 chips follow their rule; counts vs Flow, Dashboard, Action Center (8.3s)
+  ok   3 [D1] › tests\02_inventory.spec.ts:112:3 › A. Stock list › IN-A03 over-reserved product shown as Out, never negative (5.3s)
+  x    4 [D1] › tests\02_inventory.spec.ts:123:3 › A. Stock list › IN-A04 Grouped vs Sheet same numbers; numeric sort on Available (7.5s)
+  x    5 [D1] › tests\02_inventory.spec.ts:143:3 › A. Stock list › IN-A05 search by name, SKU, barcode (scan + Enter), unknown, % (10.6s)
+  ok   6 [D1] › tests\02_inventory.spec.ts:163:3 › A. Stock list › IN-A06 row actions open the right form for the right product (12.2s)
+  x    7 [D1] › tests\02_inventory.spec.ts:182:3 › A. Stock list › IN-A07 Export CSV: rows = screen, numbers match, leading zeros @primary (6.3s)
+  ok   8 [D1] › tests\02_inventory.spec.ts:201:3 › A. Stock list › IN-A08 archived product: shown? rule recorded (6.0s)
+  x    9 [D1] › tests\02_inventory.spec.ts:210:3 › A. Stock list › IN-A09 Expand branch stock shows branch numbers equal to the row (7.9s)
+  ok  10 [D1] › tests\02_inventory.spec.ts:236:3 › B. Inventory Flow › IN-B01 KPI tiles vs API rows (4.2s)
+  ok  11 [D1] › tests\02_inventory.spec.ts:248:3 › B. Inventory Flow › IN-B02 alert filters and saved workspaces: list agrees with count (14.3s)
+  ok  12 [D1] › tests\02_inventory.spec.ts:269:3 › B. Inventory Flow › IN-B03 location / category / search combine (AND) (6.7s)
+  x   13 [D1] › tests\02_inventory.spec.ts:283:3 › B. Inventory Flow › IN-B04 Move Stock with one active store says what is missing (9.9s)
+  ok  14 [D1] › tests\02_inventory.spec.ts:297:3 › B. Inventory Flow › IN-B05 receive from a Flow row → Flow updates without reload (25.5s)
+  x   15 [D1] › tests\02_inventory.spec.ts:319:3 › B. Inventory Flow › IN-B06 Recent Stock Activity has no "+0 / 0" lines (3.1s)
+  ok  16 [D1] › tests\02_inventory.spec.ts:330:3 › B. Inventory Flow › IN-B07 density options and Export keep the same data (4.8s)
+  x   17 [D1] › tests\02_inventory.spec.ts:349:3 › C. Receive Stock › IN-C01 receive via the row "Receive stock" link (24.1s)
+  ok  18 [D1] › tests\02_inventory.spec.ts:376:3 › C. Receive Stock › IN-C02 quantity 0, −5, 2.5, abc, empty, 1e3, 999999999 refused (Adjust +) (51.7s)
+  ok  19 [D1] › tests\02_inventory.spec.ts:396:3 › C. Receive Stock › IN-C03 double-click Confirm makes one movement (8.4s)
+  -   20 [D1] › tests\02_inventory.spec.ts:410:8 › C. Receive Stock › IN-C04 receive per variant
+  -   21 [D1] › tests\02_inventory.spec.ts:413:8 › C. Receive Stock › IN-C05 receive at a different cost (weighted average vs last price, M1-02)
+  -   22 [D1] › tests\02_inventory.spec.ts:416:8 › C. Receive Stock › IN-C06 receive into an archived product
+  -   23 [D1] › tests\02_inventory.spec.ts:419:8 › C. Receive Stock › IN-C07 Finance: payable / Money Out created by a receipt
+  ok  24 [D1] › tests\02_inventory.spec.ts:426:3 › D. Adjust Stock and Batch Purge › IN-D01 Change product opens the product picker (4.5s)
+  ok  25 [D1] › tests\02_inventory.spec.ts:436:3 › D. Adjust Stock and Batch Purge › IN-D02 pre-filled −1 is never submitted silently (9.0s)
+  x   26 [D1] › tests\02_inventory.spec.ts:456:3 › D. Adjust Stock and Batch Purge › IN-D03 −2 Damaged and +1 count: preview = result, movements, activity log (17.1s)
+  ok  27 [D1] › tests\02_inventory.spec.ts:479:3 › D. Adjust Stock and Batch Purge › IN-D04 over-write-off refused with a clear message (5.8s)
+  x   28 [D1] › tests\02_inventory.spec.ts:495:3 › D. Adjust Stock and Batch Purge › IN-D05 quantity 0, 2.5, abc, 1e3, huge refused (54.4s)
+  ok  29 [D1] › tests\02_inventory.spec.ts:512:3 › D. Adjust Stock and Batch Purge › IN-D06 reason "Other" needs a note (30.5s)
+  ok  30 [D1] › tests\02_inventory.spec.ts:526:3 › D. Adjust Stock and Batch Purge › IN-D07 double-click Submit: one adjustment (8.7s)
+  x   31 [D1] › tests\02_inventory.spec.ts:538:3 › D. Adjust Stock and Batch Purge › IN-D08 Batch Purge & Write-off link opens a purge workflow (8.1s)
+  -   32 [D1] › tests\02_inventory.spec.ts:551:8 › D. Adjust Stock and Batch Purge › IN-D09 adjustment on a variant
+  ok  33 [D1] › tests\02_inventory.spec.ts:555:3 › D. Adjust Stock and Batch Purge › IN-D10 two tabs adjust the same product at once: both applied (8.3s)
+  x   34 [D1] › tests\02_inventory.spec.ts:576:3 › E. Defective & Usage › IN-E01 Defective & Usage page exists (4.0s)
+  -   35 [D1] › tests\02_inventory.spec.ts:585:10 › E. Defective & Usage › IN-E02 supplier refunded / claim status
+  -   36 [D1] › tests\02_inventory.spec.ts:585:10 › E. Defective & Usage › IN-E03 employee usage and factory return
+  -   37 [D1] › tests\02_inventory.spec.ts:585:10 › E. Defective & Usage › IN-E04 invalid quantities refused
+  -   38 [D1] › tests\02_inventory.spec.ts:585:10 › E. Defective & Usage › IN-E05 register filters, totals, export
+  -   39 [D1] › tests\02_inventory.spec.ts:585:10 › E. Defective & Usage › IN-E06 dispositions in Reports as a loss
+  ok  40 [D1] › tests\02_inventory.spec.ts:593:3 › F. Store Transfers › IN-F01 with one active store the page says what is missing (2.3s)
+  -   41 [D1] › tests\02_inventory.spec.ts:606:10 › F. Store Transfers › IN-F02 request → accept → out for delivery → receive
+  -   42 [D1] › tests\02_inventory.spec.ts:606:10 › F. Store Transfers › IN-F03 receive directly from Accepted
+  -   43 [D1] › tests\02_inventory.spec.ts:606:10 › F. Store Transfers › IN-F04 over-transfer, double accept, cancel at each stage
+  -   44 [D1] › tests\02_inventory.spec.ts:606:10 › F. Store Transfers › IN-F05 transfer one variant
+  -   45 [D1] › tests\02_inventory.spec.ts:606:10 › F. Store Transfers › IN-F06 sell transferred units before receive
+  -   46 [D1] › tests\02_inventory.spec.ts:606:10 › F. Store Transfers › IN-F07 Activity Log names the transfer at both ends
+  x   47 [D1] › tests\02_inventory.spec.ts:614:3 › G. Movements and reservations › IN-G01 Σ movements = physical for SW INV Tee (4.0s)
+  -   48 [D1] › tests\02_inventory.spec.ts:623:10 › G. Movements and reservations › IN-G02 Social order reserve → ship → deliver
+  -   49 [D1] › tests\02_inventory.spec.ts:623:10 › G. Movements and reservations › IN-G03 cancel releases reservation once
+  -   50 [D1] › tests\02_inventory.spec.ts:623:10 › G. Movements and reservations › IN-G04 return / exchange labels (B4-18)
+  -   51 [D1] › tests\02_inventory.spec.ts:623:10 › G. Movements and reservations › IN-G05 POS sale movement names the order
+  -   52 [D1] › tests\02_inventory.spec.ts:623:10 › G. Movements and reservations › IN-G07 refused delivery restocks once
+  -   53 [D1] › tests\02_inventory.spec.ts:623:10 › G. Movements and reservations › IN-G08 over-reserved after write-off of reserved units
+  -   54 [D1] › tests\02_inventory.spec.ts:627:8 › G. Movements and reservations › IN-G06 two tabs sell the last unit at the same time
+  ok  55 [D1] › tests\02_inventory.spec.ts:630:3 › G. Movements and reservations › IN-G09 low-stock threshold per product (2.2s)
+  ok  56 [D1] › tests\02_inventory.spec.ts:639:3 › H. Reconciliation and I. Permissions › IN-H01 5 products: Inventory list = Flow = product docket = API (11.4s)
+  -   57 [D1] › tests\02_inventory.spec.ts:652:3 › H. Reconciliation and I. Permissions › IN-I01 staff can adjust / write off?
+  ok  58 [D1] › tests\02_inventory.spec.ts:657:3 › H. Reconciliation and I. Permissions › IN-I02 inventory API leaks no secrets (2.9s)
+  -   59 [D1] › tests\02_inventory.spec.ts:666:3 › M. Mobile › IN-M01 inventory list on a phone @mobile
+  -   60 [D1] › tests\02_inventory.spec.ts:674:3 › M. Mobile › IN-M02 Flow on a phone @mobile
+  -   61 [D1] › tests\02_inventory.spec.ts:682:3 › M. Mobile › IN-M03 Adjust form on a phone: picker visible, keypad, submit reachable, preview @mobile
+  -   62 [D1] › tests\02_inventory.spec.ts:697:8 › M. Mobile › IN-M04 camera / Bluetooth scan into search @mobile
+  -   63 [D1] › tests\02_inventory.spec.ts:700:3 › M. Mobile › IN-M05 Android Back with the Movements panel open @mobile
+  -   64 [D1] › tests\02_inventory.spec.ts:708:8 › M. Mobile › IN-M06 Batch Purge table on a phone @mobile
+  -   65 [D1] › tests\02_inventory.spec.ts:711:8 › M. Mobile › IN-M07 Transfers on a phone (2 stores) @mobile
+  ok  66 [D1] › tests\03_promotions.spec.ts:73:3 › A. Create: validation › PM-A01 title: required, spaces, long, <b>, Bangla (42.2s)
+  ok  67 [D1] › tests\03_promotions.spec.ts:92:3 › A. Create: validation › PM-A02 coupon code: empty, lowercase, duplicate (any case), emoji, spaces (34.9s)
+  ok  68 [D1] › tests\03_promotions.spec.ts:110:3 › A. Create: validation › PM-A03 percentage bounds (1.4m)
+  ok  69 [D1] › tests\03_promotions.spec.ts:128:3 › A. Create: validation › PM-A04 fixed amount: 0, > product price, negative, huge (37.6s)
+  ok  70 [D1] › tests\03_promotions.spec.ts:145:3 › A. Create: validation › PM-A05 dates: end < start refused; future start shown as Scheduled (10.2s)
+  ok  71 [D1] › tests\03_promotions.spec.ts:172:3 › A. Create: validation › PM-A06 Selected products / subcategories with none selected is refused (30.7s)
+  ok  72 [D1] › tests\03_promotions.spec.ts:184:3 › A. Create: validation › PM-A07 double-click Create makes one promotion (7.5s)
+  ok  73 [D1] › tests\03_promotions.spec.ts:196:3 › A. Create: validation › PM-A08 description 2,000 chars and <script> stay text (21.2s)
+  ok  74 [D1] › tests\03_promotions.spec.ts:211:3 › B. List, edit, pause, activate › PM-B01 list shows type, code, value, scope, status, uses and dates (3.0s)
+  ok  75 [D1] › tests\03_promotions.spec.ts:223:3 › B. List, edit, pause, activate › PM-B02 filters and search by title and code (6.9s)
+  -   76 [D1] › tests\03_promotions.spec.ts:238:8 › B. List, edit, pause, activate › PM-B03 edit value while a POS 2 / Social cart holds the coupon (T3-02)
+  -   77 [D1] › tests\03_promotions.spec.ts:241:8 › B. List, edit, pause, activate › PM-B04 pause a coupon after it was applied, then complete the sale (T3-01)
+  ok  78 [D1] › tests\03_promotions.spec.ts:245:3 › B. List, edit, pause, activate › PM-B05 quick Activate / Pause / Activate and two tabs: final state correct (12.0s)
+  ok  79 [D1] › tests\03_promotions.spec.ts:271:3 › B. List, edit, pause, activate › PM-B06 expired promotion shown Expired, not applied (3.1s)
+  ok  80 [D1] › tests\03_promotions.spec.ts:282:3 › B. List, edit, pause, activate › PM-B07 delete is offered: unused SW promotion can be deleted (6.5s)
+  ok  81 [D1] › tests\03_promotions.spec.ts:295:3 › B. List, edit, pause, activate › PM-B08 Activity Log lines for create / pause / activate (4.5s)
+  ok  82 [D1] › tests\03_promotions.spec.ts:305:3 › C. Public Sale applied automatically › PM-C01 active 10% sale on SW PROMO A shows ৳450 on the POS tile (22.9s)
+  -   83 [D1] › tests\03_promotions.spec.ts:329:10 › C. Public Sale applied automatically › PM-C02 sell with the sale in POS / POS 2 / Social; Reports and Finance count it once
+  -   84 [D1] › tests\03_promotions.spec.ts:329:10 › C. Public Sale applied automatically › PM-C03 two sales on one product: highest wins
+  -   85 [D1] › tests\03_promotions.spec.ts:329:10 › C. Public Sale applied automatically › PM-C04 sale on subcategories
+  -   86 [D1] › tests\03_promotions.spec.ts:329:10 › C. Public Sale applied automatically › PM-C05 sale on a variant product
+  -   87 [D1] › tests\03_promotions.spec.ts:329:10 › C. Public Sale applied automatically › PM-C06 sale + manual discount / coupon stacking
+  -   88 [D1] › tests\03_promotions.spec.ts:329:10 › C. Public Sale applied automatically › PM-C07 sale in POS 2 wholesale mode
+  -   89 [D1] › tests\03_promotions.spec.ts:329:10 › C. Public Sale applied automatically › PM-C08 discount below cost warning
+  -   90 [D1] › tests\03_promotions.spec.ts:338:10 › D. Coupon › PM-D01 apply SWCODE in Social, POS 2, POS
+  -   91 [D1] › tests\03_promotions.spec.ts:338:10 › D. Coupon › PM-D02 lowercase / wrong / paused / expired / future codes give clear messages
+  -   92 [D1] › tests\03_promotions.spec.ts:338:10 › D. Coupon › PM-D03 ৳100 coupon on a ৳19.98 item
+  -   93 [D1] › tests\03_promotions.spec.ts:338:10 › D. Coupon › PM-D04 use count and limits
+  -   94 [D1] › tests\03_promotions.spec.ts:338:10 › D. Coupon › PM-D05 change customer / quantity after applying (P5-02)
+  -   95 [D1] › tests\03_promotions.spec.ts:338:10 › D. Coupon › PM-D06 cancel / return an order that used a coupon
+  -   96 [D1] › tests\03_promotions.spec.ts:338:10 › D. Coupon › PM-D07 brute force 20 wrong codes
+  -   97 [D1] › tests\03_promotions.spec.ts:347:10 › E. Reports and Finance › PM-E01 Reports > Promotions after sales
+  -   98 [D1] › tests\03_promotions.spec.ts:347:10 › E. Reports and Finance › PM-E02 Finance Discounts = Reports = order fields
+  -   99 [D1] › tests\03_promotions.spec.ts:347:10 › E. Reports and Finance › PM-E03 ROI / lift has no NaN
+  -  100 [D1] › tests\03_promotions.spec.ts:355:3 › M. Mobile › PM-M01 list on a phone: dates and status visible @mobile
+  -  101 [D1] › tests\03_promotions.spec.ts:366:3 › M. Mobile › PM-M02 create form on a phone: fits, keypad, Create reachable @mobile
+  -  102 [D1] › tests\03_promotions.spec.ts:378:8 › M. Mobile › PM-M03 apply a coupon in Social Orders on a phone @mobile
+  -  103 [D1] › tests\03_promotions.spec.ts:381:3 › M. Mobile › PM-M04 POS tiles show prices unclipped on a phone @mobile
+  -  104 [D1] › tests\03_promotions.spec.ts:388:3 › M. Mobile › PM-M05 Android Back in the create form @mobile
+  x  105 [D1] › tests\04_delivery_charge.spec.ts:21:3 › A. Read and display › DC-A01 page values = API values @primary (2.9s)
+  ok 106 [D1] › tests\04_delivery_charge.spec.ts:36:3 › A. Read and display › DC-A02 "Couriers Active" tile shows the real status (2.4s)
+  ok 107 [D1] › tests\04_delivery_charge.spec.ts:49:3 › A. Read and display › DC-A03 "63 Districts" vs the Social order district list (3.9s)
+  ok 108 [D1] › tests\04_delivery_charge.spec.ts:56:3 › A. Read and display › DC-A04 "Active at Checkout" badge vs storefront (2.5s)
+  ok 109 [D1] › tests\04_delivery_charge.spec.ts:69:3 › B. Validation › DC-B01 inside: empty, −10, abc, 0.5, 80.555, 1e3, huge (not saved unless the button allows it) (18.6s)
+  ok 110 [D1] › tests\04_delivery_charge.spec.ts:94:3 › B. Validation › DC-B02 outside lower than inside: rule shown (2.5s)
+  x  111 [D1] › tests\04_delivery_charge.spec.ts:102:3 › B. Validation › DC-B03 presets and typing update field, tile and Live Checkout Preview (3.0s)
+  ok 112 [D1] › tests\04_delivery_charge.spec.ts:118:3 › B. Validation › DC-B04 unsaved changes warned; Reset Defaults confirms and shows the defaults (7.5s)
+  ok 113 [D1] › tests\04_delivery_charge.spec.ts:141:3 › B. Validation › DC-B05 double-click Save: one save (9.2s)
+  x  114 [D1] › tests\04_delivery_charge.spec.ts:157:3 › C. Save and its effect › DC-C01 70 / 120 saved, kept after reload, spread +৳50 @primary (11.3s)
+  -  115 [D1] › tests\04_delivery_charge.spec.ts:178:10 › C. Save and its effect › DC-C02 New Social Order defaults to 70 / 120 by district
+  -  116 [D1] › tests\04_delivery_charge.spec.ts:178:10 › C. Save and its effect › DC-C03 Social cart open while the rate changes
+  -  117 [D1] › tests\04_delivery_charge.spec.ts:178:10 › C. Save and its effect › DC-C04 existing orders keep their delivery charge
+  -  118 [D1] › tests\04_delivery_charge.spec.ts:178:10 › C. Save and its effect › DC-C05 Edit Order: change district
+  -  119 [D1] › tests\04_delivery_charge.spec.ts:178:10 › C. Save and its effect › DC-C06 website checkout uses the new rates
+  -  120 [D1] › tests\04_delivery_charge.spec.ts:178:10 › C. Save and its effect › DC-C08 Finance / Reports: delivery inside sales (B2-08)
+  ok 121 [D1] › tests\04_delivery_charge.spec.ts:182:3 › C. Save and its effect › DC-C07 Activity Log has an entry for a rate change (4.7s)
+  ok 122 [D1] › tests\04_delivery_charge.spec.ts:189:3 › C. Save and its effect › DC-C09 restored to 80 / 80 (API) (2.5s)
+  -  123 [D1] › tests\04_delivery_charge.spec.ts:198:3 › D. Permissions › DC-D01 staff: view / save
+  ok 124 [D1] › tests\04_delivery_charge.spec.ts:203:3 › D. Permissions › DC-D02 two admins save at once: last write wins or conflict (5.9s)
+  -  125 [D1] › tests\04_delivery_charge.spec.ts:222:3 › M. Mobile › DC-M01 tiles, presets and rate document reachable @mobile
+  -  126 [D1] › tests\04_delivery_charge.spec.ts:235:3 › M. Mobile › DC-M02 numeric keypad; Save above the bottom nav @mobile
+  -  127 [D1] › tests\04_delivery_charge.spec.ts:249:3 › M. Mobile › DC-M03 long zone descriptions wrap @mobile
+  ok 128 [D1] › tests\05_action_center.spec.ts:65:3 › A. What generates an alert › AC-A01 alert numbers equal Inventory (available, threshold) (2.8s)
+  ok 129 [D1] › tests\05_action_center.spec.ts:86:3 › A. What generates an alert › AC-A02/A03/A04 SW product: low → one alert; out → critical, not duplicated; restock → resolves (1.4m)
+  ok 130 [D1] › tests\05_action_center.spec.ts:109:3 › A. What generates an alert › AC-A05 order queue alert → Fulfill Orders opens a filtered list (5.5s)
+  ok 131 [D1] › tests\05_action_center.spec.ts:122:3 › A. What generates an alert › AC-A06 over-reserved product raises an alert (1.7s)
+  ok 132 [D1] › tests\05_action_center.spec.ts:130:3 › A. What generates an alert › AC-A07 variant alerts name the variant SKU (2.4s)
+  ok 133 [D1] › tests\05_action_center.spec.ts:138:3 › A. What generates an alert › AC-A08 archived / inactive products and stores raise no alerts (1.5s)
+  ok 134 [D1] › tests\05_action_center.spec.ts:148:3 › A. What generates an alert › AC-A09 abandonment / demand signals promised in the subtitle (4.4s)
+  x  135 [D1] › tests\05_action_center.spec.ts:160:3 › B. Counts and links › AC-B01 tiles = list @primary (3.2s)
+  ok 136 [D1] › tests\05_action_center.spec.ts:173:3 › B. Counts and links › AC-B02 Dashboard "need attention" and low stock vs Action Center and Inventory (7.0s)
+  ok 137 [D1] › tests\05_action_center.spec.ts:190:3 › B. Counts and links › AC-B03 notifications bell shows real alerts only (3.7s)
+  x  138 [D1] › tests\05_action_center.spec.ts:202:3 › B. Counts and links › AC-B04 ALL = OPEN + RESOLVED + DISMISSED (7.9s)
+  ok 139 [D1] › tests\05_action_center.spec.ts:214:3 › B. Counts and links › AC-B05 severity filter with status tab; rows per page (5.0s)
+  ok 140 [D1] › tests\05_action_center.spec.ts:228:3 › C. Actions › AC-C01 "Why am I seeing this?" explains with real numbers (3.2s)
+  x  141 [D1] › tests\05_action_center.spec.ts:240:3 › C. Actions › AC-C02 / AC-C03 Receive Stock and View Product open the right product (9.2s)
+  -  142 [D1] › tests\05_action_center.spec.ts:255:3 › C. Actions › AC-C04/C05/C07 Resolve, Dismiss and double-click on the SW product alert
+  -  143 [D1] › tests\05_action_center.spec.ts:286:8 › C. Actions › AC-C06 resolve while still low: re-raised on next check?
+  -  144 [D1] › tests\05_action_center.spec.ts:289:8 › C. Actions › AC-C08 reopen a resolved / dismissed alert
+  -  145 [D1] › tests\05_action_center.spec.ts:292:8 › C. Actions › AC-C09 Fulfill Orders → ship → alert drops
+  -  146 [D1] › tests\05_action_center.spec.ts:299:3 › D. Permissions › AC-D01 staff sees alerts; can resolve / dismiss?
+  -  147 [D1] › tests\05_action_center.spec.ts:308:3 › M. Mobile › AC-M01 first alert within 2 screens; M-common @mobile
+  -  148 [D1] › tests\05_action_center.spec.ts:318:3 › M. Mobile › AC-M02 status tabs all tappable @mobile
+  -  149 [D1] › tests\05_action_center.spec.ts:327:3 › M. Mobile › AC-M03 card buttons ≥ 32 px, no overlap @mobile
+  -  150 [D1] › tests\05_action_center.spec.ts:337:3 › M. Mobile › AC-M04 Resolve/Dismiss confirmation and Back @mobile
+  -  151 [D1] › tests\05_action_center.spec.ts:350:3 › M. Mobile › AC-M05 long names and SKUs wrap @mobile
+  ok 152 [D1] › tests\06_offline_operations.spec.ts:23:3 › A. Page and API health › OF-A01 page data loads (200) or shows an empty state @primary (4.2s)
+  ok 153 [D1] › tests\06_offline_operations.spec.ts:32:3 › A. Page and API health › OF-A02 wording when the API really fails: "Couldn't load, Retry", not "check the connection" (4.1s)
+  ok 154 [D1] › tests\06_offline_operations.spec.ts:44:3 › A. Page and API health › OF-A03 Refresh reloads without duplicate requests (6.6s)
+  -  155 [D1] › tests\06_offline_operations.spec.ts:57:3 › B. Device registration and heartbeat › OF-B01 POS registers this browser as a device
+  -  156 [D1] › tests\06_offline_operations.spec.ts:68:8 › B. Device registration and heartbeat › OF-B02 second device with limit 1 → clear message
+  -  157 [D1] › tests\06_offline_operations.spec.ts:71:8 › B. Device registration and heartbeat › OF-B03 heartbeat stops → state Offline / Stale
+  x  158 [D1] › tests\06_offline_operations.spec.ts:75:3 › B. Device registration and heartbeat › OF-B04 pos/ping: one per interval, none aborted (1.1m)
+  -  159 [D1] › tests\06_offline_operations.spec.ts:88:8 › B. Device registration and heartbeat › OF-B05 revoke a device
+  -  160 [D1] › tests\06_offline_operations.spec.ts:97:3 › C. Offline sale and sync › OF-C01 / OF-C05 offline POS: sale UI available, cart survives a reload while offline
+  -  161 [D1] › tests\06_offline_operations.spec.ts:119:10 › C. Offline sale and sync › OF-C02 back online: synced once, order time = sale time
+  -  162 [D1] › tests\06_offline_operations.spec.ts:119:10 › C. Offline sale and sync › OF-C03 offline last unit vs online Social order → reconciliation
+  -  163 [D1] › tests\06_offline_operations.spec.ts:119:10 › C. Offline sale and sync › OF-C04 resolve a reconciliation item once
+  -  164 [D1] › tests\06_offline_operations.spec.ts:119:10 › C. Offline sale and sync › OF-C06 offline sale then sign-out
+  -  165 [D1] › tests\06_offline_operations.spec.ts:119:10 › C. Offline sale and sync › OF-C07 split payment / discount / coupon offline
+  -  166 [D1] › tests\06_offline_operations.spec.ts:119:10 › C. Offline sale and sync › OF-C08 long offline period
+  -  167 [D1] › tests\06_offline_operations.spec.ts:119:10 › C. Offline sale and sync › OF-C09 Finance after sync
+  -  168 [D1] › tests\06_offline_operations.spec.ts:127:3 › D. Permissions and security › OF-D01 staff access to devices / reconciliation
+  -  169 [D1] › tests\06_offline_operations.spec.ts:135:3 › M. Mobile › OF-M01 page on a phone; device table cards or sticky column @mobile
+  -  170 [D1] › tests\06_offline_operations.spec.ts:142:8 › M. Mobile › OF-M02 Android airplane mode sale @mobile
+  -  171 [D1] › tests\06_offline_operations.spec.ts:145:8 › M. Mobile › OF-M03 browser backgrounded during sync @mobile
+  clean-up 02_inventory: 2 item(s) → latest/bugs/section_02_inventory.cleanup.txt
+  clean-up 03_promotions: 14 item(s) → latest/bugs/section_03_promotions.cleanup.txt
+  clean-up 04_delivery_charge: 2 item(s) → latest/bugs/section_04_delivery_charge.cleanup.txt
+  clean-up 05_action_center: 3 item(s) → latest/bugs/section_05_action_center.cleanup.txt
+
+
+  1) [D1] › tests\02_inventory.spec.ts:123:3 › A. Stock list › IN-A04 Grouped vs Sheet same numbers; numeric sort on Available 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      137 |     const ok = JSON.stringify(avail) === JSON.stringify(asc) || JSON.stringify(avail) === JSON.stringify([...asc].reverse());
+      138 |     if (!ok) reportBug({ key: 'A04-sort', severity: 'Low', title: 'Inventory sort by Available is not numeric', steps: ['Inventory', 'Click "Available" header'], expected: 'Numbers ascending or descending', actual: `Order: ${avail.slice(0, 15).join(', ')}` });
+    > 139 |     expect.soft(ok).toBe(true);
+          |                     ^
+      140 |     test.info().annotations.push({ type: 'facts', description: `QA100 grouped: ${JSON.stringify(grouped)}` });
+      141 |   });
+      142 |
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\02_inventory.spec.ts:139:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\02_inventory-A-Stock-list--6adff-s-numeric-sort-on-Available-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\02_inventory-A-Stock-list--6adff-s-numeric-sort-on-Available-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\02_inventory-A-Stock-list--6adff-s-numeric-sort-on-Available-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\02_inventory-A-Stock-list--6adff-s-numeric-sort-on-Available-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [D1] › tests\02_inventory.spec.ts:143:3 › A. Stock list › IN-A05 search by name, SKU, barcode (scan + Enter), unknown, % 
+
+    Error: % is literal
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 30
+    Received:   30
+
+      158 |     await inv.doSearch('%');
+      159 |     const pct = await inv.rows.count();
+    > 160 |     expect.soft(pct, '% is literal').toBeLessThan(Math.min(all, 30));
+          |                                      ^
+      161 |   });
+      162 |
+      163 |   test('IN-A06 row actions open the right form for the right product', async ({ page }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\02_inventory.spec.ts:160:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\02_inventory-A-Stock-list--774d0-barcode-scan-Enter-unknown--D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\02_inventory-A-Stock-list--774d0-barcode-scan-Enter-unknown--D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\02_inventory-A-Stock-list--774d0-barcode-scan-Enter-unknown--D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\02_inventory-A-Stock-list--774d0-barcode-scan-Enter-unknown--D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [D1] › tests\02_inventory.spec.ts:182:3 › A. Stock list › IN-A07 Export CSV: rows = screen, numbers match, leading zeros @primary 
+
+    Error: rows = All chip
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 31
+    Received: 30
+
+      187 |     const a = auditCsv(file);
+      188 |     test.info().annotations.push({ type: 'facts', description: `CSV ${a.rows.length} rows, header ${a.header.join(' | ')}` });
+    > 189 |     expect.soft(a.rows.length, 'rows = All chip').toBe(chips.All);
+          |                                                   ^
+      190 |     expect.soft(a.unescapedFormulaCells).toEqual([]);
+      191 |     const zeroSkus = (await invRows(api)).map((r) => r.product.sku).filter((s): s is string => !!s && s.startsWith('0'));
+      192 |     expect.soft(zeroSkus.filter((s) => !a.rows.flat().includes(s)), 'leading zeros').toEqual([]);
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\02_inventory.spec.ts:189:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\02_inventory-A-Stock-list--50237-match-leading-zeros-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\02_inventory-A-Stock-list--50237-match-leading-zeros-primary-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\02_inventory-A-Stock-list--50237-match-leading-zeros-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\02_inventory-A-Stock-list--50237-match-leading-zeros-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [D1] › tests\02_inventory.spec.ts:210:3 › A. Stock list › IN-A09 Expand branch stock shows branch numbers equal to the row 
+
+    Error: page does not crash
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      225 |       });
+      226 |     }
+    > 227 |     expect(crashed, 'page does not crash').toBe(false);
+          |                                            ^
+      228 |     const text = (await inv.main.innerText()).replace(/\s+/g, ' ');
+      229 |     expect.soft(text).toContain('Main Branch');
+      230 |     test.info().annotations.push({ type: 'facts', description: `row ${JSON.stringify(row)}` });
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\02_inventory.spec.ts:227:44
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\02_inventory-A-Stock-list--31a61-ch-numbers-equal-to-the-row-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\02_inventory-A-Stock-list--31a61-ch-numbers-equal-to-the-row-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\02_inventory-A-Stock-list--31a61-ch-numbers-equal-to-the-row-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\02_inventory-A-Stock-list--31a61-ch-numbers-equal-to-the-row-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [D1] › tests\02_inventory.spec.ts:283:3 › B. Inventory Flow › IN-B04 Move Stock with one active store says what is missing 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      292 |     if (onlyChoose && !explains)
+      293 |       reportBug({ key: 'B04-dead-end', severity: 'Medium', title: 'Store Transfers with one active store: empty destination list and no explanation', steps: ['Inventory Flow → Move Stock'], expected: 'Message that a second active store is needed', actual: 'Destination store has only "Choose"; Create stays disabled; no message', screenshots: await dualWidthShots(page, 'IN-B04_move_stock') });
+    > 294 |     expect.soft(!onlyChoose || explains).toBe(true);
+          |                                          ^
+      295 |   });
+      296 |
+      297 |   test('IN-B05 receive from a Flow row → Flow updates without reload', async ({ page, api }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\02_inventory.spec.ts:294:42
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\02_inventory-B-Inventory-F-56599--store-says-what-is-missing-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\02_inventory-B-Inventory-F-56599--store-says-what-is-missing-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\02_inventory-B-Inventory-F-56599--store-says-what-is-missing-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\02_inventory-B-Inventory-F-56599--store-says-what-is-missing-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [D1] › tests\02_inventory.spec.ts:319:3 › B. Inventory Flow › IN-B06 Recent Stock Activity has no "+0 / 0" lines 
+
+    Error: each line names the product
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      325 |     retest('TJB-05', zero ? 'Still Failing' : 'Fixed', `Recent Stock Activity: "${activity.trim().slice(0, 160)}"`);
+      326 |     const named = /SW|QA|Tee|category/i.test(activity);
+    > 327 |     expect.soft(named, 'each line names the product').toBe(true);
+          |                                                       ^
+      328 |   });
+      329 |
+      330 |   test('IN-B07 density options and Export keep the same data', async ({ page }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\02_inventory.spec.ts:327:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\02_inventory-B-Inventory-F-a3d94-k-Activity-has-no-0-0-lines-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\02_inventory-B-Inventory-F-a3d94-k-Activity-has-no-0-0-lines-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\02_inventory-B-Inventory-F-a3d94-k-Activity-has-no-0-0-lines-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\02_inventory-B-Inventory-F-a3d94-k-Activity-has-no-0-0-lines-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [D1] › tests\02_inventory.spec.ts:349:3 › C. Receive Stock › IN-C01 receive via the row "Receive stock" link 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('main').last().getByRole('button', { name: /receive|confirm|save|add/i }).last()
+        - locator resolved to <button disabled type="button" class="po-button po-button-primary">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        29 × waiting for element to be visible, enabled and stable
+           - element is not enabled
+         - retrying click action
+           - waiting 500ms
+
+
+      366 |     const ref = page.locator('main').last().getByRole('textbox', { name: /reference/i });
+      367 |     if (await ref.count()) await ref.first().fill(`SW-REF-${RUN_ID}`);
+    > 368 |     const w = await mutation(page, STOCK_WRITE, () => page.locator('main').last().getByRole('button', { name: /receive|confirm|save|add/i }).last().click());
+          |                                                                                                                                                     ^
+      369 |     expect(w?.status).toBeLessThan(300);
+      370 |     const after = await invFor(api, tee.id);
+      371 |     expect.soft(after.physical - before.physical, '+10').toBe(10);
+        at action (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\02_inventory.spec.ts:368:149)
+        at mutation (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\common.ts:30:9)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\02_inventory.spec.ts:368:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\02_inventory-C-Receive-Sto-80197--the-row-Receive-stock-link-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\02_inventory-C-Receive-Sto-80197--the-row-Receive-stock-link-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\02_inventory-C-Receive-Sto-80197--the-row-Receive-stock-link-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\02_inventory-C-Receive-Sto-80197--the-row-Receive-stock-link-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [D1] › tests\02_inventory.spec.ts:456:3 › D. Adjust Stock and Batch Purge › IN-D03 −2 Damaged and +1 count: preview = result, movements, activity log 
+
+    Error: damaged movement with note
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "SW IN-D03 -2 T3"
+    Received string:    "[]"
+
+      470 |     const mv = await movementsFor(api, tee.id);
+      471 |     const notes = JSON.stringify(mv);
+    > 472 |     expect.soft(notes, 'damaged movement with note').toContain(`SW IN-D03 -2 ${RUN_ID}`);
+          |                                                      ^
+      473 |     await gotoAdmin(page, '/admin/activity');
+      474 |     await page.waitForTimeout(2500);
+      475 |     const logged = await page.getByText(new RegExp(`SW INV Tee ${RUN_ID}`)).count();
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\02_inventory.spec.ts:472:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\02_inventory-D-Adjust-Stoc-b9c33-sult-movements-activity-log-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\02_inventory-D-Adjust-Stoc-b9c33-sult-movements-activity-log-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\02_inventory-D-Adjust-Stoc-b9c33-sult-movements-activity-log-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\02_inventory-D-Adjust-Stoc-b9c33-sult-movements-activity-log-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [D1] › tests\02_inventory.spec.ts:495:3 › D. Adjust Stock and Batch Purge › IN-D05 quantity 0, 2.5, abc, 1e3, huge refused 
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('main').last().getByRole('button', { name: /^Confirm Adjustment/ })
+        - locator resolved to <button disabled type="submit" aria-busy="false" class="admin-btn admin-button admin-btn-md admin-btn-primary">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        28 × waiting for element to be visible, enabled and stable
+           - element is not enabled
+         - retrying click action
+           - waiting 500ms
+
+
+       at ..\pages\InventoryPages.ts:123
+
+      121 |   async submit(): Promise<Mutation | null> {
+      122 |     return mutation(this.page, STOCK_WRITE, async () => {
+    > 123 |       await this.confirm().click();
+          |                            ^
+      124 |       const review = this.page.getByRole('dialog').or(this.page.getByRole('alertdialog')).filter({ hasText: /confirm|adjust/i });
+      125 |       if (await review.isVisible({ timeout: 1500 }).catch(() => false))
+      126 |         await review.getByRole('button', { name: /confirm|apply|yes/i }).last().click();
+        at action (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\InventoryPages.ts:123:28)
+        at mutation (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\common.ts:30:9)
+        at AdjustPage.submit (C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\pages\InventoryPages.ts:122:12)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\02_inventory.spec.ts:504:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\02_inventory-D-Adjust-Stoc-ae14c--0-2-5-abc-1e3-huge-refused-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\02_inventory-D-Adjust-Stoc-ae14c--0-2-5-abc-1e3-huge-refused-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\02_inventory-D-Adjust-Stoc-ae14c--0-2-5-abc-1e3-huge-refused-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\02_inventory-D-Adjust-Stoc-ae14c--0-2-5-abc-1e3-huge-refused-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [D1] › tests\02_inventory.spec.ts:538:3 › D. Adjust Stock and Batch Purge › IN-D08 Batch Purge & Write-off link opens a purge workflow 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      546 |     test.info().annotations.push({ type: 'facts', description: `link → ${page.url()} H1 "${h1}"; purge controls ${purgeUi}` });
+      547 |     if (!purgeUi) reportBug({ key: 'D08-purge-missing', severity: 'Medium', title: '"Batch Purge & Write-off" opens the Stock Entry page with no purge controls', steps: ['Adjust Stock', 'Click "Batch Purge & Write-off"'], expected: 'A batch write-off workflow', actual: `Lands on ${page.url()} "${h1}" (add stock / batch history only)`, screenshots: await dualWidthShots(page, 'IN-D08_purge') });
+    > 548 |     expect.soft(purgeUi).toBe(true);
+          |                          ^
+      549 |   });
+      550 |
+      551 |   test.fixme('IN-D09 adjustment on a variant', async () => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\02_inventory.spec.ts:548:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\02_inventory-D-Adjust-Stoc-028c2-link-opens-a-purge-workflow-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\02_inventory-D-Adjust-Stoc-028c2-link-opens-a-purge-workflow-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\02_inventory-D-Adjust-Stoc-028c2-link-opens-a-purge-workflow-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\02_inventory-D-Adjust-Stoc-028c2-link-opens-a-purge-workflow-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [D1] › tests\02_inventory.spec.ts:576:3 › E. Defective & Usage › IN-E01 Defective & Usage page exists 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      580 |     if (notFound)
+      581 |       reportBug({ key: 'E01-404', severity: 'Medium', title: 'Defective & Usage page (/admin/inventory/dispositions) returns 404', steps: ['Open /admin/inventory/dispositions (listed in the 22 Nov plan)'], expected: 'Dispositions register with Defective / Employee usage / Factory return', actual: '"Page not found"; no link to it in Inventory, Flow or the row actions' });
+    > 582 |     expect(notFound).toBe(false);
+          |                      ^
+      583 |   });
+      584 |   for (const id of ['IN-E02 supplier refunded / claim status', 'IN-E03 employee usage and factory return', 'IN-E04 invalid quantities refused', 'IN-E05 register filters, totals, export', 'IN-E06 dispositions in Reports as a loss']) {
+      585 |     test.fixme(id, async () => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\02_inventory.spec.ts:582:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\02_inventory-E-Defective-U-94845-Defective-Usage-page-exists-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\02_inventory-E-Defective-U-94845-Defective-Usage-page-exists-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\02_inventory-E-Defective-U-94845-Defective-Usage-page-exists-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\02_inventory-E-Defective-U-94845-Defective-Usage-page-exists-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [D1] › tests\02_inventory.spec.ts:614:3 › G. Movements and reservations › IN-G01 Σ movements = physical for SW INV Tee 
+
+    Error: Σ movements = physical
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 13
+    Received: 0
+
+      618 |     const inv = await invFor(api, tee.id);
+      619 |     test.info().annotations.push({ type: 'facts', description: `${mv.length} movements, Σ ${physicalDelta}, physical ${inv.physical}; sample keys ${Object.keys(mv[0] ?? {}).join(',')}` });
+    > 620 |     expect.soft(physicalDelta, 'Σ movements = physical').toBe(inv.physical);
+          |                                                          ^
+      621 |   });
+      622 |   for (const id of ['IN-G02 Social order reserve → ship → deliver', 'IN-G03 cancel releases reservation once', 'IN-G04 return / exchange labels (B4-18)', 'IN-G05 POS sale movement names the order', 'IN-G07 refused delivery restocks once', 'IN-G08 over-reserved after write-off of reserved units']) {
+      623 |     test.fixme(id, async () => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\02_inventory.spec.ts:620:58
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\02_inventory-G-Movements-a-57354-nts-physical-for-SW-INV-Tee-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\02_inventory-G-Movements-a-57354-nts-physical-for-SW-INV-Tee-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\02_inventory-G-Movements-a-57354-nts-physical-for-SW-INV-Tee-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\02_inventory-G-Movements-a-57354-nts-physical-for-SW-INV-Tee-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [D1] › tests\04_delivery_charge.spec.ts:21:3 › A. Read and display › DC-A01 page values = API values @primary 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 80
+    Received: NaN
+
+      26 |     expect.soft(Number(await dc.outside().inputValue())).toBe(server.outside);
+      27 |     const t = await dc.tiles();
+    > 28 |     expect.soft(t.inside).toBe(server.inside);
+         |                           ^
+      29 |     expect.soft(t.outside).toBe(server.outside);
+      30 |     expect.soft(t.spread).toBe(Math.abs(server.outside - server.inside));
+      31 |     const ext = api.captured.find((c) => c.path.includes('/admin/external-accounts'));
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\04_delivery_charge.spec.ts:28:27
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 80
+    Received: NaN
+
+      27 |     const t = await dc.tiles();
+      28 |     expect.soft(t.inside).toBe(server.inside);
+    > 29 |     expect.soft(t.outside).toBe(server.outside);
+         |                            ^
+      30 |     expect.soft(t.spread).toBe(Math.abs(server.outside - server.inside));
+      31 |     const ext = api.captured.find((c) => c.path.includes('/admin/external-accounts'));
+      32 |     if (ext && ext.status >= 500)
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\04_delivery_charge.spec.ts:29:28
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: NaN
+
+      28 |     expect.soft(t.inside).toBe(server.inside);
+      29 |     expect.soft(t.outside).toBe(server.outside);
+    > 30 |     expect.soft(t.spread).toBe(Math.abs(server.outside - server.inside));
+         |                           ^
+      31 |     const ext = api.captured.find((c) => c.path.includes('/admin/external-accounts'));
+      32 |     if (ext && ext.status >= 500)
+      33 |       reportBug({ key: 'A01-external-accounts-500', severity: 'Medium', title: 'Delivery Charge page: GET /api/v1/admin/external-accounts returns HTTP 500', steps: ['Open /admin/delivery-charge', 'Watch network calls'], expected: '200 with courier account status', actual: `HTTP ${ext.status}`, apiProof: ext.json });
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\04_delivery_charge.spec.ts:30:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\04_delivery_charge-A-Read--a0e53-e-values-API-values-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\04_delivery_charge-A-Read--a0e53-e-values-API-values-primary-D1\error-context.md
+
+    attachment #4: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\04_delivery_charge-A-Read--a0e53-e-values-API-values-primary-D1\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\04_delivery_charge-A-Read--a0e53-e-values-API-values-primary-D1\error-context.md
+
+    attachment #6: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\04_delivery_charge-A-Read--a0e53-e-values-API-values-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\04_delivery_charge-A-Read--a0e53-e-values-API-values-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [D1] › tests\04_delivery_charge.spec.ts:102:3 › B. Validation › DC-B03 presets and typing update field, tile and Live Checkout Preview 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 60
+    Received: NaN
+
+      105 |     await dc.preset('inside', 60).click();
+      106 |     expect.soft(await dc.inside().inputValue()).toMatch(/^60/);
+    > 107 |     expect.soft((await dc.tiles()).inside).toBe(60);
+          |                                            ^
+      108 |     await dc.inside().fill('75');
+      109 |     expect.soft((await dc.tiles()).inside, 'tile follows typing').toBe(75);
+      110 |     await dc.preset('inside', 100).click();
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\04_delivery_charge.spec.ts:107:44
+
+    Error: tile follows typing
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 75
+    Received: NaN
+
+      107 |     expect.soft((await dc.tiles()).inside).toBe(60);
+      108 |     await dc.inside().fill('75');
+    > 109 |     expect.soft((await dc.tiles()).inside, 'tile follows typing').toBe(75);
+          |                                                                   ^
+      110 |     await dc.preset('inside', 100).click();
+      111 |     expect.soft(await dc.inside().inputValue()).toMatch(/^100/);
+      112 |     const preview = (await dc.main.innerText()).replace(/\s+/g, ' ');
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\04_delivery_charge.spec.ts:109:67
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 20
+    Received: NaN
+
+      113 |     expect.soft(preview, 'checkout preview uses the shown value').toMatch(/Shipping \(Inside Dhaka Metro\) \+৳100/);
+      114 |     await dc.preset('outside', 120).click();
+    > 115 |     expect.soft((await dc.tiles()).spread).toBe(20);
+          |                                            ^
+      116 |   });
+      117 |
+      118 |   test('DC-B04 unsaved changes warned; Reset Defaults confirms and shows the defaults', async ({ page, health, api }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\04_delivery_charge.spec.ts:115:44
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\04_delivery_charge-B-Valid-dff3e-e-and-Live-Checkout-Preview-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\04_delivery_charge-B-Valid-dff3e-e-and-Live-Checkout-Preview-D1\error-context.md
+
+    attachment #4: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\04_delivery_charge-B-Valid-dff3e-e-and-Live-Checkout-Preview-D1\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\04_delivery_charge-B-Valid-dff3e-e-and-Live-Checkout-Preview-D1\error-context.md
+
+    attachment #6: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\04_delivery_charge-B-Valid-dff3e-e-and-Live-Checkout-Preview-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\04_delivery_charge-B-Valid-dff3e-e-and-Live-Checkout-Preview-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [D1] › tests\04_delivery_charge.spec.ts:157:3 › C. Save and its effect › DC-C01 70 / 120 saved, kept after reload, spread +৳50 @primary 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 50
+    Received: NaN
+
+      165 |       expect.soft(await readDc(api)).toEqual({ inside: 70, outside: 120 });
+      166 |       expect.soft(Number(await dc.inside().inputValue())).toBe(70);
+    > 167 |       expect.soft((await dc.tiles()).spread).toBe(50);
+          |                                              ^
+      168 |       // DC-C07 needs the change logged: check while it is fresh.
+      169 |       await gotoAdmin(page, '/admin/activity');
+      170 |       await page.waitForTimeout(2500);
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\04_delivery_charge.spec.ts:167:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\04_delivery_charge-C-Save--9b213-r-reload-spread-৳50-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\04_delivery_charge-C-Save--9b213-r-reload-spread-৳50-primary-D1\error-context.md
+
+    attachment #4: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\04_delivery_charge-C-Save--9b213-r-reload-spread-৳50-primary-D1\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\04_delivery_charge-C-Save--9b213-r-reload-spread-৳50-primary-D1\error-context.md
+
+    attachment #6: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\04_delivery_charge-C-Save--9b213-r-reload-spread-৳50-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\04_delivery_charge-C-Save--9b213-r-reload-spread-৳50-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [D1] › tests\05_action_center.spec.ts:160:3 › B. Counts and links › AC-B01 tiles = list @primary 
+
+    Error: Active = OPEN list
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 17
+    Received: undefined
+
+      165 |     const { rows, total } = await insights(api);
+      166 |     test.info().annotations.push({ type: 'facts', description: JSON.stringify({ tiles, listed, apiOpen: total }) });
+    > 167 |     expect.soft(tiles['Active Items'], 'Active = OPEN list').toBe(listed);
+          |                                                              ^
+      168 |     expect.soft((tiles['Inventory Stock Alerts'] ?? 0) + (tiles['Order Queue Attention'] ?? 0), 'Inventory + Order = Active').toBe(tiles['Active Items']);
+      169 |     const critHigh = rows.filter((r) => /critical|high/i.test(String(r.severity))).length;
+      170 |     expect.soft(tiles['Critical & High Attention'], 'Critical & High = list').toBe(critHigh);
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\05_action_center.spec.ts:167:62
+
+    Error: Inventory + Order = Active
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: undefined
+    Received: 0
+
+      166 |     test.info().annotations.push({ type: 'facts', description: JSON.stringify({ tiles, listed, apiOpen: total }) });
+      167 |     expect.soft(tiles['Active Items'], 'Active = OPEN list').toBe(listed);
+    > 168 |     expect.soft((tiles['Inventory Stock Alerts'] ?? 0) + (tiles['Order Queue Attention'] ?? 0), 'Inventory + Order = Active').toBe(tiles['Active Items']);
+          |                                                                                                                               ^
+      169 |     const critHigh = rows.filter((r) => /critical|high/i.test(String(r.severity))).length;
+      170 |     expect.soft(tiles['Critical & High Attention'], 'Critical & High = list').toBe(critHigh);
+      171 |   });
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\05_action_center.spec.ts:168:127
+
+    Error: Critical & High = list
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 17
+    Received: undefined
+
+      168 |     expect.soft((tiles['Inventory Stock Alerts'] ?? 0) + (tiles['Order Queue Attention'] ?? 0), 'Inventory + Order = Active').toBe(tiles['Active Items']);
+      169 |     const critHigh = rows.filter((r) => /critical|high/i.test(String(r.severity))).length;
+    > 170 |     expect.soft(tiles['Critical & High Attention'], 'Critical & High = list').toBe(critHigh);
+          |                                                                               ^
+      171 |   });
+      172 |
+      173 |   test('AC-B02 Dashboard "need attention" and low stock vs Action Center and Inventory', async ({ page, api }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\05_action_center.spec.ts:170:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\05_action_center-B-Counts--e3ef1-s-AC-B01-tiles-list-primary-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\05_action_center-B-Counts--e3ef1-s-AC-B01-tiles-list-primary-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\05_action_center-B-Counts--e3ef1-s-AC-B01-tiles-list-primary-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\05_action_center-B-Counts--e3ef1-s-AC-B01-tiles-list-primary-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [D1] › tests\05_action_center.spec.ts:202:3 › B. Counts and links › AC-B04 ALL = OPEN + RESOLVED + DISMISSED 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 21
+    Received: 17
+
+      209 |     }
+      210 |     test.info().annotations.push({ type: 'facts', description: JSON.stringify(counts) });
+    > 211 |     expect.soft(counts.ALL).toBe(counts.OPEN + counts.RESOLVED + counts.DISMISSED);
+          |                             ^
+      212 |   });
+      213 |
+      214 |   test('AC-B05 severity filter with status tab; rows per page', async ({ page }) => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\05_action_center.spec.ts:211:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\05_action_center-B-Counts--adaa7-ALL-OPEN-RESOLVED-DISMISSED-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\05_action_center-B-Counts--adaa7-ALL-OPEN-RESOLVED-DISMISSED-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\05_action_center-B-Counts--adaa7-ALL-OPEN-RESOLVED-DISMISSED-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\05_action_center-B-Counts--adaa7-ALL-OPEN-RESOLVED-DISMISSED-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [D1] › tests\05_action_center.spec.ts:240:3 › C. Actions › AC-C02 / AC-C03 Receive Stock and View Product open the right product 
+
+    Error: View Product opens that product
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      249 |     const shown = await page.getByText(product).first().isVisible().catch(() => false);
+      250 |     test.info().annotations.push({ type: 'facts', description: `${product}: Receive → ${recv}; View → ${view}; product shown ${shown}` });
+    > 251 |     expect.soft(shown, 'View Product opens that product').toBe(true);
+          |                                                           ^
+      252 |     expect.soft(recv, 'Receive link carries the product').toMatch(/product|\d/);
+      253 |   });
+      254 |
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\05_action_center.spec.ts:251:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\05_action_center-C-Actions-a6558-duct-open-the-right-product-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\05_action_center-C-Actions-a6558-duct-open-the-right-product-D1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\05_action_center-C-Actions-a6558-duct-open-the-right-product-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\05_action_center-C-Actions-a6558-duct-open-the-right-product-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) [D1] › tests\06_offline_operations.spec.ts:75:3 › B. Device registration and heartbeat › OF-B04 pos/ping: one per interval, none aborted 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 4
+
+      83 |     test.info().annotations.push({ type: 'facts', description: `${pings.length} pings in 65 s, gaps ${gaps.join(',')} s, aborted ${aborted}` });
+      84 |     retest('B4-22', aborted ? 'Still Failing' : 'Fixed', `${pings.length} pings / 65 s, ${aborted} aborted`);
+    > 85 |     expect.soft(aborted).toBe(0);
+         |                          ^
+      86 |   });
+      87 |
+      88 |   test.fixme('OF-B05 revoke a device', async () => {
+        at C:\Users\arham\OneDrive\Desktop\ecombaba test\automated ecombaba\backend\tests\06_offline_operations.spec.ts:85:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\06_offline_operations-B-De-1f77d-e-per-interval-none-aborted-D1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\06_offline_operations-B-De-1f77d-e-per-interval-none-aborted-D1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\06_offline_operations-B-De-1f77d-e-per-interval-none-aborted-D1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\06_offline_operations-B-De-1f77d-e-per-interval-none-aborted-D1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: [D1] › tests\03_promotions.spec.ts (5.5m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  19 failed
+    [D1] › tests\02_inventory.spec.ts:123:3 › A. Stock list › IN-A04 Grouped vs Sheet same numbers; numeric sort on Available 
+    [D1] › tests\02_inventory.spec.ts:143:3 › A. Stock list › IN-A05 search by name, SKU, barcode (scan + Enter), unknown, % 
+    [D1] › tests\02_inventory.spec.ts:182:3 › A. Stock list › IN-A07 Export CSV: rows = screen, numbers match, leading zeros @primary 
+    [D1] › tests\02_inventory.spec.ts:210:3 › A. Stock list › IN-A09 Expand branch stock shows branch numbers equal to the row 
+    [D1] › tests\02_inventory.spec.ts:283:3 › B. Inventory Flow › IN-B04 Move Stock with one active store says what is missing 
+    [D1] › tests\02_inventory.spec.ts:319:3 › B. Inventory Flow › IN-B06 Recent Stock Activity has no "+0 / 0" lines 
+    [D1] › tests\02_inventory.spec.ts:349:3 › C. Receive Stock › IN-C01 receive via the row "Receive stock" link 
+    [D1] › tests\02_inventory.spec.ts:456:3 › D. Adjust Stock and Batch Purge › IN-D03 −2 Damaged and +1 count: preview = result, movements, activity log 
+    [D1] › tests\02_inventory.spec.ts:495:3 › D. Adjust Stock and Batch Purge › IN-D05 quantity 0, 2.5, abc, 1e3, huge refused 
+    [D1] › tests\02_inventory.spec.ts:538:3 › D. Adjust Stock and Batch Purge › IN-D08 Batch Purge & Write-off link opens a purge workflow 
+    [D1] › tests\02_inventory.spec.ts:576:3 › E. Defective & Usage › IN-E01 Defective & Usage page exists 
+    [D1] › tests\02_inventory.spec.ts:614:3 › G. Movements and reservations › IN-G01 Σ movements = physical for SW INV Tee 
+    [D1] › tests\04_delivery_charge.spec.ts:21:3 › A. Read and display › DC-A01 page values = API values @primary 
+    [D1] › tests\04_delivery_charge.spec.ts:102:3 › B. Validation › DC-B03 presets and typing update field, tile and Live Checkout Preview 
+    [D1] › tests\04_delivery_charge.spec.ts:157:3 › C. Save and its effect › DC-C01 70 / 120 saved, kept after reload, spread +৳50 @primary 
+    [D1] › tests\05_action_center.spec.ts:160:3 › B. Counts and links › AC-B01 tiles = list @primary 
+    [D1] › tests\05_action_center.spec.ts:202:3 › B. Counts and links › AC-B04 ALL = OPEN + RESOLVED + DISMISSED 
+    [D1] › tests\05_action_center.spec.ts:240:3 › C. Actions › AC-C02 / AC-C03 Receive Stock and View Product open the right product 
+    [D1] › tests\06_offline_operations.spec.ts:75:3 › B. Device registration and heartbeat › OF-B04 pos/ping: one per interval, none aborted 
+  91 skipped
+  61 passed (19.6m)
+  markdown bug report → latest\bugs\section_02_inventory.md
+  markdown bug report → latest\bugs\section_03_promotions.md
+  markdown bug report → latest\bugs\section_04_delivery_charge.md
+  markdown bug report → latest\bugs\section_05_action_center.md
+  markdown bug report → latest\bugs\section_06_offline_operations.md

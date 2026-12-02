@@ -1,0 +1,15 @@
+RUN T2
+product #197 "SW PROD Bulk T2": archived
+product #198 "SW PROD Simple T2 v2 B": archived
+product #199 "SW PROD Price 0 T2": archived
+product #200 "SW PROD Price 1e3 T2": archived
+product #201 "SW PROD টি-শার্ট "Pro" & <b>x</b> 👕 T2": archived
+product #202 "SW PROD LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL": archived
+product #203 "SW PROD DoubleClick T2": archived
+product #204 "SW PROD Brand T2": archived
+product #205 "SW PROD Variant T2": archived
+product #206 "SW PROD InCat T2": archived
+product #207 "SW PROD Usage T2": archived
+category "SW CAT <b>x</b> বাংলা T2": deleted
+category "SW CAT A1 T2 R": kept (HTTP 422: still holds archived SW products)
+category "SW CAT A T2": kept (HTTP 422: still holds archived SW products)

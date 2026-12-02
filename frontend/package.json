@@ -1,0 +1,20 @@
+{
+  "name": "ecombaba-test-desk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Button-click UI for the eComBaba Playwright test suite",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "vite build && node ../backend/server/server.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}

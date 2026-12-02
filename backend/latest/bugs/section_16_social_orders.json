@@ -1,0 +1,369 @@
+{
+ "section": "16_social_orders",
+ "runId": "S2",
+ "finishedAt": "2026-12-02T00:09:26.706Z",
+ "bugs": [
+  {
+   "id": "S16-01",
+   "key": "A04-districts",
+   "title": "New Social Order offers only a few districts; other forms list all 64",
+   "severity": "Low",
+   "steps": [
+    "New Social Order",
+    "Open District"
+   ],
+   "expected": "Same 64 districts as Create Order and New Customer",
+   "actual": "6 districts (Dhaka, Chattogram, Sylhet, Rajshahi, Khulna, Other)",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "SO-A04"
+   ],
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "retests": [
+  {
+   "id": "BUG-028",
+   "status": "Still Failing",
+   "note": "English screen shows stock \"৩৩ pcs\"",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-008",
+   "status": "Fixed",
+   "note": "\"Phone number *\" labels: 1",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-015",
+   "status": "Still Failing",
+   "note": "empty street address: button on, no message",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-014",
+   "status": "Still Failing",
+   "note": "phone 0171234: button on, no message",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-016",
+   "status": "Blocked",
+   "note": "message timing for ৳0 shipping needs the save step (not pressed)",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "B2-14",
+   "status": "Fixed",
+   "note": "advance methods offered: বিকাশ (bKash)\nনগদ (Nagad) | Main Branch (Current Store)\nSW Branch 2 | Select order source (Optional)\nFacebook\nInstagram\nWhatsApp\nPhone Call\nWebsite\nTikTok\nOther",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "TJB-03",
+   "status": "Fixed",
+   "note": "after leaving and coming back the cart is empty",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-004",
+   "status": "Fixed",
+   "note": "success screen shows ORD-S-1796191464389337",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-005",
+   "status": "Fixed",
+   "note": "ORD-S-1796191492230528: advance method saved \"bkash\"",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "TJB-02",
+   "status": "Fixed",
+   "note": "double-click → 1 order(s)",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-023",
+   "status": "Fixed",
+   "note": "note saved on ORD-S-1796191516312467: true",
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "SO-A01",
+   "title": "A. Form and search › SO-A01 empty: Confirm disabled; outlet list = active stores only @primary",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 4680
+  },
+  {
+   "id": "SO-A02",
+   "title": "A. Form and search › SO-A02 search: name, SKU, nonsense, %; stock in English digits",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 13206
+  },
+  {
+   "id": "SO-A03",
+   "title": "A. Form and search › SO-A03 branch availability = Inventory",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 8726
+  },
+  {
+   "id": "SO-A04",
+   "title": "A. Form and search › SO-A04 district list matches the other forms",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 4177
+  },
+  {
+   "id": "SO-A05",
+   "title": "A. Form and search › SO-A05 one \"Phone number *\" label",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 4086
+  },
+  {
+   "id": "SO-A06/A07",
+   "title": "A. Form and search › SO-A06/A07 required fields and phone checks happen before saving",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 37490
+  },
+  {
+   "id": "SO-A08/A09",
+   "title": "A. Form and search › SO-A08/A09 transport and special discount: negative / above total",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 8325
+  },
+  {
+   "id": "SO-A10",
+   "title": "A. Form and search › SO-A10 wrong coupon gives a clear message",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 9234
+  },
+  {
+   "id": "SO-A11",
+   "title": "A. Form and search › SO-A11 payment modes keep the total; no unusable methods",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 10728
+  },
+  {
+   "id": "SO-A12",
+   "title": "A. Form and search › SO-A12 an abandoned cart is not carried into the next order",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 12465
+  },
+  {
+   "id": "SO-A13",
+   "title": "A. Form and search › SO-A13 an existing customer phone offers \"Use Customer\"",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 6923
+  },
+  {
+   "id": "SO-B01",
+   "title": "B. Save › SO-B01 full COD: one order, real number, Confirmed, 2 reserved @primary",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 21479
+  },
+  {
+   "id": "SO-B02",
+   "title": "B. Save › SO-B02 part advance bKash 200 is saved as bKash",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 27387
+  },
+  {
+   "id": "SO-B03",
+   "title": "B. Save › SO-B03 double-click Confirm & Save: one order",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 12188
+  },
+  {
+   "id": "SO-B04/B05",
+   "title": "B. Save › SO-B04/B05 order page shows note, source, store; one customer per phone",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 12031
+  },
+  {
+   "id": "SO-B06",
+   "title": "B. Save › SO-B06 last unit race in two tabs",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "SO-M01",
+   "title": "M. Mobile › SO-M01 form on a phone: results not hidden; Confirm reachable @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 439
+  },
+  {
+   "id": "SO-M02",
+   "title": "M. Mobile › SO-M02 phone opens the number keypad; payment buttons ≥ 32 px @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 474
+  },
+  {
+   "id": "SO-M03",
+   "title": "M. Mobile › SO-M03 Back with a filled form asks first @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  }
+ ],
+ "facts": [
+  {
+   "title": "SO-A02",
+   "device": "D1",
+   "text": "{\"OV-100\":\"1 product found\",\"zzzz-none\":\"0 products found\",\"%\":\"24 products found\"}"
+  },
+  {
+   "title": "SO-A03",
+   "device": "D1",
+   "text": "panel \"Branch availability QA100 ✕ Main Branch (This Store) 33 pcs SW Branch 2 Out of Stock (0 pcs) ● Order summary · 1 Clear cart Product Qty Amount QA100 × − 1 + ৳50\"; API available 33"
+  },
+  {
+   "title": "SO-A06/A07",
+   "device": "D1",
+   "text": "{\"no phone\":\"button on, no message\",\"no name\":\"button on, no message\",\"no address\":\"button on, no message\",\"phone 0171234\":\"button on, no message\",\"phone letters\":\"button on, no message\"} (Confirm was never pressed)"
+  },
+  {
+   "title": "SO-A08/A09",
+   "device": "D1",
+   "text": "transport −10 → total ৳500; special discount 9999 → total ৳80"
+  },
+  {
+   "title": "SO-A13",
+   "device": "D1",
+   "text": "phone 01700000115 (SW ORD Cancel S2) → \"Use Customer\" offered: false"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "B. Save › SO-B06 last unit race in two tabs",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "M. Mobile › SO-M01 form on a phone: results not hidden; Confirm reachable @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › SO-M02 phone opens the number keypad; payment buttons ≥ 32 px @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › SO-M03 Back with a filled form asks first @mobile",
+   "device": "D1",
+   "reason": ""
+  }
+ ],
+ "serverErrors": [
+  "GET 500 https://app.ecombaba.xyz/api/v1/admin/external-accounts"
+ ],
+ "data": [
+  {
+   "name": "SW SOC S2",
+   "cleanedUp": false,
+   "note": "id 253, 20 units; written off and archived in clean-up"
+  },
+  {
+   "name": "ORD-S-1796191464389337",
+   "cleanedUp": false,
+   "note": "social order; cancelled or fully returned in clean-up"
+  },
+  {
+   "name": "ORD-S-1796191492230528",
+   "cleanedUp": false,
+   "note": "social order; cancelled or fully returned in clean-up"
+  },
+  {
+   "name": "ORD-S-1796191504137900",
+   "cleanedUp": false,
+   "note": "social order; cancelled or fully returned in clean-up"
+  },
+  {
+   "name": "ORD-S-1796191516312467",
+   "cleanedUp": false,
+   "note": "social order; cancelled or fully returned in clean-up"
+  }
+ ]
+}

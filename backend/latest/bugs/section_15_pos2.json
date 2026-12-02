@@ -1,0 +1,311 @@
+{
+ "section": "15_pos2",
+ "runId": "S2",
+ "finishedAt": "2026-12-02T00:09:26.704Z",
+ "bugs": [
+  {
+   "id": "S15-01",
+   "key": "B02-oversell",
+   "title": "POS 2 lets a 1-unit product be added twice",
+   "severity": "High",
+   "steps": [
+    "POS 2",
+    "Add \"ZZ One Left Tee\" (1 in stock) twice"
+   ],
+   "expected": "Second add blocked with a message",
+   "actual": "Cart total ৳600 (= 2 units)",
+   "apiProof": null,
+   "screenshots": [],
+   "tests": [
+    "P2-B01/B02"
+   ],
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "retests": [
+  {
+   "id": "B1-06",
+   "status": "Fixed",
+   "note": "in-stock filter: 23 of 23 cards, 0 with stock 0",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "B1-07",
+   "status": "Still Failing",
+   "note": "best sellers 23 cards vs all 23",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "T3-05",
+   "status": "Fixed",
+   "note": "POS 2 variant cards at ৳0: none",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "L1-14",
+   "status": "Fixed",
+   "note": "typed \"SW PS2 Cust S2\" → order customer \"SW PS2 Cust S2\"",
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "P2-A01",
+   "title": "A. Catalogue › P2-A01 counter = cards; card price / stock = products API @primary",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 3901
+  },
+  {
+   "id": "P2-A02",
+   "title": "A. Catalogue › P2-A02 search: name, lowercase, Bangla, SKU, nonsense",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 11049
+  },
+  {
+   "id": "P2-A03",
+   "title": "A. Catalogue › P2-A03 sort by price is numeric",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5899
+  },
+  {
+   "id": "P2-A04/A05",
+   "title": "A. Catalogue › P2-A04/A05 \"in stock\" filters; \"best sellers\" differs from \"all\"",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 6712
+  },
+  {
+   "id": "P2-A06",
+   "title": "A. Catalogue › P2-A06 category chip filters; every chip reachable",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 4701
+  },
+  {
+   "id": "P2-A07",
+   "title": "A. Catalogue › P2-A07 variant cards never show ৳0",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 3124
+  },
+  {
+   "id": "P2-B01/B02",
+   "title": "B. Cart › P2-B01/B02 same item twice = one line; adding above stock is blocked",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 300 Received: 600",
+   "explained": true,
+   "ms": 9181
+  },
+  {
+   "id": "P2-B03",
+   "title": "B. Cart › P2-B03 retail → wholesale reprices; never ৳0",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 10055
+  },
+  {
+   "id": "P2-B04",
+   "title": "B. Cart › P2-B04 discount: taka, %, 100 %, 101 %, negative",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 7954
+  },
+  {
+   "id": "P2-B05",
+   "title": "B. Cart › P2-B05 carts never mix",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 9425
+  },
+  {
+   "id": "P2-B06",
+   "title": "B. Cart › P2-B06 reload with a cart: restored or cleanly empty",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 9695
+  },
+  {
+   "id": "P2-B07",
+   "title": "B. Cart › P2-B07 invalid customer mobile refused before paying",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "P2-C01",
+   "title": "C. Sales › P2-C01 cash sale: success, order, stock −1, card updated @primary",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 22259
+  },
+  {
+   "id": "P2-C02",
+   "title": "C. Sales › P2-C02 typed customer is kept on the order",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 10914
+  },
+  {
+   "id": "P2-C03",
+   "title": "C. Sales › P2-C03 double-click pay: one order",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 10432
+  },
+  {
+   "id": "P2-C04",
+   "title": "C. Sales › P2-C04 last unit in two tabs",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 0
+  },
+  {
+   "id": "P2-M01",
+   "title": "M. Mobile › P2-M01 POS 2 on a phone: cards, cart and pay reachable @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 547
+  },
+  {
+   "id": "P2-M02",
+   "title": "M. Mobile › P2-M02 category chips reachable @mobile",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 615
+  },
+  {
+   "id": "P2-M03",
+   "title": "M. Mobile › P2-M03 laptop: pay button visible without scrolling @primary",
+   "device": "D1",
+   "status": "skipped",
+   "error": "",
+   "explained": false,
+   "ms": 780
+  }
+ ],
+ "facts": [
+  {
+   "title": "P2-A02",
+   "device": "D1",
+   "text": "{\"QA100\":1,\"qa100\":1,\"টি\":1,\"OV-100\":1,\"zzzz-none\":0}"
+  },
+  {
+   "title": "P2-B03",
+   "device": "D1",
+   "text": "QA100 cart: retail ৳500, wholesale ৳500"
+  },
+  {
+   "title": "P2-B04",
+   "device": "D1",
+   "text": "{\"৳50\":450,\"৳-10\":500,\"৳600\":0}"
+  },
+  {
+   "title": "P2-B05",
+   "device": "D1",
+   "text": "cart A ৳500, cart B ৳450; tabs ১ · খালি | 2 · ৳500 | 3 · ৳450"
+  },
+  {
+   "title": "P2-B06",
+   "device": "D1",
+   "text": "before reload ৳500; tabs after reload: ১ · ৳500"
+  }
+ ],
+ "skipped": [
+  {
+   "title": "B. Cart › P2-B07 invalid customer mobile refused before paying",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "C. Sales › P2-C04 last unit in two tabs",
+   "device": "D1",
+   "reason": ""
+  },
+  {
+   "title": "M. Mobile › P2-M01 POS 2 on a phone: cards, cart and pay reachable @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › P2-M02 category chips reachable @mobile",
+   "device": "D1",
+   "reason": "device policy: not run on D1"
+  },
+  {
+   "title": "M. Mobile › P2-M03 laptop: pay button visible without scrolling @primary",
+   "device": "D1",
+   "reason": "Laptop size only"
+  }
+ ],
+ "serverErrors": [],
+ "data": [
+  {
+   "name": "SW PS2 S2",
+   "cleanedUp": false,
+   "note": "id 252, 20 units; written off and archived in clean-up"
+  },
+  {
+   "name": "ORD-P-1796191295215957",
+   "cleanedUp": false,
+   "note": "pos2 order; cancelled or fully returned in clean-up"
+  },
+  {
+   "name": "ORD-P-1796191309598886",
+   "cleanedUp": false,
+   "note": "pos2 order; cancelled or fully returned in clean-up"
+  },
+  {
+   "name": "ORD-P-1796191320431600",
+   "cleanedUp": false,
+   "note": "pos2 order; cancelled or fully returned in clean-up"
+  }
+ ]
+}

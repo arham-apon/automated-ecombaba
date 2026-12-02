@@ -1,0 +1,126 @@
+{
+ "section": "17_reports_reconciliation",
+ "runId": "S2",
+ "finishedAt": "2026-12-02T00:09:26.708Z",
+ "bugs": [],
+ "retests": [
+  {
+   "id": "TJB-15",
+   "status": "Still Failing",
+   "note": "{\"range\":\"2026-11-03..2026-12-02\",\"salesSummaryOrders\":28,\"orderReport\":32,\"ordersByOrderDate\":28,\"ordersByCreated\":28}",
+   "devices": [
+    "D1"
+   ]
+  },
+  {
+   "id": "BUG-036",
+   "status": "Still Failing",
+   "note": "{\"refundKpi\":6517,\"ledgerSum\":3258.33,\"returnRate\":25}",
+   "devices": [
+    "D1"
+   ]
+  }
+ ],
+ "results": [
+  {
+   "id": "RP2-H01/H02",
+   "title": "RP2-H01/H02 Orders KPI = Orders report = orders data (last 30 days) @primary",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: Sales Summary = Orders report  expect(received).toBe(expected) // Object.is equality  Expected: 32 Received: 28",
+   "explained": true,
+   "ms": 10081
+  },
+  {
+   "id": "RP2-H03",
+   "title": "RP2-H03 Returns report refund = Σ Returns Ledger refunds; rate ≤ 100%",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": true,
+   "ms": 4733
+  },
+  {
+   "id": "RP2-H04",
+   "title": "RP2-H04 channels add up to net sales",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 4033
+  },
+  {
+   "id": "RP2-H05",
+   "title": "RP2-H05 Customers report dues = Customers page \"Has due\" total",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 16958 Received: 0",
+   "explained": false,
+   "ms": 4877
+  },
+  {
+   "id": "RP2-H06",
+   "title": "RP2-H06 hub \"Orders today\" = Orders \"Today\" tab",
+   "device": "D1",
+   "status": "failed",
+   "error": "Error: expect(received).toBe(expected) // Object.is equality  Expected: 21 Received: 18",
+   "explained": false,
+   "ms": 5951
+  },
+  {
+   "id": "RP2-H07",
+   "title": "RP2-H07 Dashboard \"sales channels active today\" with no sales",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5699
+  },
+  {
+   "id": "RP2-H08",
+   "title": "RP2-H08 today's Sales Summary includes this run's SW sales",
+   "device": "D1",
+   "status": "passed",
+   "error": "",
+   "explained": false,
+   "ms": 5753
+  }
+ ],
+ "facts": [
+  {
+   "title": "RP2-H01/H02",
+   "device": "D1",
+   "text": "{\"range\":\"2026-11-03..2026-12-02\",\"salesSummaryOrders\":28,\"orderReport\":32,\"ordersByOrderDate\":28,\"ordersByCreated\":28}"
+  },
+  {
+   "title": "RP2-H03",
+   "device": "D1",
+   "text": "{\"refundKpi\":6517,\"ledgerSum\":3258.33,\"returnRate\":25}"
+  },
+  {
+   "title": "RP2-H04",
+   "device": "D1",
+   "text": "net 10605; channels 5680 + 4925 = 10605"
+  },
+  {
+   "title": "RP2-H05",
+   "device": "D1",
+   "text": "Customers report due ৳0; Σ customer due ৳16957.85"
+  },
+  {
+   "title": "RP2-H06",
+   "device": "D1",
+   "text": "hub \"Orders today\" 18; Orders Today tab 21"
+  },
+  {
+   "title": "RP2-H08",
+   "device": "D1",
+   "text": "today's net sales 6060; this run's SW sales ৳5520 (12 orders)"
+  }
+ ],
+ "skipped": [],
+ "serverErrors": [
+  "GET 500 https://app.ecombaba.xyz/api/v1/admin/external-accounts"
+ ],
+ "data": []
+}

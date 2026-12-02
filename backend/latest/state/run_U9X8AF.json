@@ -1,0 +1,101 @@
+[
+  {
+    "section": "03_promotions",
+    "kind": "other",
+    "name": "section-ran",
+    "project": "D1",
+    "at": "2026-12-01T22:34:38.341Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 29,
+    "name": "SW PROMO <b>x</b> অফার U9X8AF",
+    "project": "D1",
+    "at": "2026-12-01T22:35:17.392Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 30,
+    "name": "SW PROMO Code lowercase new U9X8AF",
+    "project": "D1",
+    "at": "2026-12-01T22:35:57.371Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 31,
+    "name": "SW PROMO Pct 0.5 U9X8AF",
+    "project": "D1",
+    "at": "2026-12-01T22:36:16.157Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 32,
+    "name": "SW PROMO Pct 100 U9X8AF",
+    "project": "D1",
+    "at": "2026-12-01T22:36:34.299Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 33,
+    "name": "SW PROMO Fix 0.01 U9X8AF",
+    "project": "D1",
+    "at": "2026-12-01T22:37:38.296Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 34,
+    "name": "SW PROMO Tomorrow U9X8AF",
+    "project": "D1",
+    "at": "2026-12-01T22:38:03.369Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 35,
+    "name": "SW PROMO Double U9X8AF",
+    "project": "D1",
+    "at": "2026-12-01T22:38:44.404Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 36,
+    "name": "SW PROMO Toggle U9X8AF",
+    "project": "D1",
+    "at": "2026-12-01T22:39:18.989Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 37,
+    "name": "SW PROMO Delete U9X8AF",
+    "project": "D1",
+    "at": "2026-12-01T22:39:34.347Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "product",
+    "id": 239,
+    "name": "SW PROMO A U9X8AF",
+    "project": "D1",
+    "meta": {
+      "role": "PROMO-A",
+      "sku": "SWPRA-U9X8AF"
+    },
+    "at": "2026-12-01T22:39:46.188Z"
+  },
+  {
+    "section": "03_promotions",
+    "kind": "promotion",
+    "id": 38,
+    "name": "SW PROMO Sale 10 U9X8AF",
+    "project": "D1",
+    "at": "2026-12-01T22:39:53.540Z"
+  }
+]

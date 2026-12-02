@@ -1,0 +1,27 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "Black-box Playwright E2E for app.ecombaba.xyz",
+  "main": "index.js",
+  "scripts": {
+    "auth:admin": "node scripts/save-auth.mts admin",
+    "auth:staff": "node scripts/save-auth.mts staff",
+    "test": "playwright test --project=D1",
+    "test:all": "playwright test",
+    "test:mobile": "playwright test --project=M1 --project=M2 --project=M3 --project=D3-portrait --project=D3-landscape --grep @mobile",
+    "test:section": "playwright test --project=D1 --project=M1",
+    "typecheck": "tsc -p .",
+    "report": "playwright show-report",
+    "cleanup": "node scripts/cleanup.mts",
+    "ui": "node server/server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
