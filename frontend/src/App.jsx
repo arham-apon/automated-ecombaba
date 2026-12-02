@@ -8,7 +8,10 @@ import Help from './pages/Help.jsx';
 
 const routeFromHash = () => {
   const h = window.location.hash.replace(/^#\/?/, '');
-  if (h.startsWith('s/')) return { page: 'section', id: h.slice(2) };
+  if (h.startsWith('s/')) {
+    const [, id, tab] = h.split('/');
+    return { page: 'section', id, tab };
+  }
   if (h === 'help') return { page: 'help' };
   return { page: 'home' };
 };
@@ -71,7 +74,7 @@ export default function App() {
         {error && <div className="notice">{error}</div>}
         {route.page === 'home' && <Home {...shared} />}
         {route.page === 'help' && <Help />}
-        {route.page === 'section' && current && <SectionPage key={current.id} section={current} {...shared} />}
+        {route.page === 'section' && current && <SectionPage key={current.id} section={current} tab={route.tab} {...shared} />}
         {route.page === 'section' && !current && sections.length > 0 && <div className="pad">That section does not exist. Pick one on the left.</div>}
       </main>
     </div>

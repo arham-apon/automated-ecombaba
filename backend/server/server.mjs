@@ -185,7 +185,26 @@ const server = http.createServer(async (req, res) => {
       });
     }
     if (p === '/api/sections' && req.method === 'GET') {
-      return send(res, 200, SECTIONS.map((s) => ({ ...s, checks: checksFor(s.id), summary: summaryFor(s.id) })));
+      const { readSkipReasons } = await import('./pdfReport.mjs');
+      return send(res, 200, SECTIONS.map((s) => {
+        const reasons = readSkipReasons(ROOT, s.id);
+        return { ...s, checks: checksFor(s.id).map((c) => ({ ...c, reason: reasons.get(c.id) ?? '' })), summary: summaryFor(s.id) };
+      }));
+    }
+    const pdf = p.match(/^\/api\/pdf\/([\w-]+)$/);
+    if (pdf && req.method === 'GET') {
+      const section = SECTIONS.find((s) => s.id === pdf[1]);
+      if (!section) return send(res, 404, { error: 'Unknown section.' });
+      if (!fs.existsSync(path.join(BUGS, `section_${section.id}.json`))) return send(res, 404, { error: 'This section has no results yet. Run it first.' });
+      const { buildSectionHtml, renderPdf } = await import('./pdfReport.mjs');
+      const json = JSON.parse(fs.readFileSync(path.join(BUGS, `section_${section.id}.json`), 'utf8'));
+      const buf = await renderPdf(buildSectionHtml(ROOT, section));
+      res.writeHead(200, {
+        'Content-Type': 'application/pdf',
+        'Content-Disposition': `attachment; filename="ecombaba_${section.id}_${json.runId || 'report'}.pdf"`,
+        'Cache-Control': 'no-store',
+      });
+      return res.end(buf);
     }
     const m = p.match(/^\/api\/results\/([\w-]+)$/);
     if (m && req.method === 'GET') return send(res, 200, resultsFor(m[1]));

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { api, fileUrl } from '../api.js';
-import { SEVERITY, RETEST, STATUS, KIND, deviceName, plainReason, plainSkip, timeAgo } from '../words.js';
+import { SEVERITY, RETEST, STATUS, KIND, deviceName, plainReason, plainSkip, skipVerdict, timeAgo } from '../words.js';
 
 /* ── Summary strip ───────────────────────────────────── */
 export function SummaryStrip({ results }) {
@@ -96,15 +96,29 @@ function Problem({ bug, open, onToggle }) {
 
 export function Problems({ bugs }) {
   const [open, setOpen] = useState(() => new Set(bugs.filter((b) => b.severity === 'High').map((b) => b.id)));
+  const [sev, setSev] = useState('all');
+  const [q, setQ] = useState('');
   const toggle = (id) => setOpen((cur) => { const n = new Set(cur); n.has(id) ? n.delete(id) : n.add(id); return n; });
-  if (!bugs.length) return <Block title="New problems found">Nothing new found in this section. Good news.</Block>;
+  if (!bugs.length) return <Block title="New problems found">Nothing new was found in this section. Good news.</Block>;
+  const shown = bugs.filter((b) => (sev === 'all' || b.severity === sev) && (!q || `${b.id} ${b.title} ${b.actual} ${b.expected}`.toLowerCase().includes(q.toLowerCase())));
+  const count = (s) => bugs.filter((b) => b.severity === s).length;
   return (
     <Block
       title={`New problems found (${bugs.length})`}
-      extra={<button className="text-btn" onClick={() => setOpen(open.size === bugs.length ? new Set() : new Set(bugs.map((b) => b.id)))}>{open.size === bugs.length ? 'Close all' : 'Open all'}</button>}
+      intro="Serious ones are opened for you. Click any row to see what should happen, what happened instead and how to see it yourself."
       flush
     >
-      {bugs.map((b) => <Problem key={b.id} bug={b} open={open.has(b.id)} onToggle={() => toggle(b.id)} />)}
+      <div className="toolbar">
+        <span className="filters">
+          {[['all', `All (${bugs.length})`], ['High', `Serious (${count('High')})`], ['Medium', `Needs fixing (${count('Medium')})`], ['Low', `Small things (${count('Low')})`]].map(([k, l]) => (
+            <button key={k} className={sev === k ? 'chip on' : 'chip'} onClick={() => setSev(k)}>{l}</button>
+          ))}
+        </span>
+        <input className="search" type="search" placeholder="Search problems…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search problems" />
+        <button className="text-btn" onClick={() => setOpen(open.size >= shown.length ? new Set() : new Set(shown.map((b) => b.id)))}>{open.size >= shown.length ? 'Close all' : 'Open all'}</button>
+      </div>
+      {shown.length === 0 && <div className="empty">No problem matches this filter.</div>}
+      {shown.map((b) => <Problem key={b.id} bug={b} open={open.has(b.id)} onToggle={() => toggle(b.id)} />)}
     </Block>
   );
 }
@@ -227,13 +241,60 @@ export function Checks({ section, results, running, act, status }) {
   );
 }
 
-/* ── Notes, skipped, server errors, clean-up ─────────── */
+const uniq = (xs, key) => [...new Map(xs.map((x) => [key(x), x])).values()];
+
+/* ── Skipped checks: why, and does a person need to act ─ */
+export function skippedRows(results, section) {
+  const reasons = new Map((section?.checks ?? []).map((c) => [c.id, c.reason ?? '']));
+  return uniq(
+    results.skipped.filter((s) => !/device policy/i.test(s.reason)),
+    (s) => s.title,
+  ).map((s) => {
+    const name = s.title.split(' › ').pop().replace(/\s*@\w+/g, '');
+    const id = name.match(/^\S+/)?.[0] ?? '';
+    return { id, name: name.replace(/^\S+\s/, ''), ...skipVerdict(s.reason, reasons.get(id) ?? '') };
+  });
+}
+
+export function Skipped({ results, section }) {
+  const rows = skippedRows(results, section);
+  const [who, setWho] = useState('all');
+  if (!rows.length) return <Block title="Skipped checks">Nothing was skipped in the last run.</Block>;
+  const kinds = [...new Set(rows.map((r) => r.person))];
+  const shown = rows.filter((r) => who === 'all' || r.person === who);
+  return (
+    <Block title={`Skipped checks (${rows.length})`} flush intro="Why each check was not run, and whether a person has to do something about it.">
+      <div className="toolbar">
+        <span className="filters">
+          <button className={who === 'all' ? 'chip on' : 'chip'} onClick={() => setWho('all')}>All ({rows.length})</button>
+          {kinds.map((k) => (
+            <button key={k} className={who === k ? 'chip on' : 'chip'} onClick={() => setWho(k)}>
+              Needs a person: {k} ({rows.filter((r) => r.person === k).length})
+            </button>
+          ))}
+        </span>
+      </div>
+      <table className="grid">
+        <thead><tr><th>Check</th><th>Why it was skipped</th><th>Needs a person?</th></tr></thead>
+        <tbody>
+          {shown.map((r) => (
+            <tr key={r.id + r.name}>
+              <td><strong>{r.id}</strong><div className="tiny">{r.name}</div></td>
+              <td>{r.why}</td>
+              <td><strong>{r.person}</strong></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Block>
+  );
+}
+
+/* ── Notes and server errors ─────────────────────────── */
 export function Notes({ results }) {
-  const skipped = results.skipped.filter((s) => !/device policy/i.test(s.reason));
-  const uniq = (xs, key) => [...new Map(xs.map((x) => [key(x), x])).values()];
   return (
     <>
-      {results.facts.length > 0 && (
+      {results.facts.length > 0 ? (
         <Block title="Notes we took along the way" flush intro="Things worth knowing that are not bugs on their own: counts, what the page offered, timings.">
           <table className="grid">
             <tbody>
@@ -243,27 +304,45 @@ export function Notes({ results }) {
             </tbody>
           </table>
         </Block>
-      )}
-      {skipped.length > 0 && (
-        <Block title="Not checked this time" flush>
-          <table className="grid">
-            <tbody>
-              {uniq(skipped, (s) => s.title).map((s, i) => (
-                <tr key={i}><td>{s.title.split(' › ').pop().replace(/\s*@\w+/g, '')}</td><td>{plainSkip(s.reason)}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </Block>
+      ) : (
+        <Block title="Notes">No notes were taken in the last run.</Block>
       )}
       {results.serverErrors.length > 0 && (
         <Block title="Server errors we ran into" intro="The app's server answered with an error while the checks were running.">
           <ul className="plain">{results.serverErrors.map((e) => <li key={e}>{e}</li>)}</ul>
         </Block>
       )}
-      <Block title="Test data and clean-up" intro="Everything the checks create is named SW … and removed or switched off at the end.">
-        {results.cleanup ? <pre className="proof">{results.cleanup}</pre> : <span>No clean-up log for this section yet.</span>}
-      </Block>
     </>
+  );
+}
+
+/* ── Clean-up log ────────────────────────────────────── */
+export function Cleanup({ results }) {
+  const lines = (results.cleanup ?? '').split(/\r?\n/).filter((l) => l && !/^RUN /.test(l));
+  const bad = lines.filter((l) => /FAILED|error|NOT |STILL ACTIVE/i.test(l));
+  return (
+    <Block
+      title="Test data and clean-up"
+      intro={'Everything the checks create is named "SW …" and is archived, cancelled, returned or switched off at the end of the run.'}
+      flush
+    >
+      {!lines.length && <div className="empty">No clean-up log for this section yet.</div>}
+      {lines.length > 0 && (
+        <>
+          <div className={bad.length ? 'notice' : 'notice soft'}>
+            {bad.length ? `${bad.length} item${bad.length > 1 ? 's' : ''} could not be cleaned. Press "Clean up last run" to try again.` : '✓ Everything from the last run was cleaned up.'}
+          </div>
+          <table className="grid">
+            <tbody>
+              {lines.map((l, i) => {
+                const [what, result] = l.split(/:\s(?=[^:]*$)/);
+                return <tr key={i} className={/FAILED|error|NOT |STILL ACTIVE/i.test(l) ? 'row-bad' : ''}><td>{what}</td><td><strong>{result ?? ''}</strong></td></tr>;
+              })}
+            </tbody>
+          </table>
+        </>
+      )}
+    </Block>
   );
 }
 

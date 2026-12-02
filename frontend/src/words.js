@@ -11,6 +11,45 @@ export const DEVICE_NAMES = {
 };
 export const deviceName = (d) => DEVICE_NAMES[d]?.name ?? d;
 
+/** Quick choices for the screen-size step. */
+export const DEVICE_PRESETS = [
+  { label: 'Desktop only', devices: ['D1'], hint: 'Fastest. Good for a first look.' },
+  { label: 'Desktop + phone', devices: ['D1', 'M1'], hint: 'Compares the two most used screens.' },
+  { label: 'Phones and tablets', devices: ['M1', 'M2', 'M3', 'D3-portrait', 'D3-landscape'], hint: 'Only the layout checks run here.' },
+  { label: 'Every size', devices: ['D1', 'D2', 'D3-portrait', 'D3-landscape', 'M1', 'M2', 'M3'], hint: 'The full run. Takes the longest.' },
+];
+
+/** Sections grouped the way people think about the admin. */
+export const GROUPS = [
+  { name: 'Catalogue & stock', ids: ['01_products', '02_inventory', '03_promotions', '04_delivery_charge', '05_action_center', '06_offline_operations'] },
+  { name: 'Selling', ids: ['11_orders', '12_customers', '13_returns_exchanges', '14_pos', '15_pos2', '16_social_orders'] },
+  { name: 'Insights & records', ids: ['07_reports', '08_activity_log', '09_customer_insights', '17_reports_reconciliation', '18_action_center_followups'] },
+];
+
+/** One word for how a section is doing, plus a short line under it. */
+export function sectionHealth(summary, running) {
+  if (running) return { word: 'Running', level: 'run', line: 'Checking now…' };
+  if (!summary || summary.empty) return { word: 'Not checked', level: 'none', line: 'No results yet' };
+  const n = (summary.bugs ?? 0) + (summary.stillBroken ?? 0);
+  if (summary.serious) return { word: 'Needs attention', level: 'bad', line: `${summary.serious} serious · ${n} problem${n === 1 ? '' : 's'} in total` };
+  if (n) return { word: 'Has problems', level: 'warn', line: `${n} problem${n === 1 ? '' : 's'} to fix` };
+  if (summary.toCheck) return { word: 'Check by hand', level: 'warn', line: `${summary.toCheck} check${summary.toCheck === 1 ? '' : 's'} to look at` };
+  return { word: 'All good', level: 'good', line: `${summary.passed} checks worked` };
+}
+
+/** Rough time estimate for a run: automatic checks × screen sizes. */
+export function estimate(checks, devices) {
+  const auto = checks.filter((c) => c.kind === 'auto');
+  const desktop = auto.filter((c) => !c.mobile).length;
+  const mobile = auto.filter((c) => c.mobile).length;
+  const phoneLike = devices.filter((d) => /^M|^D3/.test(d)).length;
+  const desktopLike = devices.filter((d) => d === 'D1').length;
+  const primaryExtra = devices.filter((d) => d === 'D2' || d === 'M1').length;
+  const secs = desktop * 12 * desktopLike + mobile * 10 * phoneLike + auto.filter((c) => c.primary).length * 12 * primaryExtra + 40;
+  const min = Math.max(1, Math.round(secs / 60));
+  return min < 60 ? `about ${min} min` : `about ${Math.round(min / 6) / 10} h`;
+}
+
 export const SEVERITY = {
   High: { word: 'Serious', hint: 'Money, stock or records can go wrong, or a main job is blocked. Fix first.', rank: 3 },
   Medium: { word: 'Needs fixing', hint: 'Gives a wrong or confusing result, but there is a way around it.', rank: 2 },
@@ -63,6 +102,21 @@ export function plainSkip(reason = '') {
   if (/RUN_SALE_TESTS|Real-sale test/i.test(reason)) return 'Makes a real sale or order. Tick "Include real-sale tests" to run it.';
   if (!reason) return 'Needs a person: a real phone, a finished sale, a second store or similar.';
   return reason;
+}
+
+/** Why a check was skipped, and whether a person must act (same rules as the PDF). */
+export function skipVerdict(reason = '', note = '') {
+  const r = `${reason} ${note}`;
+  if (/RUN_SALE_TESTS|Real-sale test/i.test(r)) return { person: 'No (switched off)', why: 'Makes a real sale, order or refund. Runs when "Include real-sale tests" is ticked.' };
+  if (/RUN_OFFLINE_TESTS/i.test(r)) return { person: "Owner's OK", why: 'Takes the test browser offline. Runs when "Include offline sale tests" is ticked.' };
+  if (/staff\.json|staff sign-in/i.test(r)) return { person: 'Yes, once', why: 'Needs a staff account. Press "Sign in as staff" at the top and log in once.' };
+  if (/--project|covered by|covered in|see 0\d|runs? on/i.test(r)) return { person: 'No', why: `Checked elsewhere: ${note || reason}` };
+  if (/real phone|camera|microphone|android|by hand|real device|hardware|physical|scan/i.test(r)) return { person: 'Yes', why: note || reason };
+  if (/second (active )?store|branch limit|owner|plan limit|baseline data/i.test(r)) return { person: 'Owner decision', why: note || reason };
+  if (/sale|order|storefront|404|not loading|500|blocked/i.test(r)) return { person: 'Not now', why: `Depends on something not available yet: ${note || reason}` };
+  if (/next iteration|not mapped|not automated/i.test(r)) return { person: 'Not yet', why: `Not automated yet. ${note || reason}` };
+  if (reason && !note) return { person: 'No', why: `Nothing to check at that moment: ${reason}` };
+  return { person: 'Yes', why: note || reason || 'Needs a person.' };
 }
 
 export const timeAgo = (iso) => {
