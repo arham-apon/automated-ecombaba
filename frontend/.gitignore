@@ -1,7 +1,3 @@
 node_modules/
-auth/*.json
-test-results/
-playwright-report/
-latest/exports/
-latest/screenshots/
+dist/
 .env
